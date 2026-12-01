@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: dataset
+message: "If you use this dataset or synthesis pipeline, please cite it as below."
+title: "China-HRV-Norms: A Reproducible Quantitative Systematic Review and Pooled Baseline of Short-Term (5-min) Resting Heart Rate Variability in Healthy Chinese Adults (2010–2026)"
+version: "1.1.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/DiligentQuaerere/china-hrv-norms"
+url: "https://github.com/DiligentQuaerere/china-hrv-norms"
+authors:
+  - name: "China-HRV-Norms Contributors"
+    alias: "DiligentQuaerere"
+keywords:
+  - heart rate variability
+  - HRV
+  - normative values
+  - Chinese adults
+  - systematic review
+  - meta-analysis
+  - Nunan 2010

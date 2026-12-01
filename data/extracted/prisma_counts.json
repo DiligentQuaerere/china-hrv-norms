@@ -1,0 +1,59 @@
+{
+  "search_date": "2026-12-01",
+  "database": "PubMed Central (NCBI E-utilities)",
+  "query_hits": {
+    "Q1_normative_chinese": 106,
+    "Q2_healthy_controls_students": 91,
+    "Q3_title_hrv_chinese_healthy": 131,
+    "Q4_chinese_5min_healthy_broad": 122,
+    "Q5_chinese_taiwanese_normative_community": 25
+  },
+  "records_identified_sum": 475,
+  "unique_records_screened": 312,
+  "excluded_at_title_screen": 65,
+  "title_exclusion_breakdown": {
+    "review_or_protocol": 31,
+    "non_adult_population": 20,
+    "title_indicates_24h_or_holter": 7,
+    "elite_athletes": 4,
+    "animal_study": 3
+  },
+  "fulltext_xml_assessed": 247,
+  "excluded_at_auto_fulltext": 85,
+  "auto_fulltext_exclusion_breakdown": {
+    "no_hrv_table_in_xml": 55,
+    "non_china_affiliation": 17,
+    "no_5min_short_term_protocol": 13
+  },
+  "manual_table_verification_assessed": 162,
+  "excluded_at_manual_verification": 138,
+  "manual_exclusion_breakdown": {
+    "long_recording_30min_to_24h": 42,
+    "patients_obese_or_subclinical_only": 31,
+    "regression_or_correlation_table_only": 14,
+    "protocol_or_population_ineligible": 10,
+    "task_stress_or_environmental_exposure_only": 9,
+    "non_chinese_or_public_dataset": 8,
+    "ultra_short_or_nonstandard_protocol": 6,
+    "log_transformed_only": 3,
+    "review_article": 3,
+    "adolescent_or_elite_athletes": 2,
+    "implausible_outlier_or_unspecified_device": 2,
+    "relative_change_or_delta_only": 2,
+    "incomplete_hrv_metrics_only": 1,
+    "non_adult_population": 1,
+    "non_healthy_control_comorbidities": 1,
+    "paced_breathing_or_outlier_protocol": 1,
+    "post_covid_cohort_not_general_healthy": 1,
+    "sleep_or_overnight_psg_only": 1
+  },
+  "studies_included_total": 24,
+  "studies_included_strict_5min": 21,
+  "studies_included_7_to_10min": 3,
+  "participants_total": 7138,
+  "participants_strict_5min": 7049,
+  "strict_5min_ecg_studies": 20,
+  "strict_5min_ecg_n": 6952,
+  "strict_5min_ppg_studies": 1,
+  "strict_5min_ppg_n": 97
+}

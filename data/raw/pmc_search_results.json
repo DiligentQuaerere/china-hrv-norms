@@ -1,0 +1,4552 @@
+{
+  "search_date": "2026-12-01",
+  "database": "PubMed Central (NCBI E-utilities)",
+  "queries": {
+    "Q1_normative_chinese": "(\"heart rate variability\"[Title/Abstract] OR \"HRV\"[Title/Abstract]) AND (\"Chinese\"[Body - All Words] OR \"China\"[Affiliation]) AND (\"normative\"[Body - All Words] OR \"reference values\"[Body - All Words] OR \"normal values\"[Body - All Words] OR \"healthy adults\"[Body - All Words] OR \"healthy Chinese\"[Body - All Words]) AND (\"5 min\"[Body - All Words] OR \"5-min\"[Body - All Words] OR \"5 minutes\"[Body - All Words] OR \"five minutes\"[Body - All Words] OR \"short-term\"[Body - All Words]) AND \"SDNN\"[Body - All Words] AND \"RMSSD\"[Body - All Words] AND \"2010/01/01\"[PDAT] : \"2026/12/31\"[PDAT]",
+    "Q2_healthy_controls_students": "\"heart rate variability\"[Title/Abstract] AND \"SDNN\"[Body - All Words] AND \"RMSSD\"[Body - All Words] AND \"LF/HF\"[Body - All Words] AND (\"China\"[Affiliation] AND (\"Chinese\"[Body - All Words] OR \"Beijing\"[Body - All Words] OR \"Shanghai\"[Body - All Words] OR \"Guangzhou\"[Body - All Words] OR \"Wuhan\"[Body - All Words] OR \"Chengdu\"[Body - All Words] OR \"Nanjing\"[Body - All Words] OR \"Taiwan\"[Body - All Words])) AND (\"healthy controls\"[Body - All Words] OR \"healthy volunteers\"[Body - All Words] OR \"college students\"[Body - All Words] OR \"university students\"[Body - All Words] OR \"healthy subjects\"[Body - All Words] OR \"healthy participants\"[Body - All Words]) AND (\"5 min\"[Body - All Words] OR \"5-min\"[Body - All Words] OR \"5 minutes\"[Body - All Words] OR \"five-minute\"[Body - All Words]) AND \"2010/01/01\"[PDAT] : \"2026/12/31\"[PDAT]",
+    "Q3_title_hrv_chinese_healthy": "\"heart rate variability\"[Title] AND (\"Chinese\"[Title/Abstract] OR \"China\"[Affiliation]) AND (\"healthy\"[Title/Abstract] OR \"control\"[Title/Abstract] OR \"students\"[Title/Abstract]) AND \"SDNN\"[Body - All Words] AND \"RMSSD\"[Body - All Words] AND \"2010/01/01\"[PDAT] : \"2026/12/31\"[PDAT]",
+    "Q4_chinese_5min_healthy_broad": "\"heart rate variability\"[Title/Abstract] AND (\"healthy controls\"[Body - All Words] OR \"healthy adults\"[Body - All Words] OR \"healthy volunteers\"[Body - All Words] OR \"healthy subjects\"[Body - All Words]) AND (\"5-min\"[Body - All Words] OR \"5 min\"[Body - All Words] OR \"five-minute\"[Body - All Words]) AND (\"China\"[Affiliation] OR \"Taiwan\"[Affiliation] OR \"Hong Kong\"[Affiliation]) AND \"SDNN\"[Body - All Words] AND \"RMSSD\"[Body - All Words] NOT \"24-hour\"[Title] NOT \"24-h\"[Title] NOT \"Holter\"[Title] AND \"2010/01/01\"[PDAT] : \"2026/12/31\"[PDAT]",
+    "Q5_chinese_taiwanese_normative_community": "\"heart rate variability\"[Title/Abstract] AND (\"Chinese\"[Title/Abstract] OR \"Taiwanese\"[Title/Abstract]) AND (\"healthy\"[Title/Abstract] OR \"normal\"[Title/Abstract] OR \"normative\"[Title/Abstract] OR \"reference\"[Title/Abstract] OR \"adults\"[Title/Abstract] OR \"students\"[Title/Abstract]) AND \"SDNN\"[Body - All Words] AND (\"5 min\"[Body - All Words] OR \"5-min\"[Body - All Words] OR \"5 minutes\"[Body - All Words] OR \"short-term\"[Body - All Words]) NOT \"24-hour\"[Title] NOT \"Holter\"[Title] AND \"2010/01/01\"[PDAT] : \"2026/12/31\"[PDAT]"
+  },
+  "query_counts": {
+    "Q1_normative_chinese": 106,
+    "Q2_healthy_controls_students": 91,
+    "Q3_title_hrv_chinese_healthy": 131,
+    "Q4_chinese_5min_healthy_broad": 122,
+    "Q5_chinese_taiwanese_normative_community": 25
+  },
+  "total_unique_retrieved": 312,
+  "records": [
+    {
+      "uid": "13322884",
+      "pmcid": "PMC13322884",
+      "pmid": "42395274",
+      "doi": "10.3389/fpubh.2026.1830975",
+      "title": "The intervention effect of caffeine oral tablets on mental fatigue induced by nap deprivation: based on assessments of heart rate variability, cognitive performance and subjective fatigue-a pilot study.",
+      "journal": "Frontiers in public health",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Fan YZ",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13558003",
+      "pmcid": "PMC13558003",
+      "pmid": "42723866",
+      "doi": "10.3389/fmed.2026.1882210",
+      "title": "Reduced heart rate variability is associated with disease severity in AL amyloidosis: a retrospective cohort study.",
+      "journal": "Frontiers in medicine",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Pei XH",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13661566",
+      "pmcid": "PMC13661566",
+      "pmid": "42876666",
+      "doi": "10.3389/fpsyt.2026.1975790",
+      "title": "The relationship between heart rate variability and eye movement characteristics in adolescents with internet gaming disorder: the mediating role of impulsivity.",
+      "journal": "Frontiers in psychiatry",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Zhang Y",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "12074143",
+      "pmcid": "PMC12074143",
+      "pmid": "40355219",
+      "doi": "10.1097/MD.0000000000042346",
+      "title": "Effects of acute exercise programs on heart rate variability and vascular function in sedentary college students: A randomized controlled trial.",
+      "journal": "Medicine",
+      "pubdate": "2025 May 9",
+      "year": 2025,
+      "first_author": "Zhang Y",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12198180",
+      "pmcid": "PMC12198180",
+      "pmid": "40574815",
+      "doi": "10.3389/fcvm.2025.1364905",
+      "title": "The impact of long-term exercise intervention on heart rate variability indices: a systematic meta-analysis.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Zhang W",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9751390",
+      "pmcid": "PMC9751390",
+      "pmid": "36530720",
+      "doi": "10.3389/fpubh.2022.1050469",
+      "title": "Effect of resistance training on heart rate variability of anxious female college students.",
+      "journal": "Frontiers in public health",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Li R",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9786668",
+      "pmcid": "PMC9786668",
+      "pmid": "36556316",
+      "doi": "10.3390/life12121951",
+      "title": "The Dosage Effect of Laser Acupuncture at PC6 (Neiguan) on Heart Rate Variability: A Pilot Study.",
+      "journal": "Life (Basel, Switzerland)",
+      "pubdate": "2022 Nov 22",
+      "year": 2022,
+      "first_author": "Chang YC",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7706193",
+      "pmcid": "PMC7706193",
+      "pmid": "33261557",
+      "doi": "10.1186/s12199-020-00912-2",
+      "title": "Acute effect of ambient fine particulate matter on heart rate variability: an updated systematic review and meta-analysis of panel studies.",
+      "journal": "Environmental health and preventive medicine",
+      "pubdate": "2020 Dec 1",
+      "year": 2020,
+      "first_author": "Niu Z",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13141333",
+      "pmcid": "PMC13141333",
+      "pmid": "41872840",
+      "doi": "10.1186/s12888-026-08000-5",
+      "title": "Differences in anxiety, depression, and heart rate variability between patients with methamphetamine use disorder and heroin use disorder patients on methadone maintenance treatment.",
+      "journal": "BMC psychiatry",
+      "pubdate": "2026 Mar 24",
+      "year": 2026,
+      "first_author": "Kong S",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13517957",
+      "pmcid": "PMC13517957",
+      "pmid": "42655500",
+      "doi": "10.3390/s26165192",
+      "title": "Accuracy of Photoplethysmography-Derived Pulse Rate Variability Compared with Electrocardiography-Derived Heart Rate Variability: A Systematic Review and Meta-Analysis.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2026 Aug 17",
+      "year": 2026,
+      "first_author": "Xu S",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13642005",
+      "pmcid": "PMC13642005",
+      "pmid": "42845805",
+      "doi": "10.3389/fphys.2026.1966561",
+      "title": "Sleep-timing irregularity moderates the within-participant association between training load and next-morning heart rate variability in university sport participants: a 28-day study.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Wang X",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "11953273",
+      "pmcid": "PMC11953273",
+      "pmid": "40155386",
+      "doi": "10.1038/s41398-025-03339-x",
+      "title": "Heart rate variability in mental disorders: an umbrella review of meta-analyses.",
+      "journal": "Translational psychiatry",
+      "pubdate": "2025 Mar 28",
+      "year": 2025,
+      "first_author": "Wang Z",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "11961873",
+      "pmcid": "PMC11961873",
+      "pmid": "40177364",
+      "doi": "10.3389/fphys.2025.1529398",
+      "title": "Analysis of changes in heart rate variability after prolonged ultra-high plateau residence in young healthy population: a cross-sectional study.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Zhang H",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12221090",
+      "pmcid": "PMC12221090",
+      "pmid": "40601567",
+      "doi": "10.1371/journal.pone.0326357",
+      "title": "Assessing the viability of heart rate variability as an objective and comprehensive indicator of chronic non-specific neck pain.",
+      "journal": "PloS one",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Zhang C",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12231185",
+      "pmcid": "PMC12231185",
+      "pmid": "40611569",
+      "doi": "10.14814/phy2.70449",
+      "title": "Regular postexercise sauna bathing does not improve heart rate variability: A multi-arm randomized controlled trial.",
+      "journal": "Physiological reports",
+      "pubdate": "2025 Jul",
+      "year": 2025,
+      "first_author": "Lee E",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12267292",
+      "pmcid": "PMC12267292",
+      "pmid": "40678753",
+      "doi": "10.3389/fnins.2025.1586632",
+      "title": "Case Report: Effect of transcutaneous auricular vagus nerve stimulation on acute pain after external fixation for bilateral open tibiofibular fractures.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Li Q",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12644030",
+      "pmcid": "PMC12644030",
+      "pmid": "41307072",
+      "doi": "10.3389/fnhum.2025.1676863",
+      "title": "Regulation of autonomic nervous system by acupuncture: a heart rate variability study on physical stress.",
+      "journal": "Frontiers in human neuroscience",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Li L",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12812737",
+      "pmcid": "PMC12812737",
+      "pmid": "41561154",
+      "doi": "10.3389/fphys.2025.1696346",
+      "title": "Effects of acute high-altitude exposure on heart rate variability: a systematic review and meta-analysis.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Li H",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10979699",
+      "pmcid": "PMC10979699",
+      "pmid": "38560046",
+      "doi": "10.3389/fnins.2024.1349059",
+      "title": "Effect of \"needle sensation\" and the real-time changes in autonomic nervous system activity during acupuncture analgesia.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2024",
+      "year": 2024,
+      "first_author": "Liu Z",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10999365",
+      "pmcid": "PMC10999365",
+      "pmid": "38584117",
+      "doi": "10.14814/phy2.16000",
+      "title": "Uncovering sympathetic nervous system dysfunction in disorders of consciousness via heart rate variability during head-up tilt test.",
+      "journal": "Physiological reports",
+      "pubdate": "2024 Apr",
+      "year": 2024,
+      "first_author": "Cai W",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "11663842",
+      "pmcid": "PMC11663842",
+      "pmid": "39717826",
+      "doi": "10.3389/fphys.2024.1464144",
+      "title": "A prospective, self-controlled study of sub-plateau heart rate variability in healthy adults.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2024",
+      "year": 2024,
+      "first_author": "Ye X",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10070701",
+      "pmcid": "PMC10070701",
+      "pmid": "37025354",
+      "doi": "10.3389/fpsyt.2023.1119925",
+      "title": "Can heart rate variability be a bio-index of hope? A pilot study.",
+      "journal": "Frontiers in psychiatry",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Ho YWB",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "10140569",
+      "pmcid": "PMC10140569",
+      "pmid": "37123273",
+      "doi": "10.3389/fphys.2023.1157270",
+      "title": "Heart rate variability in different sleep stages is associated with metabolic function and glycemic control in type 2 diabetes mellitus.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Cheng W",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10282182",
+      "pmcid": "PMC10282182",
+      "pmid": "37351421",
+      "doi": "10.3389/fnins.2023.1197598",
+      "title": "A study on the immediate effects of enhanced external counterpulsation on physiological coupling.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Liu H",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10552255",
+      "pmcid": "PMC10552255",
+      "pmid": "37794374",
+      "doi": "10.1186/s12905-023-02586-8",
+      "title": "Health status of aged women with or without the experience of practicing yoga.",
+      "journal": "BMC women's health",
+      "pubdate": "2023 Oct 4",
+      "year": 2023,
+      "first_author": "Wong SSS",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10791898",
+      "pmcid": "PMC10791898",
+      "pmid": "38235388",
+      "doi": "10.3389/fphys.2023.1252052",
+      "title": "Effects of blood flow restriction training on muscle fitness and cardiovascular risk of obese college students.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Su Y",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9139412",
+      "pmcid": "PMC9139412",
+      "pmid": "35625056",
+      "doi": "10.3390/brainsci12050671",
+      "title": "Interictal Heart Rate Variability as a Biomarker for Comorbid Depressive Disorders among People with Epilepsy.",
+      "journal": "Brain sciences",
+      "pubdate": "2022 May 20",
+      "year": 2022,
+      "first_author": "Aimaier G",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9517606",
+      "pmcid": "PMC9517606",
+      "pmid": "36141453",
+      "doi": "10.3390/ijerph191811186",
+      "title": "Association between Short-Term Exposure to Ozone and Heart Rate Variability: A Systematic Review and Meta-Analysis.",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2022 Sep 6",
+      "year": 2022,
+      "first_author": "Zong Z",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9674019",
+      "pmcid": "PMC9674019",
+      "pmid": "36405196",
+      "doi": "10.3389/fpsyg.2022.903250",
+      "title": "Evaluation of psychological stress, cortisol awakening response, and heart rate variability in patients with chronic prostatitis/chronic pelvic pain syndrome complicated by lower urinary tract symptoms and erectile dysfunction.",
+      "journal": "Frontiers in psychology",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Bai J",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "8168729",
+      "pmcid": "PMC8168729",
+      "pmid": "34044733",
+      "doi": "10.1080/0886022X.2021.1931318",
+      "title": "Effects of parathyroidectomy on plasma PTH fragments and heart rate variability in stage 5 chronic kidney disease patients.",
+      "journal": "Renal failure",
+      "pubdate": "2021 Dec",
+      "year": 2021,
+      "first_author": "Chen H",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "6992856",
+      "pmcid": "PMC6992856",
+      "pmid": "31995968",
+      "doi": "10.30773/pi.2019.0112",
+      "title": "Posttraumatic Stress Disorder and Alterations in Resting Heart Rate Variability: A Systematic Review and Meta-Analysis.",
+      "journal": "Psychiatry investigation",
+      "pubdate": "2020 Jan",
+      "year": 2020,
+      "first_author": "Ge F",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7711844",
+      "pmcid": "PMC7711844",
+      "pmid": "33263356",
+      "doi": "10.3390/e22111302",
+      "title": "On the Variability of Heart Rate Variability-Evidence from Prospective Study of Healthy Young College Students.",
+      "journal": "Entropy (Basel, Switzerland)",
+      "pubdate": "2020 Nov 15",
+      "year": 2020,
+      "first_author": "Cui X",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7765716",
+      "pmcid": "PMC7765716",
+      "pmid": "33381291",
+      "doi": "10.1155/2020/6503715",
+      "title": "The Analysis of How Apnea Influences the Autonomic Nervous System Using Short-Term Heart Rate Variability Indices.",
+      "journal": "Journal of healthcare engineering",
+      "pubdate": "2020",
+      "year": 2020,
+      "first_author": "He B",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "6403186",
+      "pmcid": "PMC6403186",
+      "pmid": "30873070",
+      "doi": "10.3389/fpsyg.2019.00314",
+      "title": "Trait Mindfulness Is Associated With the Self-Similarity of Heart Rate Variability.",
+      "journal": "Frontiers in psychology",
+      "pubdate": "2019",
+      "year": 2019,
+      "first_author": "Sun S",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "6861190",
+      "pmcid": "PMC6861190",
+      "pmid": "31780890",
+      "doi": "10.3389/fnins.2019.01214",
+      "title": "Heart Rate Variability Predicts Therapeutic Response to Metoprolol in Children With Postural Tachycardia Syndrome.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2019",
+      "year": 2019,
+      "first_author": "Wang Y",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "5832772",
+      "pmcid": "PMC5832772",
+      "pmid": "29497072",
+      "doi": "10.1038/s41598-018-21669-3",
+      "title": "Preoperative Heart Rate Variability as Predictors of Vagus Nerve Stimulation Outcome in Patients with Drug-resistant Epilepsy.",
+      "journal": "Scientific reports",
+      "pubdate": "2018 Mar 1",
+      "year": 2018,
+      "first_author": "Liu HY",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "5358413",
+      "pmcid": "PMC5358413",
+      "pmid": "28303846",
+      "doi": "10.4103/0366-6999.201599",
+      "title": "Heart Rate Variability in Patients with Acute Ischemic Stroke at Different Stages of Renal Dysfunction: A Cross-sectional Observational Study.",
+      "journal": "Chinese medical journal",
+      "pubdate": "2017 Mar 20",
+      "year": 2017,
+      "first_author": "Wei L",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "4099173",
+      "pmcid": "PMC4099173",
+      "pmid": "25057272",
+      "doi": "10.1155/2014/106940",
+      "title": "Bilateral hegu acupoints have the same effect on the heart rate variability of the healthy subjects.",
+      "journal": "Evidence-based complementary and alternative medicine : eCAM",
+      "pubdate": "2014",
+      "year": 2014,
+      "first_author": "Guangjun W",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "3676951",
+      "pmcid": "PMC3676951",
+      "pmid": "23762143",
+      "doi": "10.1155/2013/510318",
+      "title": "Effects of Moxa (Folium Artemisiae argyi) Smoke Exposure on Heart Rate and Heart Rate Variability in Healthy Young Adults: A Randomized, Controlled Human Study.",
+      "journal": "Evidence-based complementary and alternative medicine : eCAM",
+      "pubdate": "2013",
+      "year": 2013,
+      "first_author": "Cui Y",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "2831973",
+      "pmcid": "PMC2831973",
+      "pmid": "20056565",
+      "doi": "10.1289/ehp.0900818",
+      "title": "Association of heart rate variability in taxi drivers with marked changes in particulate air pollution in Beijing in 2008.",
+      "journal": "Environmental health perspectives",
+      "pubdate": "2010 Jan",
+      "year": 2010,
+      "first_author": "Wu S",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12826037",
+      "pmcid": "PMC12826037",
+      "pmid": "41584831",
+      "doi": "10.7717/peerj.20612",
+      "title": "The impact of physical activity levels and cardiorespiratory fitness on heart rate variability in overweight and obese college students: a cross-sectional study.",
+      "journal": "PeerJ",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Su M",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13071025",
+      "pmcid": "PMC13071025",
+      "pmid": "41982526",
+      "doi": "10.3389/fnins.2026.1769836",
+      "title": "Impact of initial autonomic dysfunction on long-term psychocognitive and functional prognoses in older patients with acute cerebral infarction.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Yu G",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13095702",
+      "pmcid": "PMC13095702",
+      "pmid": "42022413",
+      "doi": "10.3389/fpsyg.2026.1810615",
+      "title": "Effects of constant and incremental modes of music volume and odor concentration on vigilance.",
+      "journal": "Frontiers in psychology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Ma X",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13147504",
+      "pmcid": "PMC13147504",
+      "pmid": "42100282",
+      "doi": "10.3389/fmed.2026.1788268",
+      "title": "Efficacy and mechanisms of low-frequency TENS for common multimorbidity in older adults: protocol for a pilot randomized controlled trial.",
+      "journal": "Frontiers in medicine",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Yu A",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13179987",
+      "pmcid": "PMC13179987",
+      "pmid": "42153185",
+      "doi": "10.1007/s11571-026-10465-9",
+      "title": "Mechanisms of taVNS-induced working memory enhancement: a multimodal fNIRS-HRV-MEP study.",
+      "journal": "Cognitive neurodynamics",
+      "pubdate": "2026 Dec",
+      "year": 2026,
+      "first_author": "Wang M",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13263787",
+      "pmcid": "PMC13263787",
+      "pmid": "42290965",
+      "doi": "10.1155/crp/5718188",
+      "title": "Association Between Obesity Indices and Heart Rate Variability: A Cross-Sectional Study in Asian Young College Students.",
+      "journal": "Cardiology research and practice",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Wang J",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13438944",
+      "pmcid": "PMC13438944",
+      "pmid": "42500961",
+      "doi": "10.1177/22143602261472982",
+      "title": "Cardiac autonomic dysfunction is associated with advanced stage, fast progression and poor survival in amyotrophic lateral sclerosis.",
+      "journal": "Journal of neuromuscular diseases",
+      "pubdate": "2026 Jul 25",
+      "year": 2026,
+      "first_author": "Li Z",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13552854",
+      "pmcid": "PMC13552854",
+      "pmid": "42713248",
+      "doi": "10.52082/jssm.2026.744",
+      "title": "Effects of Hydrogen-Rich Water Supplementation on Exercise Performance, Autonomic Nervous System Recovery, and Blood Lactate Concentration During Repeated Sprint Exercise in Male University Athletes.",
+      "journal": "Journal of sports science & medicine",
+      "pubdate": "2026 Sep",
+      "year": 2026,
+      "first_author": "Chen Z",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13563889",
+      "pmcid": "PMC13563889",
+      "pmid": "42350960",
+      "doi": "10.1186/s12877-026-07789-w",
+      "title": "Effects of Baduanjin combined with cognitive training in older adults with mild cognitive impairment of mixed etiologies: a study protocol for a randomized controlled trial.",
+      "journal": "BMC geriatrics",
+      "pubdate": "2026 Jun 25",
+      "year": 2026,
+      "first_author": "Liang LB",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "13729304",
+      "pmcid": "PMC13729304",
+      "pmid": "42972507",
+      "doi": "10.1186/s12888-026-08504-0",
+      "title": "Device-derived sleep metrics and nocturnal heart rate variability for discriminating bipolar from unipolar depressive episodes in adolescents: a retrospective cross-sectional study.",
+      "journal": "BMC psychiatry",
+      "pubdate": "2026 Aug 5",
+      "year": 2026,
+      "first_author": "Yu H",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13796441",
+      "pmcid": "PMC13796441",
+      "pmid": "43094902",
+      "doi": "10.3389/fpsyt.2026.1972071",
+      "title": "Exploring the association between heart rate variability and self-efficacy: A secondary analysis of a cross-sectional pilot study.",
+      "journal": "Frontiers in psychiatry",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Ho BYW",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11798971",
+      "pmcid": "PMC11798971",
+      "pmid": "39916745",
+      "doi": "10.3389/fpsyt.2025.1485183",
+      "title": "Heart rate variability, a potential assessment tool for identifying anxiety, depression, and sleep disorders in elderly individuals.",
+      "journal": "Frontiers in psychiatry",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Liu W",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11960028",
+      "pmcid": "PMC11960028",
+      "pmid": "40165090",
+      "doi": "10.1186/s12885-025-13956-w",
+      "title": "Vagal nerve activity and cancer prognosis: a systematic review and meta-analysis.",
+      "journal": "BMC cancer",
+      "pubdate": "2025 Mar 31",
+      "year": 2025,
+      "first_author": "Huang WB",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "11970940",
+      "pmcid": "PMC11970940",
+      "pmid": "40191605",
+      "doi": "10.1063/5.0256590",
+      "title": "Photoplethysmography-based HRV analysis and machine learning for real-time stress quantification in mental health applications.",
+      "journal": "APL bioengineering",
+      "pubdate": "2025 Jun",
+      "year": 2025,
+      "first_author": "Tsai YY",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "12085050",
+      "pmcid": "PMC12085050",
+      "pmid": "40380329",
+      "doi": "10.1186/s12888-025-06911-3",
+      "title": "Heart rate variability and heart rate asymmetry in adolescents with major depressive disorder during nocturnal sleep period.",
+      "journal": "BMC psychiatry",
+      "pubdate": "2025 May 16",
+      "year": 2025,
+      "first_author": "Chen W",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12116264",
+      "pmcid": "PMC12116264",
+      "pmid": "40443406",
+      "doi": "10.1515/jtim-2025-0013",
+      "title": "An automated human-machine interaction system enhances standardization, accuracy and efficiency in cardiovascular autonomic evaluation: A multicenter, open-label, paired design study.",
+      "journal": "Journal of translational internal medicine",
+      "pubdate": "2025 Apr",
+      "year": 2025,
+      "first_author": "Fu X",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12137521",
+      "pmcid": "PMC12137521",
+      "pmid": "40056296",
+      "doi": "10.1007/s10286-025-01112-0",
+      "title": "Association between cardiac autonomic dysfunction, cognitive impairment, and survival in patients with amyotrophic lateral sclerosis.",
+      "journal": "Clinical autonomic research : official journal of the Clinical Autonomic Research Society",
+      "pubdate": "2025 Jun",
+      "year": 2025,
+      "first_author": "Li Z",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12150134",
+      "pmcid": "PMC12150134",
+      "pmid": "40492481",
+      "doi": "10.1111/1753-0407.70109",
+      "title": "Nonlinear Association Between Serum 25-Hydroxyvitamin D and Cardiac Autonomic Dysfunction in Diabetic Foot: A Threshold Effect on Heart Rate Variability.",
+      "journal": "Journal of diabetes",
+      "pubdate": "2025 Jun",
+      "year": 2025,
+      "first_author": "Bai M",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12191316",
+      "pmcid": "PMC12191316",
+      "pmid": "40563737",
+      "doi": "10.3390/brainsci15060565",
+      "title": "The Neurophysiological Paradox of AI-Induced Frustration: A Multimodal Study of Heart Rate Variability, Affective Responses, and Creative Output.",
+      "journal": "Brain sciences",
+      "pubdate": "2025 May 25",
+      "year": 2025,
+      "first_author": "Zhang H",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12225205",
+      "pmcid": "PMC12225205",
+      "pmid": "40611081",
+      "doi": "10.1186/s12906-025-04972-1",
+      "title": "Can heart rate variability demonstrate the effects and the levels of mindfulness? A repeated-measures study on experienced and novice mindfulness practitioners.",
+      "journal": "BMC complementary medicine and therapies",
+      "pubdate": "2025 Jul 3",
+      "year": 2025,
+      "first_author": "Wei Y",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12256851",
+      "pmcid": "PMC12256851",
+      "pmid": "40661664",
+      "doi": "10.3389/fphys.2025.1579929",
+      "title": "Effects of different incremental treadmill exercise protocols on the autonomic nervous system in healthy college students: a comparative study based on heart rate variability analysis.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Cao Y",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12338056",
+      "pmcid": "PMC12338056",
+      "pmid": "40792009",
+      "doi": "10.7717/peerj.19830",
+      "title": "Unveiling the mental state: validating the uBioMacpa Pro stress measurement tool among Chinese college students.",
+      "journal": "PeerJ",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Pan M",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "12524039",
+      "pmcid": "PMC12524039",
+      "pmid": "41026638",
+      "doi": "10.1530/RAF-25-0039",
+      "title": "Reduced vagal tone in women with adenomyosis.",
+      "journal": "Reproduction & fertility",
+      "pubdate": "2025 Oct 1",
+      "year": 2025,
+      "first_author": "Zeng W",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12630126",
+      "pmcid": "PMC12630126",
+      "pmid": "41282340",
+      "doi": "10.3389/fcvm.2025.1630668",
+      "title": "Heart rate variability: a multidimensional perspective from physiological marker to brain-heart axis disorders prediction.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Liu S",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12719305",
+      "pmcid": "PMC12719305",
+      "pmid": "41438235",
+      "doi": "10.3389/fnins.2025.1654796",
+      "title": "Heart rate variability and its modulation by nutrients: a narrative review on implications for cardiovascular aging.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Zhao Y",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10850923",
+      "pmcid": "PMC10850923",
+      "pmid": "38421092",
+      "doi": "10.1111/cns.14571",
+      "title": "Synchronous monitoring of brain-heart electrophysiology using heart rate variability coupled with rapid quantitative electroencephalography in orthostatic hypotension patients with α-synucleinopathies: Rapid prediction of orthostatic hypotension and preliminary exploration of brain stimulation therapy.",
+      "journal": "CNS neuroscience & therapeutics",
+      "pubdate": "2024 Feb",
+      "year": 2024,
+      "first_author": "Lin L",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "11102551",
+      "pmcid": "PMC11102551",
+      "pmid": "38762532",
+      "doi": "10.1038/s41598-024-61656-5",
+      "title": "Exploring physiological stress response evoked by passive translational acceleration in healthy adults: a pilot study utilizing electrodermal activity and heart rate variability measurements.",
+      "journal": "Scientific reports",
+      "pubdate": "2024 May 18",
+      "year": 2024,
+      "first_author": "Yu X",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11207773",
+      "pmcid": "PMC11207773",
+      "pmid": "38931788",
+      "doi": "10.3390/s24124003",
+      "title": "Developing a Five-Minute Normative Database of Heart Rate Variability for Diagnosing Cardiac Autonomic Dysregulation for Patients with Major Depressive Disorder.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2024 Jun 20",
+      "year": 2024,
+      "first_author": "Chang LH",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "11244370",
+      "pmcid": "PMC11244370",
+      "pmid": "39000984",
+      "doi": "10.3390/s24134203",
+      "title": "Multilayer Perceptron-Based Wearable Exercise-Related Heart Rate Variability Predicts Anxiety and Depression in College Students.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2024 Jun 28",
+      "year": 2024,
+      "first_author": "Li X",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11674548",
+      "pmcid": "PMC11674548",
+      "pmid": "39767896",
+      "doi": "10.3390/children11121467",
+      "title": "Nomogram Based on HRV for Predicting the Therapeutic Effects of Orthostatic Training in Children with Vasovagal Syncope.",
+      "journal": "Children (Basel, Switzerland)",
+      "pubdate": "2024 Nov 30",
+      "year": 2024,
+      "first_author": "Du X",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10011481",
+      "pmcid": "PMC10011481",
+      "pmid": "36926192",
+      "doi": "10.3389/fphys.2023.1126057",
+      "title": "Early detection of the impact of combined taxane and carboplatin treatment on autonomic nerves in patients with cervical cancer: Measurement of heart rate variability.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Liu J",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10020360",
+      "pmcid": "PMC10020360",
+      "pmid": "36936153",
+      "doi": "10.3389/fendo.2023.1103621",
+      "title": "Hypothalamic-pituitary-adrenal axis activity and its relationship to the autonomic nervous system in patients with psychogenic erectile dysfunction.",
+      "journal": "Frontiers in endocrinology",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Xu J",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10032001",
+      "pmcid": "PMC10032001",
+      "pmid": "36949420",
+      "doi": "10.1186/s12872-023-03184-0",
+      "title": "Performance of heart rate adjusted heart rate variability for risk stratification of sudden cardiac death.",
+      "journal": "BMC cardiovascular disorders",
+      "pubdate": "2023 Mar 22",
+      "year": 2023,
+      "first_author": "Yan SP",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10229199",
+      "pmcid": "PMC10229199",
+      "pmid": "37290394",
+      "doi": "10.1016/j.compbiomed.2023.107060",
+      "title": "Identification of major depression patients using machine learning models based on heart rate variability during sleep stages for pre-hospital screening.",
+      "journal": "Computers in biology and medicine",
+      "pubdate": "2023 Aug",
+      "year": 2023,
+      "first_author": "Geng D",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10351666",
+      "pmcid": "PMC10351666",
+      "pmid": "37218344",
+      "doi": "10.1002/acn3.51795",
+      "title": "Skin sympathetic nerve activity as a biomarker for outcomes in spontaneous intracerebral hemorrhage.",
+      "journal": "Annals of clinical and translational neurology",
+      "pubdate": "2023 Jul",
+      "year": 2023,
+      "first_author": "Wang W",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10690811",
+      "pmcid": "PMC10690811",
+      "pmid": "38045913",
+      "doi": "10.3389/fcvm.2023.1273156",
+      "title": "Analysis of the correlation between heart rate variability and palpitation symptoms in female patients with long COVID.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Jiang Y",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10813724",
+      "pmcid": "PMC10813724",
+      "pmid": "38248244",
+      "doi": "10.3390/brainsci14010029",
+      "title": "Heart Rate Variability during Online Video Game Playing in Habitual Gamers: Effects of Internet Addiction Scale, Ranking Score and Gaming Performance.",
+      "journal": "Brain sciences",
+      "pubdate": "2023 Dec 26",
+      "year": 2023,
+      "first_author": "Long K",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9961384",
+      "pmcid": "PMC9961384",
+      "pmid": "36836921",
+      "doi": "10.3390/life13020564",
+      "title": "A System Based on Photoplethysmography and Photobiomodulation for Autonomic Nervous System Measurement and Adjustment.",
+      "journal": "Life (Basel, Switzerland)",
+      "pubdate": "2023 Feb 17",
+      "year": 2023,
+      "first_author": "Shan YC",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "8752207",
+      "pmcid": "PMC8752207",
+      "pmid": "35028314",
+      "doi": "10.1155/2022/4286621",
+      "title": "Nicotine Ingestion Reduces Heart Rate Variability in Young Healthy Adults.",
+      "journal": "BioMed research international",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Guo QN",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "9100264",
+      "pmcid": "PMC9100264",
+      "pmid": "35590889",
+      "doi": "10.3390/s22093199",
+      "title": "Heart Rate Variability-Based Subjective Physical Fatigue Assessment.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2022 Apr 21",
+      "year": 2022,
+      "first_author": "Ni Z",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9149361",
+      "pmcid": "PMC9149361",
+      "pmid": "35651948",
+      "doi": "10.3389/fgene.2022.872920",
+      "title": "Nomogram Model Based on Clinical Risk Factors and Heart Rate Variability for Predicting All-Cause Mortality in Stage 5 CKD Patients.",
+      "journal": "Frontiers in genetics",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Gao X",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9205605",
+      "pmcid": "PMC9205605",
+      "pmid": "35720009",
+      "doi": "10.3389/fonc.2022.804242",
+      "title": "Differences in the Impact of Heart Rate Variability on the Surgical Approach in Patients With Early Cervical Cancer: Laparoscopic versus Open Surgery.",
+      "journal": "Frontiers in oncology",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Liu J",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9222574",
+      "pmcid": "PMC9222574",
+      "pmid": "35742289",
+      "doi": "10.3390/ijerph19127042",
+      "title": "Effect of Transcranial Pulsed Current Stimulation on Fatigue Delay after Medium-Intensity Training.",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2022 Jun 8",
+      "year": 2022,
+      "first_author": "Wu Q",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9225566",
+      "pmcid": "PMC9225566",
+      "pmid": "35743745",
+      "doi": "10.3390/jpm12060960",
+      "title": "Anxiety Is a Mediator between Heart Rate Variability and Quality of Life in Chronic Obstructive Pulmonary Disease.",
+      "journal": "Journal of personalized medicine",
+      "pubdate": "2022 Jun 12",
+      "year": 2022,
+      "first_author": "Wu DW",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9262089",
+      "pmcid": "PMC9262089",
+      "pmid": "35811701",
+      "doi": "10.3389/fcvm.2022.931219",
+      "title": "The Mechanism of Cardiac Sympathetic Activity Assessment Methods: Current Knowledge.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Li J",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9300325",
+      "pmcid": "PMC9300325",
+      "pmid": "35872875",
+      "doi": "10.1155/2022/1041688",
+      "title": "Effects of Vibration Training on Weight Loss and Heart Rate Variability in the Obese Female College Students.",
+      "journal": "BioMed research international",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Deng W",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "9553494",
+      "pmcid": "PMC9553494",
+      "pmid": "36262992",
+      "doi": "10.1155/2022/9551263",
+      "title": "Changes of Short-Term Heart Rate Variability and Vertebral Artery Magnetic Resonance Angiography in Patients with Cervical Vertigo.",
+      "journal": "Contrast media & molecular imaging",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Yin Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9632923",
+      "pmcid": "PMC9632923",
+      "pmid": "36327249",
+      "doi": "10.1371/journal.pone.0277090",
+      "title": "Circadian stage-dependent and stimulation duration effects of transcutaneous auricular vagus nerve stimulation on heart rate variability.",
+      "journal": "PloS one",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Geng D",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9659603",
+      "pmcid": "PMC9659603",
+      "pmid": "36386351",
+      "doi": "10.3389/fcvm.2022.1044797",
+      "title": "Impaired heart rate variability in patients with arrhythmogenic cardiomyopathy: A multicenter retrospective study in China.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Zhang B",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "9768093",
+      "pmcid": "PMC9768093",
+      "pmid": "35773441",
+      "doi": "10.1007/s11357-022-00616-1",
+      "title": "The role of age-associated autonomic dysfunction in inflammation and endothelial dysfunction.",
+      "journal": "GeroScience",
+      "pubdate": "2022 Dec",
+      "year": 2022,
+      "first_author": "Jiang Y",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9823989",
+      "pmcid": "PMC9823989",
+      "pmid": "36616927",
+      "doi": "10.3390/s23010328",
+      "title": "Sleep Quality Evaluation Based on Single-Lead Wearable Cardiac Cycle Acquisition Device.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2022 Dec 28",
+      "year": 2022,
+      "first_author": "Li Y",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7910056",
+      "pmcid": "PMC7910056",
+      "pmid": "33680067",
+      "doi": "10.1155/2021/8883460",
+      "title": "The Specific and Nonspecific Effects of Tai Chi and Its Possible Central Responses: A Protocol of Neuroimaging Study.",
+      "journal": "Evidence-based complementary and alternative medicine : eCAM",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Liu T",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "8146536",
+      "pmcid": "PMC8146536",
+      "pmid": "33924819",
+      "doi": "10.3390/e23050540",
+      "title": "Short-Term Effect of Percutaneous Coronary Intervention on Heart Rate Variability in Patients with Coronary Artery Disease.",
+      "journal": "Entropy (Basel, Switzerland)",
+      "pubdate": "2021 Apr 28",
+      "year": 2021,
+      "first_author": "Yan C",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "8572591",
+      "pmcid": "PMC8572591",
+      "pmid": "34754310",
+      "doi": "10.1155/2021/1945488",
+      "title": "Correlation between Palpitations below the Heart in Traditional Chinese Medicine and Autonomic Nerve Function Based on Heart Rate Variability: A Case-Control Study.",
+      "journal": "Evidence-based complementary and alternative medicine : eCAM",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Song C",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "8700114",
+      "pmcid": "PMC8700114",
+      "pmid": "34945975",
+      "doi": "10.3390/e23121669",
+      "title": "Similarity Changes Analysis for Heart Rate Fluctuation Regularity as a New Screening Method for Congestive Heart Failure.",
+      "journal": "Entropy (Basel, Switzerland)",
+      "pubdate": "2021 Dec 11",
+      "year": 2021,
+      "first_author": "Liu Z",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "8716438",
+      "pmcid": "PMC8716438",
+      "pmid": "34977176",
+      "doi": "10.3389/fcvm.2021.749297",
+      "title": "Relationship Between Heart Rate Variability and Pulse Rate Variability Measures in Patients After Coronary Artery Bypass Graft Surgery.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Chen YS",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "8763843",
+      "pmcid": "PMC8763843",
+      "pmid": "35058822",
+      "doi": "10.3389/fpsyt.2021.781673",
+      "title": "Using 24-h Heart Rate Variability to Investigate the Sleep Quality and Depression Symptoms of Medical Students.",
+      "journal": "Frontiers in psychiatry",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Guo X",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "7068065",
+      "pmcid": "PMC7068065",
+      "pmid": "31854019",
+      "doi": "10.1002/clc.23312",
+      "title": "Retrospective cohort analysis of heart rate variability in patients with high altitude pulmonary hypertension in Tibet.",
+      "journal": "Clinical cardiology",
+      "pubdate": "2020 Mar",
+      "year": 2020,
+      "first_author": "Qian Z",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "7281861",
+      "pmcid": "PMC7281861",
+      "pmid": "31972509",
+      "doi": "10.1016/j.sleep.2019.11.1259",
+      "title": "Sleep heart rate variability assists the automatic prediction of long-term cardiovascular outcomes.",
+      "journal": "Sleep medicine",
+      "pubdate": "2020 Mar",
+      "year": 2020,
+      "first_author": "Zhang L",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7696627",
+      "pmcid": "PMC7696627",
+      "pmid": "33212769",
+      "doi": "10.3390/ijerph17228499",
+      "title": "Sex Differences in Time-Domain and Frequency-Domain Heart Rate Variability Measures of Fatigued Drivers.",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2020 Nov 17",
+      "year": 2020,
+      "first_author": "Zeng C",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7710256",
+      "pmcid": "PMC7710256",
+      "pmid": "33235125",
+      "doi": "10.1097/MD.0000000000023430",
+      "title": "Heart rate variability and inflammatory bowel disease in humans: A systematic review and meta-analysis.",
+      "journal": "Medicine",
+      "pubdate": "2020 Nov 25",
+      "year": 2020,
+      "first_author": "Kim KN",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8183808",
+      "pmcid": "PMC8183808",
+      "pmid": "34113874",
+      "doi": "10.1016/j.hroo.2020.06.001",
+      "title": "Acupuncture at the auricular branch of the vagus nerve enhances heart rate variability in humans: An exploratory study.",
+      "journal": "Heart rhythm O2",
+      "pubdate": "2020 Aug",
+      "year": 2020,
+      "first_author": "Boehmer AA",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "6987371",
+      "pmcid": "PMC6987371",
+      "pmid": "32038467",
+      "doi": "10.3389/fneur.2019.01411",
+      "title": "The Association of Autonomic Nervous System Function With Ischemic Stroke, and Treatment Strategies.",
+      "journal": "Frontiers in neurology",
+      "pubdate": "2019",
+      "year": 2019,
+      "first_author": "Zhao M",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "5839007",
+      "pmcid": "PMC5839007",
+      "pmid": "29506482",
+      "doi": "10.1186/s12882-018-0843-3",
+      "title": "Increased circulating bioactive C-type natriuretic peptide is associated with reduced heart rate variability in patients with chronic kidney disease.",
+      "journal": "BMC nephrology",
+      "pubdate": "2018 Mar 5",
+      "year": 2018,
+      "first_author": "Wang L",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "5377246",
+      "pmcid": "PMC5377246",
+      "pmid": "28367952",
+      "doi": "10.1038/srep45322",
+      "title": "B-vitamin Supplementation Mitigates Effects of Fine Particles on Cardiac Autonomic Dysfunction and Inflammation: A Pilot Human Intervention Trial.",
+      "journal": "Scientific reports",
+      "pubdate": "2017 Apr 3",
+      "year": 2017,
+      "first_author": "Zhong J",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "5440909",
+      "pmcid": "PMC5440909",
+      "pmid": "28532415",
+      "doi": "10.1186/s12906-017-1787-z",
+      "title": "Hemodynamic changes caused by acupuncture in healthy volunteers: a prospective, single-arm exploratory clinical study.",
+      "journal": "BMC complementary and alternative medicine",
+      "pubdate": "2017 May 22",
+      "year": 2017,
+      "first_author": "Kim TH",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "4902364",
+      "pmcid": "PMC4902364",
+      "pmid": "27227940",
+      "doi": "10.1097/MD.0000000000003749",
+      "title": "Cardiac Autonomic Function in Patients With Ankylosing Spondylitis: A Case-Control Study.",
+      "journal": "Medicine",
+      "pubdate": "2016 May",
+      "year": 2016,
+      "first_author": "Wei CY",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "5210325",
+      "pmcid": "PMC5210325",
+      "pmid": "27799236",
+      "doi": "10.1161/JAHA.116.003833",
+      "title": "Effects of Statin on Arrhythmia and Heart Rate Variability in Healthy Persons With 48-Hour Sleep Deprivation.",
+      "journal": "Journal of the American Heart Association",
+      "pubdate": "2016 Oct 31",
+      "year": 2016,
+      "first_author": "Chen WR",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "4309304",
+      "pmcid": "PMC4309304",
+      "pmid": "25685174",
+      "doi": "10.1155/2015/516826",
+      "title": "Extraction of heart rate variability from smartphone photoplethysmograms.",
+      "journal": "Computational and mathematical methods in medicine",
+      "pubdate": "2015",
+      "year": 2015,
+      "first_author": "Peng RC",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "4433678",
+      "pmcid": "PMC4433678",
+      "pmid": "26120346",
+      "doi": "10.1155/2015/268471",
+      "title": "Effects of GUASHA on Heart Rate Variability in Healthy Male Volunteers under Normal Condition and Weightlifters after Weightlifting Training Sessions.",
+      "journal": "Evidence-based complementary and alternative medicine : eCAM",
+      "pubdate": "2015",
+      "year": 2015,
+      "first_author": "Wang X",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "4521861",
+      "pmcid": "PMC4521861",
+      "pmid": "26230083",
+      "doi": "10.1371/journal.pone.0133971",
+      "title": "Cardiac Dysregulation and Myocardial Injury in a 6-Hydroxydopamine-Induced Rat Model of Sympathetic Denervation.",
+      "journal": "PloS one",
+      "pubdate": "2015",
+      "year": 2015,
+      "first_author": "Jiang YH",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "4665692",
+      "pmcid": "PMC4665692",
+      "pmid": "26668634",
+      "doi": "10.3892/etm.2015.2784",
+      "title": "Effect of changes in sympathovagal balance on the accuracy of heart rate variability obtained from photoplethysmography.",
+      "journal": "Experimental and therapeutic medicine",
+      "pubdate": "2015 Dec",
+      "year": 2015,
+      "first_author": "Chen X",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "3991576",
+      "pmcid": "PMC3991576",
+      "pmid": "24747432",
+      "doi": "10.1371/journal.pone.0093399",
+      "title": "A new approach to detect congestive heart failure using short-term heart rate variability measures.",
+      "journal": "PloS one",
+      "pubdate": "2014",
+      "year": 2014,
+      "first_author": "Liu G",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "4393852",
+      "pmcid": "PMC4393852",
+      "pmid": "24627303",
+      "doi": "10.1136/oemed-2013-101884",
+      "title": "A community study of the effect of polycyclic aromatic hydrocarbon metabolites on heart rate variability based on the Framingham risk score.",
+      "journal": "Occupational and environmental medicine",
+      "pubdate": "2014 May",
+      "year": 2014,
+      "first_author": "Feng Y",
+      "query_tags": [
+        "Q2_healthy_controls_students",
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "3574854",
+      "pmcid": "PMC3574854",
+      "pmid": "23339829",
+      "doi": "10.1186/1471-230X-13-18",
+      "title": "Physiologic and laboratory correlates of depression, anxiety, and poor sleep in liver cirrhosis.",
+      "journal": "BMC gastroenterology",
+      "pubdate": "2013 Jan 22",
+      "year": 2013,
+      "first_author": "Ko FY",
+      "query_tags": [
+        "Q1_normative_chinese",
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "12770316",
+      "pmcid": "PMC12770316",
+      "pmid": "41491847",
+      "doi": "10.1038/s41598-025-29694-9",
+      "title": "Association of diurnal blood pressure patterns with heart rate variability and retinopathy in patients with essential hypertension.",
+      "journal": "Scientific reports",
+      "pubdate": "2026 Jan 5",
+      "year": 2026,
+      "first_author": "Gong F",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12868892",
+      "pmcid": "PMC12868892",
+      "pmid": "41545509",
+      "doi": "10.1038/s41598-025-34682-0",
+      "title": "HRV features as potential biomarkers for auxiliary diagnosis in epilepsy.",
+      "journal": "Scientific reports",
+      "pubdate": "2026 Jan 16",
+      "year": 2026,
+      "first_author": "Li Y",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12899100",
+      "pmcid": "PMC12899100",
+      "pmid": "41682465",
+      "doi": "10.3390/s26030949",
+      "title": "Physiological Assessment of Mental Stress in Construction Workers Under High-Risk Working Conditions: ECG-Based Field Measurements on Inexperienced Scaffolders.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2026 Feb 2",
+      "year": 2026,
+      "first_author": "Lei L",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "12913613",
+      "pmcid": "PMC12913613",
+      "pmid": "41617914",
+      "doi": "10.1038/s41598-026-35996-3",
+      "title": "A systematic review and meta-analysis of the mechanism of action of Tai Chi on cardiovascular disease: evidence map of aerobic and mind-body exercise pathways.",
+      "journal": "Scientific reports",
+      "pubdate": "2026 Jan 30",
+      "year": 2026,
+      "first_author": "Liu J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12941691",
+      "pmcid": "PMC12941691",
+      "pmid": "41745379",
+      "doi": "10.3390/jpm16020087",
+      "title": "Resting State Heart Rate Variability in Depression: An Introductory Narrative Review of Cross-Sectional and Longitudinal Evidence.",
+      "journal": "Journal of personalized medicine",
+      "pubdate": "2026 Feb 3",
+      "year": 2026,
+      "first_author": "Van Assche E",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12976007",
+      "pmcid": "PMC12976007",
+      "pmid": "41822413",
+      "doi": "10.3389/fpsyg.2026.1750786",
+      "title": "Effect of music intervention on heart rate variability: a systematic review and meta-analysis of randomized controlled trials.",
+      "journal": "Frontiers in psychology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Zhang E",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12989347",
+      "pmcid": "PMC12989347",
+      "pmid": "41847339",
+      "doi": "10.3389/fphys.2026.1762922",
+      "title": "The acute effects of esports on heart rate variability: a systematic review and meta-analysis.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Lyu H",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "13023460",
+      "pmcid": "PMC13023460",
+      "pmid": "41898011",
+      "doi": "10.3390/bs16030349",
+      "title": "Human-like, Animal-like, or Object-like? The Impact of LLM-Based Virtual Doctor Avatar Design on User Emotion, Physiology, and Experience.",
+      "journal": "Behavioral sciences (Basel, Switzerland)",
+      "pubdate": "2026 Mar 1",
+      "year": 2026,
+      "first_author": "Zhang H",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "13055006",
+      "pmcid": "PMC13055006",
+      "pmid": "41872883",
+      "doi": "10.1186/s12888-026-08001-4",
+      "title": "Effects of transcranial pulsed current stimulation on sleep quality in Student-Athletes with different types of sleep disorders.",
+      "journal": "BMC psychiatry",
+      "pubdate": "2026 Mar 23",
+      "year": 2026,
+      "first_author": "Wu Q",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "13057104",
+      "pmcid": "PMC13057104",
+      "pmid": "41959732",
+      "doi": "10.1007/s13755-026-00450-1",
+      "title": "Detecting stress from videos via intra-subject and inter-subject learning.",
+      "journal": "Health information science and systems",
+      "pubdate": "2026 Dec",
+      "year": 2026,
+      "first_author": "Ding Y",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13074661",
+      "pmcid": "PMC13074661",
+      "pmid": "41977900",
+      "doi": "10.3390/s26072114",
+      "title": "Investigation of Heart Rate Variability Indices in Motion Sickness.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2026 Mar 28",
+      "year": 2026,
+      "first_author": "Ponsiglione AM",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13074747",
+      "pmcid": "PMC13074747",
+      "pmid": "41977965",
+      "doi": "10.3390/s26072181",
+      "title": "HRV-Based Multimodal Physiological Signal Monitoring Using Wearable Biosensors in Human-Computer Interaction: Cognitive Load in Real-Time Strategy Games.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2026 Apr 1",
+      "year": 2026,
+      "first_author": "Shi Y",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13082934",
+      "pmcid": "PMC13082934",
+      "pmid": "42005314",
+      "doi": "10.3389/fphys.2026.1785406",
+      "title": "Immediate impacts of low-temperature exposure on cardiac autonomic modulation, neuromuscular efficiency, and postural stability in older adults Yangko dancers - a randomized controlled trial.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Fu L",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "13120035",
+      "pmcid": "PMC13120035",
+      "pmid": "42076453",
+      "doi": "10.3390/s26082345",
+      "title": "A Narrative Review of AI Frameworks for Chronic Stress Detection Using Physiological Sensing: Resting, Longitudinal, and Reactivity Perspectives.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2026 Apr 10",
+      "year": 2026,
+      "first_author": "Nugroho T",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13125934",
+      "pmcid": "PMC13125934",
+      "pmid": "42047109",
+      "doi": "10.1017/S0033291726104218",
+      "title": "Modulating empathy with tDCS: dissociable roles of rTPJ and lDLPFC.",
+      "journal": "Psychological medicine",
+      "pubdate": "2026 Apr 28",
+      "year": 2026,
+      "first_author": "Li X",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13130245",
+      "pmcid": "PMC13130245",
+      "pmid": "41693403",
+      "doi": "10.1017/neu.2026.10064",
+      "title": "Sleep state is superior to resting state for heart rate variability assessment in major depressive disorder.",
+      "journal": "Acta neuropsychiatrica",
+      "pubdate": "2026 Feb 16",
+      "year": 2026,
+      "first_author": "Chen S",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13161060",
+      "pmcid": "PMC13161060",
+      "pmid": "42131179",
+      "doi": "10.3389/fpsyt.2026.1786613",
+      "title": "Specific associations between heart rate variability and motor domains in children with attention-deficit/hyperactivity disorder: a comparative study.",
+      "journal": "Frontiers in psychiatry",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Chen J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13169770",
+      "pmcid": "PMC13169770",
+      "pmid": "41923229",
+      "doi": "10.1186/s12911-026-03455-8",
+      "title": "Re-evaluating heart rate variability biomarkers for glucose sensing: the impact of age normalisation and subject-independent validation.",
+      "journal": "BMC medical informatics and decision making",
+      "pubdate": "2026 Apr 1",
+      "year": 2026,
+      "first_author": "Azam MB",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13180579",
+      "pmcid": "PMC13180579",
+      "pmid": "42158084",
+      "doi": "10.3389/fcvm.2026.1740664",
+      "title": "Effect of bucladesine calcium combined with metoprolol on heart rate variability and cardiac function prognosis in heart failure patients with chronic arrhythmias.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Sun M",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13198993",
+      "pmcid": "PMC13198993",
+      "pmid": "42199788",
+      "doi": "10.3389/fendo.2026.1809146",
+      "title": "Dapagliflozin associates with heart rate variability decline in T2DM patients on GLP-1 receptor agonist therapy: a prospective observational study.",
+      "journal": "Frontiers in endocrinology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Wang Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13274824",
+      "pmcid": "PMC13274824",
+      "pmid": "42318270",
+      "doi": "10.52082/jssm.2026.476",
+      "title": "Machine Learning-Based Classification of Alertness Levels in Elite Shooting Athletes Using Heart Rate Variability.",
+      "journal": "Journal of sports science & medicine",
+      "pubdate": "2026 Jun",
+      "year": 2026,
+      "first_author": "Lu J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13416336",
+      "pmcid": "PMC13416336",
+      "pmid": "42528959",
+      "doi": "10.3389/fcvm.2026.1755369",
+      "title": "Study on the correlation between ventricular arrhythmia and heart rate variability in patients with coronary heart disease.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Guan X",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13453828",
+      "pmcid": "PMC13453828",
+      "pmid": "42577285",
+      "doi": "10.3389/fmed.2026.1890716",
+      "title": "Postprandial attenuation of gastric slow waves in anxiety-depression, with and without functional dyspepsia: associations with heart rate variability and sleep quality.",
+      "journal": "Frontiers in medicine",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Du L",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13477908",
+      "pmcid": "PMC13477908",
+      "pmid": "42609212",
+      "doi": "10.3389/fneur.2026.1903721",
+      "title": "Heart rate variability in epilepsy and its association with disease duration: a retrospective case-control study.",
+      "journal": "Frontiers in neurology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Xu J",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13503611",
+      "pmcid": "PMC13503611",
+      "pmid": "42643459",
+      "doi": "10.3389/fpsyg.2026.1841820",
+      "title": "Effects of product visual design consistency on brand recognition and state anxiety: a psychophysiological study integrating heart rate variability and self-report measures.",
+      "journal": "Frontiers in psychology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Yang Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13522768",
+      "pmcid": "PMC13522768",
+      "pmid": "42666434",
+      "doi": "10.3389/fcvm.2026.1899142",
+      "title": "Enhanced ECG signal based on heart rate variability: validation of the direct TR correction sequence in diabetes.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Yang S",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13522816",
+      "pmcid": "PMC13522816",
+      "pmid": "42666739",
+      "doi": "10.3389/fphys.2026.1935418",
+      "title": "Vagal pathways and heart rate variability in recovery after caesarean delivery: a framework for multimodal autonomic-immune phenotyping.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Zhang Y",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13560412",
+      "pmcid": "PMC13560412",
+      "pmid": "42715390",
+      "doi": "10.1080/15502783.2026.2728354",
+      "title": "A study on the differences in recovery effects of different types of nutritional supplements on competitive performance of esports athletes under mental fatigue.",
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "pubdate": "2026 Dec 30",
+      "year": 2026,
+      "first_author": "Chong Y",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13581832",
+      "pmcid": "PMC13581832",
+      "pmid": "42755860",
+      "doi": "10.3389/fpsyg.2026.1859697",
+      "title": "Emotion recognition in cross-linguistic legal context: a comparison between human-based and computational approaches.",
+      "journal": "Frontiers in psychology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Li J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13593451",
+      "pmcid": "PMC13593451",
+      "pmid": "42774123",
+      "doi": "10.3389/fnins.2026.1926299",
+      "title": "Early prediction of post-stroke depression using polysomnography parameters: a prospective cohort study.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Chen L",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13598969",
+      "pmcid": "PMC13598969",
+      "pmid": "42780882",
+      "doi": "10.3389/fphys.2026.1881568",
+      "title": "Balancing the autonomic scale: the promise of transcutaneous vagus nerve stimulation in combating cardiovascular diseases.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Tong Y",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13624442",
+      "pmcid": "PMC13624442",
+      "pmid": "42818966",
+      "doi": "10.12669/pjms.42.9.20249",
+      "title": "Analysis of clinical and heart rate variability parameters associated with single-vessel and multivessel coronary artery disease: A retrospective study.",
+      "journal": "Pakistan journal of medical sciences",
+      "pubdate": "2026 Sep",
+      "year": 2026,
+      "first_author": "Zhu M",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13627346",
+      "pmcid": "PMC13627346",
+      "pmid": "42824361",
+      "doi": "10.3389/fneur.2026.1935888",
+      "title": "Reduced 24-hour heart rate variability in neurosyphilis: a retrospective case-control study.",
+      "journal": "Frontiers in neurology",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Jin S",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13667429",
+      "pmcid": "PMC13667429",
+      "pmid": "42884299",
+      "doi": "10.3390/s26196099",
+      "title": "Exploratory Temporal Dynamics of Heart-Rate Variability During a Prolonged 2-Back Task Under Nap-Deprivation Conditions.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2026 Sep 25",
+      "year": 2026,
+      "first_author": "Meng D",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "13710458",
+      "pmcid": "PMC13710458",
+      "pmid": "41639538",
+      "doi": "10.1007/s40279-025-02365-5",
+      "title": "Association Between Physical Activity, Heart Rate Variability and Major Depressive Disorders: An Umbrella Review.",
+      "journal": "Sports medicine (Auckland, N.Z.)",
+      "pubdate": "2026 Mar",
+      "year": 2026,
+      "first_author": "Kreppke JN",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13727664",
+      "pmcid": "PMC13727664",
+      "pmid": "41844868",
+      "doi": "10.1038/s41370-026-00848-9",
+      "title": "An innovative method of evaluating the association of heat exposure and heart rate variability in a panel of agricultural workers with small and lightweight personal sensors.",
+      "journal": "Journal of exposure science & environmental epidemiology",
+      "pubdate": "2026 Nov",
+      "year": 2026,
+      "first_author": "Candice Lung SC",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "13741689",
+      "pmcid": "PMC13741689",
+      "pmid": "42989127",
+      "doi": "10.1186/s12872-026-06431-2",
+      "title": "Effects of 8-week brisk walking combined with table tennis exercise on cardiovascular function in middle-aged and elderly individuals.",
+      "journal": "BMC cardiovascular disorders",
+      "pubdate": "2026 Aug 10",
+      "year": 2026,
+      "first_author": "Su C",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "13800612",
+      "pmcid": "PMC13800612",
+      "pmid": "43088269",
+      "doi": "10.3390/brainsci16111153",
+      "title": "Neuropsychological and Cardiovascular Autonomic Findings Across Thalamic and Insular Stroke: A Narrative Review.",
+      "journal": "Brain sciences",
+      "pubdate": "2026 Oct 23",
+      "year": 2026,
+      "first_author": "Ntinopoulou E",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "13811268",
+      "pmcid": "PMC13811268",
+      "pmid": "43101748",
+      "doi": "10.2147/NDT.S647010",
+      "title": "Altered Autonomic Function in Generalized Anxiety Disorder: A Case-Control Study Combining Heart Rate Variability and Sympathetic Skin Response in China.",
+      "journal": "Neuropsychiatric disease and treatment",
+      "pubdate": "2026",
+      "year": 2026,
+      "first_author": "Chen P",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11724674",
+      "pmcid": "PMC11724674",
+      "pmid": "39801928",
+      "doi": "10.2147/IJGM.S485492",
+      "title": "Sex-Specific Analysis of the Relationship Between Ventricular Premature Contractions Frequency Distribution and Heart Rate: A Cross-Sectional Study in Chinese Adults.",
+      "journal": "International journal of general medicine",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Li Z",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "11820356",
+      "pmcid": "PMC11820356",
+      "pmid": "39943329",
+      "doi": "10.3390/s25030690",
+      "title": "Implementation of Wearable Technology for Remote Heart Rate Variability Biofeedback in Cardiac Rehabilitation.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2025 Jan 24",
+      "year": 2025,
+      "first_author": "Hu T",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "11888926",
+      "pmcid": "PMC11888926",
+      "pmid": "40060106",
+      "doi": "10.2147/PRBM.S499936",
+      "title": "Effects of Baduanjin Exercise on Depression Severity and Heart Rate Variability in Adults with Major Depressive Disorder: A Pilot Randomized Controlled Trial.",
+      "journal": "Psychology research and behavior management",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Ye J",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11934371",
+      "pmcid": "PMC11934371",
+      "pmid": "40132838",
+      "doi": "10.1136/bmjopen-2024-092826",
+      "title": "Effects of poststroke heart rate variability on the neurological impairment severity and the prognosis among patients with ischaemic stroke: a scoping review.",
+      "journal": "BMJ open",
+      "pubdate": "2025 Mar 24",
+      "year": 2025,
+      "first_author": "Zhang R",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12008963",
+      "pmcid": "PMC12008963",
+      "pmid": "40251653",
+      "doi": "10.1186/s40001-025-02583-7",
+      "title": "Insight on the relationship between heart rate variability parameters and the risk of stroke among non-valvular paroxysmal atrial fibrillation patients.",
+      "journal": "European journal of medical research",
+      "pubdate": "2025 Apr 19",
+      "year": 2025,
+      "first_author": "Bu Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12025234",
+      "pmcid": "PMC12025234",
+      "pmid": "40277515",
+      "doi": "10.3390/bios15040202",
+      "title": "Fusing Wearable Biosensors with Artificial Intelligence for Mental Health Monitoring: A Systematic Review.",
+      "journal": "Biosensors",
+      "pubdate": "2025 Mar 21",
+      "year": 2025,
+      "first_author": "Kargarandehkordi A",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12028506",
+      "pmcid": "PMC12028506",
+      "pmid": "40283110",
+      "doi": "10.3390/life15040555",
+      "title": "Acute Effects of Rest Redistribution Training on Physical and Physiological Responses in Anxious Female College Students.",
+      "journal": "Life (Basel, Switzerland)",
+      "pubdate": "2025 Mar 28",
+      "year": 2025,
+      "first_author": "Cheng W",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "12034550",
+      "pmcid": "PMC12034550",
+      "pmid": "40297780",
+      "doi": "10.3389/fphys.2025.1535331",
+      "title": "Heart rate variability with circadian rhythm removed achieved high accuracy for stress assessment across all times throughout the day.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Shen Y",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12091237",
+      "pmcid": "PMC12091237",
+      "pmid": "40395407",
+      "doi": "10.2147/NDT.S515306",
+      "title": "The Roles of Heart Rate Variability in Cerebral Stroke.",
+      "journal": "Neuropsychiatric disease and treatment",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Wang H",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12110591",
+      "pmcid": "PMC12110591",
+      "pmid": "40426815",
+      "doi": "10.3390/children12050636",
+      "title": "Features of Clinical Manifestations and Heart Rate Variability in Children with Malignant Vasovagal Syncope.",
+      "journal": "Children (Basel, Switzerland)",
+      "pubdate": "2025 May 15",
+      "year": 2025,
+      "first_author": "Xu W",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12141787",
+      "pmcid": "PMC12141787",
+      "pmid": "40488193",
+      "doi": "10.1002/fsn3.70340",
+      "title": "Association of Vitamin D Deficiency With Abnormal Electrocardiographic Activity Among Healthy People.",
+      "journal": "Food science & nutrition",
+      "pubdate": "2025 Jun",
+      "year": 2025,
+      "first_author": "Yang L",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12147006",
+      "pmcid": "PMC12147006",
+      "pmid": "40495842",
+      "doi": "10.5498/wjp.v15.i5.103269",
+      "title": "Association of heart rate variability index with depressive symptoms and lung function in chronic obstructive pulmonary disease.",
+      "journal": "World journal of psychiatry",
+      "pubdate": "2025 May 19",
+      "year": 2025,
+      "first_author": "Yang YP",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12203868",
+      "pmcid": "PMC12203868",
+      "pmid": "40584422",
+      "doi": "10.1016/j.ibneur.2025.04.002",
+      "title": "Comparative analysis of autonomic nervous system function in patients with postural orthostatic tachycardia syndrome versus a head-up tilt testing-negative cohort.",
+      "journal": "IBRO neuroscience reports",
+      "pubdate": "2025 Jun",
+      "year": 2025,
+      "first_author": "Li JX",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12240206",
+      "pmcid": "PMC12240206",
+      "pmid": "40622202",
+      "doi": "10.1167/tvst.14.7.4",
+      "title": "Investigating the Role of Autonomic Dysfunction in the Pathogenesis of Depression-Related Dry Eye.",
+      "journal": "Translational vision science & technology",
+      "pubdate": "2025 Jul 1",
+      "year": 2025,
+      "first_author": "Wang D",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "12275342",
+      "pmcid": "PMC12275342",
+      "pmid": "40682204",
+      "doi": "10.1186/s40359-025-03140-x",
+      "title": "Tactile and olfactory stimulation reduce anxiety and enhance autonomic balance: a multisensory approach for healthcare settings.",
+      "journal": "BMC psychology",
+      "pubdate": "2025 Jul 18",
+      "year": 2025,
+      "first_author": "Xie J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12306044",
+      "pmcid": "PMC12306044",
+      "pmid": "40721786",
+      "doi": "10.1186/s12944-025-02626-2",
+      "title": "Association between visceral fat area and heart rate variability in high altitude migrants with OSA: the mediating effect of insulin resistance.",
+      "journal": "Lipids in health and disease",
+      "pubdate": "2025 Jul 28",
+      "year": 2025,
+      "first_author": "Jia S",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12387955",
+      "pmcid": "PMC12387955",
+      "pmid": "40868839",
+      "doi": "10.3390/life15081191",
+      "title": "Inspiratory Muscle Training Improves Respiratory Muscle Strength and Cardiovascular Autonomic Regulation in Obese Young Men.",
+      "journal": "Life (Basel, Switzerland)",
+      "pubdate": "2025 Jul 27",
+      "year": 2025,
+      "first_author": "Ren Z",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "12394884",
+      "pmcid": "PMC12394884",
+      "pmid": "40895095",
+      "doi": "10.3389/fneur.2025.1556784",
+      "title": "Effects of sleep deprivation on heart rate variability: a systematic review and meta-analysis.",
+      "journal": "Frontiers in neurology",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Zhang S",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12444072",
+      "pmcid": "PMC12444072",
+      "pmid": "40979697",
+      "doi": "10.1177/20552076251377938",
+      "title": "Smartwatch-based ventilatory assessment for COPD screening: A diagnostic accuracy study.",
+      "journal": "Digital health",
+      "pubdate": "2025 Jan-Dec",
+      "year": 2025,
+      "first_author": "Chen Y",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "12450113",
+      "pmcid": "PMC12450113",
+      "pmid": "40934670",
+      "doi": "10.1016/j.envint.2025.109764",
+      "title": "Cardiac electrophysiological responses to traffic pollution in adults with or without chronic cardiopulmonary diseases.",
+      "journal": "Environment international",
+      "pubdate": "2025 Sep",
+      "year": 2025,
+      "first_author": "Meng X",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12488468",
+      "pmcid": "PMC12488468",
+      "pmid": "41048303",
+      "doi": "10.3389/fpubh.2025.1662196",
+      "title": "Effects of sedentary discontinuous intervention on physiological function and mental health of middle school students.",
+      "journal": "Frontiers in public health",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Li W",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "12491254",
+      "pmcid": "PMC12491254",
+      "pmid": "41048520",
+      "doi": "10.3389/fcvm.2025.1590701",
+      "title": "Associations of vitamin D with coronary revascularization and heart rate variability in hypertensive patients.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Li Z",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "12492808",
+      "pmcid": "PMC12492808",
+      "pmid": "41039327",
+      "doi": "10.1186/s12888-025-07256-7",
+      "title": "The association between heart rate variability and inflammatory markers in first-episode depressed patients with different sleep quality.",
+      "journal": "BMC psychiatry",
+      "pubdate": "2025 Oct 2",
+      "year": 2025,
+      "first_author": "Alimu A",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12504718",
+      "pmcid": "PMC12504718",
+      "pmid": "41057512",
+      "doi": "10.1038/s41598-025-18889-9",
+      "title": "SHAP-driven insights into multimodal data: behavior phase prediction for industrial safety applications.",
+      "journal": "Scientific reports",
+      "pubdate": "2025 Oct 7",
+      "year": 2025,
+      "first_author": "Li X",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "12510945",
+      "pmcid": "PMC12510945",
+      "pmid": "41079364",
+      "doi": "10.3389/fneur.2025.1634946",
+      "title": "Effects of Chinese cervical fixed-point rotation manipulation on heart rate variability in patients with sympathetic cervical spondylosis based on the theory of biomechanical equilibrium: a study protocol for a randomized controlled trial.",
+      "journal": "Frontiers in neurology",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Zeng X",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12534543",
+      "pmcid": "PMC12534543",
+      "pmid": "41107279",
+      "doi": "10.1038/s41597-025-05936-3",
+      "title": "A ballistocardiogram dataset with reference ECG signals for bed-based heart rhythm assessment.",
+      "journal": "Scientific data",
+      "pubdate": "2025 Oct 17",
+      "year": 2025,
+      "first_author": "Qiu J",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12552100",
+      "pmcid": "PMC12552100",
+      "pmid": "41021447",
+      "doi": "10.1093/gerona/glaf204",
+      "title": "Association between ultra-short heart rate variability and risk of Parkinson's disease: a prospective cohort study.",
+      "journal": "The journals of gerontology. Series A, Biological sciences and medical sciences",
+      "pubdate": "2025 Oct 5",
+      "year": 2025,
+      "first_author": "Wang R",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12561395",
+      "pmcid": "PMC12561395",
+      "pmid": "41153819",
+      "doi": "10.3390/biomedicines13102539",
+      "title": "A Systematic Review of Literature on the Association Among Sleep, Cortisol Level and Cardiovascular Health Within the Healthcare Shift Worker Population.",
+      "journal": "Biomedicines",
+      "pubdate": "2025 Oct 17",
+      "year": 2025,
+      "first_author": "Sukor ANA",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12593740",
+      "pmcid": "PMC12593740",
+      "pmid": "41209115",
+      "doi": "10.31083/RCM40714",
+      "title": "Effects of Long-Term Moderate-Intensity Exercise on Autonomic Nervous System Dysfunction Induced by Cardiac Neurovascular Interface Deterioration.",
+      "journal": "Reviews in cardiovascular medicine",
+      "pubdate": "2025 Oct",
+      "year": 2025,
+      "first_author": "Zhao R",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12635654",
+      "pmcid": "PMC12635654",
+      "pmid": "41281538",
+      "doi": "10.5498/wjp.v15.i11.108591",
+      "title": "Heart rate variability associated with depression and lung decline in chronic obstructive pulmonary disease: Mechanisms and interventions.",
+      "journal": "World journal of psychiatry",
+      "pubdate": "2025 Nov 19",
+      "year": 2025,
+      "first_author": "Liu MH",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12642150",
+      "pmcid": "PMC12642150",
+      "pmid": "41286973",
+      "doi": "10.1186/s40101-025-00413-7",
+      "title": "Heart rate variability reveals graded task difficulty effects and sensitization dynamics in anticipatory psychological stress via time-domain analysis.",
+      "journal": "Journal of physiological anthropology",
+      "pubdate": "2025 Nov 24",
+      "year": 2025,
+      "first_author": "Jian Z",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12647116",
+      "pmcid": "PMC12647116",
+      "pmid": "41311611",
+      "doi": "10.3389/fnrgo.2025.1672492",
+      "title": "Pilot mental workload analysis in the A320 traffic pattern based on HRV features.",
+      "journal": "Frontiers in neuroergonomics",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Yuan J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12720014",
+      "pmcid": "PMC12720014",
+      "pmid": "41424171",
+      "doi": "10.1002/cns.70692",
+      "title": "Heart Rate Variability Biofeedback Alleviates Subthreshold Depression by Reconstructing the Brain-Heart Axis via Habenular Network Functional Connectivity Modulation.",
+      "journal": "CNS neuroscience & therapeutics",
+      "pubdate": "2025 Dec",
+      "year": 2025,
+      "first_author": "Xu X",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12729146",
+      "pmcid": "PMC12729146",
+      "pmid": "41444995",
+      "doi": "10.1186/s40101-025-00414-6",
+      "title": "A heart rate variability-driven framework for depression screening leveraging emotion-elicited autonomic divergence.",
+      "journal": "Journal of physiological anthropology",
+      "pubdate": "2025 Dec 24",
+      "year": 2025,
+      "first_author": "Zhu Z",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12749869",
+      "pmcid": "PMC12749869",
+      "pmid": "41476742",
+      "doi": "10.3389/fneur.2025.1716708",
+      "title": "Acupuncture and moxibustion in irritable bowel syndrome: a mechanistic exploration from heart rate variability to cardiac metabolism.",
+      "journal": "Frontiers in neurology",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Wu W",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12790493",
+      "pmcid": "PMC12790493",
+      "pmid": "41527607",
+      "doi": "10.7759/cureus.98932",
+      "title": "Autonomic Nervous System Dysregulation in Metabolic Syndrome: An Association With Hypertension and Cardiovascular Risk.",
+      "journal": "Cureus",
+      "pubdate": "2025 Dec",
+      "year": 2025,
+      "first_author": "Soomra H",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12826916",
+      "pmcid": "PMC12826916",
+      "pmid": "41334735",
+      "doi": "10.1161/JAHA.125.044585",
+      "title": "Persistent Organic Pollutants and Heart Rate Variability: A Population-Based Cross-Sectional Study in China.",
+      "journal": "Journal of the American Heart Association",
+      "pubdate": "2025 Dec 16",
+      "year": 2025,
+      "first_author": "Tang R",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "12829249",
+      "pmcid": "PMC12829249",
+      "pmid": "41413923",
+      "doi": "10.1186/s40359-025-03823-5",
+      "title": "The relationship between heart rate variability and baseline state anxiety during stress and recovery.",
+      "journal": "BMC psychology",
+      "pubdate": "2025 Dec 18",
+      "year": 2025,
+      "first_author": "Xu Y",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12833257",
+      "pmcid": "PMC12833257",
+      "pmid": "41601602",
+      "doi": "10.3389/fnhum.2025.1712662",
+      "title": "Multimodal physiological monitoring in augmented reality teaching environments for children with neurodevelopmental disorders.",
+      "journal": "Frontiers in human neuroscience",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Zhang S",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12838162",
+      "pmcid": "PMC12838162",
+      "pmid": "41595611",
+      "doi": "10.3390/biomedicines14010075",
+      "title": "Long-Term Prognosis and Impact Factors of Metoprolol Treatment in Children with Vasovagal Syncope.",
+      "journal": "Biomedicines",
+      "pubdate": "2025 Dec 30",
+      "year": 2025,
+      "first_author": "Wang J",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "12843024",
+      "pmcid": "PMC12843024",
+      "pmid": "41598181",
+      "doi": "10.3390/life16010025",
+      "title": "Effects of Sprint Interval Training on Brain Fatigue Resistance in Competitive Skateboarders: Evidence from EEG, HRV, and VAS Measures.",
+      "journal": "Life (Basel, Switzerland)",
+      "pubdate": "2025 Dec 24",
+      "year": 2025,
+      "first_author": "Yang M",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "12869434",
+      "pmcid": "PMC12869434",
+      "pmid": "41647805",
+      "doi": "10.3389/fcvm.2025.1684990",
+      "title": "Evaluation of the clinical value of heart rate variability in predicting vasovagal syncope.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2025",
+      "year": 2025,
+      "first_author": "Yusufuaji Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10766131",
+      "pmcid": "PMC10766131",
+      "pmid": "37859500",
+      "doi": "10.1002/clc.24174",
+      "title": "The significance of heart rate variability in patients with frequent premature ventricular complex originating from the ventricular outflow tract.",
+      "journal": "Clinical cardiology",
+      "pubdate": "2024 Jan",
+      "year": 2024,
+      "first_author": "Zhang B",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10838027",
+      "pmcid": "PMC10838027",
+      "pmid": "38307127",
+      "doi": "10.1177/14799731241231814",
+      "title": "Relationship between dust allergen sensitization and cardiac autonomic function in patients with chronic obstructive pulmonary disease.",
+      "journal": "Chronic respiratory disease",
+      "pubdate": "2024 Jan-Dec",
+      "year": 2024,
+      "first_author": "Zeng M",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "10851715",
+      "pmcid": "PMC10851715",
+      "pmid": "38323452",
+      "doi": "10.1177/15347354241229414",
+      "title": "Effects of Traditional Chinese Medicine \"Fuzheng Qingdu Decoction\" on Autonomic Function and Cancer-Related Symptoms in Patients with Advanced Gastric Cancer undergoing Chemotherapy: A Controlled Trial.",
+      "journal": "Integrative cancer therapies",
+      "pubdate": "2024 Jan-Dec",
+      "year": 2024,
+      "first_author": "Yuan C",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "10916138",
+      "pmcid": "PMC10916138",
+      "pmid": "38448895",
+      "doi": "10.1186/s12888-024-05638-x",
+      "title": "Prediction of the efficacy of group cognitive behavioral therapy using heart rate variability based smart wearable devices: a randomized controlled study.",
+      "journal": "BMC psychiatry",
+      "pubdate": "2024 Mar 6",
+      "year": 2024,
+      "first_author": "Lin Z",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10954606",
+      "pmcid": "PMC10954606",
+      "pmid": "37713302",
+      "doi": "10.1089/jicm.2023.0338",
+      "title": "Effects of Parent-Delivered Traditional Thai Massage on Gait and Heart Rate Variability in Children with Autism: A Randomized Controlled Trial.",
+      "journal": "Journal of integrative and complementary medicine",
+      "pubdate": "2024 Mar",
+      "year": 2024,
+      "first_author": "Ruan H",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10954818",
+      "pmcid": "PMC10954818",
+      "pmid": "38516311",
+      "doi": "10.3389/fnins.2024.1287809",
+      "title": "Integrative effects of transcutaneous auricular vagus nerve stimulation on esophageal motility and pharyngeal symptoms via vagal mechanisms in patients with laryngopharyngeal reflux disease.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2024",
+      "year": 2024,
+      "first_author": "Huang Y",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "11021653",
+      "pmcid": "PMC11021653",
+      "pmid": "38633874",
+      "doi": "10.3389/fpsyg.2024.1371014",
+      "title": "Enhancing emotion regulation: investigating the efficacy of transcutaneous electrical acupoint stimulation at PC6 in reducing fear of heights.",
+      "journal": "Frontiers in psychology",
+      "pubdate": "2024",
+      "year": 2024,
+      "first_author": "Cong L",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "11026036",
+      "pmcid": "PMC11026036",
+      "pmid": "38635801",
+      "doi": "10.7189/jogh.14.04040",
+      "title": "Can an intervention integrating sports and medicine improve children's health more effectively? Monitoring based on sleep, body mass index, and heart rate variability.",
+      "journal": "Journal of global health",
+      "pubdate": "2024 Apr 19",
+      "year": 2024,
+      "first_author": "Wang K",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11061204",
+      "pmcid": "PMC11061204",
+      "pmid": "38688880",
+      "doi": "10.1002/brb3.3489",
+      "title": "Circadian changes of autonomic function in patients with zoster-associated pain: A heart rate variability analysis.",
+      "journal": "Brain and behavior",
+      "pubdate": "2024 May",
+      "year": 2024,
+      "first_author": "Mao P",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11262364",
+      "pmcid": "PMC11262364",
+      "pmid": "39077654",
+      "doi": "10.31083/j.rcm2501009",
+      "title": "Effect of Exercise Modality on Heart Rate Variability in Adults: A Systematic Review and Network Meta-Analysis.",
+      "journal": "Reviews in cardiovascular medicine",
+      "pubdate": "2024 Jan",
+      "year": 2024,
+      "first_author": "Yang F",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "11298065",
+      "pmcid": "PMC11298065",
+      "pmid": "39096045",
+      "doi": "10.1177/00368504241262150",
+      "title": "Agreement of ultra-short-term heart rate variability measure after different repeated bouts of sprint ability tests.",
+      "journal": "Science progress",
+      "pubdate": "2024 Jul-Sep",
+      "year": 2024,
+      "first_author": "Hung CH",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "11301473",
+      "pmcid": "PMC11301473",
+      "pmid": "39114726",
+      "doi": "10.62347/NHTG3720",
+      "title": "Effect of combined Zhuang medicine treatment on tricuspid annular displacement and heart rate variability in rheumatoid arthritis patients.",
+      "journal": "American journal of translational research",
+      "pubdate": "2024",
+      "year": 2024,
+      "first_author": "Lan F",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11329759",
+      "pmcid": "PMC11329759",
+      "pmid": "39152161",
+      "doi": "10.1038/s41598-024-69578-y",
+      "title": "The effects of combining visual-auditory stimuli with exercise on short-term affect improvement: a randomized controlled trial.",
+      "journal": "Scientific reports",
+      "pubdate": "2024 Aug 16",
+      "year": 2024,
+      "first_author": "Tao M",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "11503304",
+      "pmcid": "PMC11503304",
+      "pmid": "39484299",
+      "doi": "10.3390/neurosci5040031",
+      "title": "Wearable EEG-Based Brain-Computer Interface for Stress Monitoring.",
+      "journal": "NeuroSci",
+      "pubdate": "2024 Dec",
+      "year": 2024,
+      "first_author": "Premchand B",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "11532077",
+      "pmcid": "PMC11532077",
+      "pmid": "39498356",
+      "doi": "10.3389/fcvm.2024.1434041",
+      "title": "Different implications of daytime and nighttime heart rate variability on total burden of cerebral small vascular disease in patients with nondisabling ischemic cerebrovascular events.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2024",
+      "year": 2024,
+      "first_author": "Zhang Z",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "11583904",
+      "pmcid": "PMC11583904",
+      "pmid": "39583103",
+      "doi": "10.7717/peerj.18551",
+      "title": "Examining the practical importance of nonstationary cardio-respiratory coupling detection in breathing training: a methodological appraisal.",
+      "journal": "PeerJ",
+      "pubdate": "2024",
+      "year": 2024,
+      "first_author": "Li J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "11654159",
+      "pmcid": "PMC11654159",
+      "pmid": "39695446",
+      "doi": "10.1186/s12888-024-06384-w",
+      "title": "Auxiliary identification of depression patients using interpretable machine learning models based on heart rate variability: a retrospective study.",
+      "journal": "BMC psychiatry",
+      "pubdate": "2024 Dec 18",
+      "year": 2024,
+      "first_author": "Yang M",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "11743520",
+      "pmcid": "PMC11743520",
+      "pmid": "39834729",
+      "doi": "10.3389/fcvm.2024.1490316",
+      "title": "Effects of dapagliflozin on heart rate variability, cardiac function, and short-term prognosis in early-onset post-myocardial infarction heart failure.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2024",
+      "year": 2024,
+      "first_author": "Zhou L",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "12715509",
+      "pmcid": "PMC12715509",
+      "pmid": "38478157",
+      "doi": "10.1007/s10865-024-00468-4",
+      "title": "Effects of stress management interventions on heart rate variability in adults with cardiovascular disease: a systematic review and meta-analysis.",
+      "journal": "Journal of behavioral medicine",
+      "pubdate": "2024 Jun",
+      "year": 2024,
+      "first_author": "Gathright EC",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "10008856",
+      "pmcid": "PMC10008856",
+      "pmid": "36923030",
+      "doi": "10.3389/fpubh.2023.1103085",
+      "title": "Using sleep heart rate variability to investigate the sleep quality in children with obstructive sleep apnea.",
+      "journal": "Frontiers in public health",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Lee LA",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "10079040",
+      "pmcid": "PMC10079040",
+      "pmid": "37023015",
+      "doi": "10.1371/journal.pone.0282221",
+      "title": "Diagnostic role of heart rate variability in breast cancer and its relationship with peripheral serum carcinoembryonic antigen.",
+      "journal": "PloS one",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Ding L",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10151757",
+      "pmcid": "PMC10151757",
+      "pmid": "37144160",
+      "doi": "10.3389/fnhum.2023.1183457",
+      "title": "Synergy through integration of digital cognitive tests and wearable devices for mild cognitive impairment screening.",
+      "journal": "Frontiers in human neuroscience",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Li A",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "10226224",
+      "pmcid": "PMC10226224",
+      "pmid": "37248493",
+      "doi": "10.1186/s12876-023-02823-2",
+      "title": "Lower ultra-short-term heart rate variability can predict worse mucosal healing in ulcerative colitis.",
+      "journal": "BMC gastroenterology",
+      "pubdate": "2023 May 29",
+      "year": 2023,
+      "first_author": "Guo J",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10258045",
+      "pmcid": "PMC10258045",
+      "pmid": "37291925",
+      "doi": "10.19723/j.issn.1671-167X.2023.03.015",
+      "title": "[Associations between indoor volatile organic compounds and nocturnal heart rate variability of young female adults: A panel study].",
+      "journal": "Beijing da xue xue bao. Yi xue ban = Journal of Peking University. Health sciences",
+      "pubdate": "2023 Jun 18",
+      "year": 2023,
+      "first_author": "Ji XZ",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10341336",
+      "pmcid": "PMC10341336",
+      "pmid": "37444732",
+      "doi": "10.3390/healthcare11131898",
+      "title": "Motor Skills, Heart Rate Variability, and Arterial Stiffness in Children with Autism Spectrum Disorder.",
+      "journal": "Healthcare (Basel, Switzerland)",
+      "pubdate": "2023 Jun 30",
+      "year": 2023,
+      "first_author": "Kalfiřt L",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "10422594",
+      "pmcid": "PMC10422594",
+      "pmid": "37571465",
+      "doi": "10.3390/s23156681",
+      "title": "A Real-Time Evaluation Algorithm for Noncontact Heart Rate Variability Monitoring.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2023 Jul 26",
+      "year": 2023,
+      "first_author": "Han X",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "10522444",
+      "pmcid": "PMC10522444",
+      "pmid": "37767181",
+      "doi": "10.1155/2023/5871991",
+      "title": "Effect on Satisfactory Seizure Control and Heart Rate Variability of Thread-Embedding Acupuncture for Drug-Resistant Epilepsy: A Patient-Assessor Blinded, Randomized Controlled Trial.",
+      "journal": "Behavioural neurology",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Nguyen VD",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10586034",
+      "pmcid": "PMC10586034",
+      "pmid": "37417335",
+      "doi": "10.1093/ijnp/pyad033",
+      "title": "Inhibitory Neurons in Nucleus Tractus Solitarius Are Involved in Decrease of Heart Rate Variability and Development of Depression-Like Behaviors in Temporal Lobe Epilepsy.",
+      "journal": "The international journal of neuropsychopharmacology",
+      "pubdate": "2023 Oct 19",
+      "year": 2023,
+      "first_author": "Aimaier G",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "10642313",
+      "pmcid": "PMC10642313",
+      "pmid": "36794952",
+      "doi": "10.1080/10669817.2023.2177071",
+      "title": "Autonomic nervous system and endocrine system response to upper and lower cervical spine mobilization in healthy male adults: a randomized crossover trial.",
+      "journal": "The Journal of manual & manipulative therapy",
+      "pubdate": "2023 Dec",
+      "year": 2023,
+      "first_author": "Farrell G",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "10647381",
+      "pmcid": "PMC10647381",
+      "pmid": "37960397",
+      "doi": "10.3390/s23218697",
+      "title": "Age and Gender Impact on Heart Rate Variability towards Noninvasive Glucose Measurement.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2023 Oct 25",
+      "year": 2023,
+      "first_author": "Stojmenski A",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "10690502",
+      "pmcid": "PMC10690502",
+      "pmid": "38045744",
+      "doi": "10.52082/jssm.2023.806",
+      "title": "Acute Effects of Fatigue on Cardiac Autonomic Nervous Activity.",
+      "journal": "Journal of sports science & medicine",
+      "pubdate": "2023 Dec",
+      "year": 2023,
+      "first_author": "Chen Y",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "10729458",
+      "pmcid": "PMC10729458",
+      "pmid": "38114894",
+      "doi": "10.1186/s12877-023-04585-8",
+      "title": "Effects of posture on heart rate variability in non-frail and prefrail individuals: a cross-sectional study.",
+      "journal": "BMC geriatrics",
+      "pubdate": "2023 Dec 19",
+      "year": 2023,
+      "first_author": "Chen H",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "10760642",
+      "pmcid": "PMC10760642",
+      "pmid": "38169979",
+      "doi": "10.3389/fpubh.2023.1243213",
+      "title": "Heart rate variability status at rest in adult depressed patients: a systematic review and meta-analysis.",
+      "journal": "Frontiers in public health",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Wu Q",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "9947292",
+      "pmcid": "PMC9947292",
+      "pmid": "36846317",
+      "doi": "10.3389/fphys.2023.1115164",
+      "title": "Heart rate variability as a predictor of stroke course, functional outcome, and medical complications: A systematic review.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Aftyka J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "9956383",
+      "pmcid": "PMC9956383",
+      "pmid": "36833513",
+      "doi": "10.3390/ijerph20042811",
+      "title": "Impact of Correlated Color Temperature on Visitors' Perception and Preference in Virtual Reality Museum Exhibitions.",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2023 Feb 5",
+      "year": 2023,
+      "first_author": "Yu N",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "9986304",
+      "pmcid": "PMC9986304",
+      "pmid": "36891458",
+      "doi": "10.3389/fnins.2023.1119405",
+      "title": "High vagally mediated resting-state heart rate variability is associated with superior working memory function.",
+      "journal": "Frontiers in neuroscience",
+      "pubdate": "2023",
+      "year": 2023,
+      "first_author": "Zeng J",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "11896315",
+      "pmcid": "PMC11896315",
+      "pmid": "36177817",
+      "doi": "10.1002/kjm2.12600",
+      "title": "A simple version of resting-state heart rate variability interpretation for patients with affective disorders: A four-pattern perspective.",
+      "journal": "The Kaohsiung journal of medical sciences",
+      "pubdate": "2022 Nov",
+      "year": 2022,
+      "first_author": "Huang WL",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "8805287",
+      "pmcid": "PMC8805287",
+      "pmid": "35101070",
+      "doi": "10.1186/s12967-022-03239-4",
+      "title": "Effects of focus training on heart rate variability in post-stroke fatigue patients.",
+      "journal": "Journal of translational medicine",
+      "pubdate": "2022 Jan 31",
+      "year": 2022,
+      "first_author": "Wang Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8830655",
+      "pmcid": "PMC8830655",
+      "pmid": "35143576",
+      "doi": "10.1371/journal.pone.0263833",
+      "title": "The effect of transcutaneous auricular vagus nerve stimulation on HRV in healthy young people.",
+      "journal": "PloS one",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Geng D",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "9129959",
+      "pmcid": "PMC9129959",
+      "pmid": "35619730",
+      "doi": "10.1155/2022/2475750",
+      "title": "Heart Rate Variability and Chronic Kidney Disease in Patients with Type 2 Diabetes.",
+      "journal": "Applied bionics and biomechanics",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Shi W",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "9149205",
+      "pmcid": "PMC9149205",
+      "pmid": "35651871",
+      "doi": "10.3389/fphys.2022.890536",
+      "title": "Dynamics of Cardiac Autonomic Responses During Hemodialysis Measured by Heart Rate Variability and Skin Sympathetic Nerve Activity: The Impact of Interdialytic Weight Gain.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Zhang Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "9169350",
+      "pmcid": "PMC9169350",
+      "pmid": "35668441",
+      "doi": "10.1186/s13063-022-06411-9",
+      "title": "Therapeutic effects and central mechanism of acupuncture and moxibustion for treating functional dyspepsia: study protocol for an fMRI-based randomized controlled trial.",
+      "journal": "Trials",
+      "pubdate": "2022 Jun 6",
+      "year": 2022,
+      "first_author": "Zhang P",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "9180838",
+      "pmcid": "PMC9180838",
+      "pmid": "35682121",
+      "doi": "10.3390/ijerph19116537",
+      "title": "The Comparative Effect of Reduced Mindfulness-Based Stress on Heart Rate Variability among Patients with Breast Cancer.",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2022 May 27",
+      "year": 2022,
+      "first_author": "Wang SJ",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "9266125",
+      "pmcid": "PMC9266125",
+      "pmid": "35805328",
+      "doi": "10.3390/ijerph19137671",
+      "title": "The Psychophysiological Profile and Cardiac Autonomic Reactivity in Long-Term Female Yoga Practitioners: A Comparison with Runners and Sedentary Individuals.",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2022 Jun 23",
+      "year": 2022,
+      "first_author": "Lin JR",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9324578",
+      "pmcid": "PMC9324578",
+      "pmid": "35890935",
+      "doi": "10.3390/s22145255",
+      "title": "ECG Approximate Entropy in the Elderly during Cycling Exercise.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2022 Jul 14",
+      "year": 2022,
+      "first_author": "Liou JW",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9351320",
+      "pmcid": "PMC9351320",
+      "pmid": "35918118",
+      "doi": "10.1136/bmjopen-2021-059337",
+      "title": "Prevalence and heart rate variability characteristics of premature ventricular contractions detected by 24-hour Holter among outpatients with palpitations in China: a cross-sectional study.",
+      "journal": "BMJ open",
+      "pubdate": "2022 Aug 2",
+      "year": 2022,
+      "first_author": "Dong Y",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "9357912",
+      "pmcid": "PMC9357912",
+      "pmid": "35958396",
+      "doi": "10.3389/fcvm.2022.930745",
+      "title": "Quantitative analysis of heart rate variability parameter and mental stress index.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Luo J",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9486009",
+      "pmcid": "PMC9486009",
+      "pmid": "36148296",
+      "doi": "10.3389/fphys.2022.987835",
+      "title": "Non-invasive prognostic biomarker of lung cancer patients with brain metastases: Recurrence quantification analysis of heart rate variability.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Li G",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9500473",
+      "pmcid": "PMC9500473",
+      "pmid": "36160840",
+      "doi": "10.3389/fphys.2022.950086",
+      "title": "Remote ischemic preconditioning enhances aerobic performance by accelerating regional oxygenation and improving cardiac function during acute hypobaric hypoxia exposure.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Zhong Z",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "9505708",
+      "pmcid": "PMC9505708",
+      "pmid": "36146289",
+      "doi": "10.3390/s22186940",
+      "title": "Short-Term HRV Detection and Human Fatigue State Analysis Based on Optical Fiber Sensing Technology.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2022 Sep 14",
+      "year": 2022,
+      "first_author": "Hu S",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9521604",
+      "pmcid": "PMC9521604",
+      "pmid": "36185479",
+      "doi": "10.3389/fnagi.2022.969352",
+      "title": "Targeting autonomic nervous system as a biomarker of well-ageing in the prevention of stroke.",
+      "journal": "Frontiers in aging neuroscience",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Barthelemy JC",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "9571900",
+      "pmcid": "PMC9571900",
+      "pmid": "36233794",
+      "doi": "10.3390/jcm11195927",
+      "title": "Neuromodulation Applied to Diseases: The Case of HRV Biofeedback.",
+      "journal": "Journal of clinical medicine",
+      "pubdate": "2022 Oct 8",
+      "year": 2022,
+      "first_author": "Gitler A",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "9623330",
+      "pmcid": "PMC9623330",
+      "pmid": "36330208",
+      "doi": "10.3389/fphys.2022.1009806",
+      "title": "Effects of trunk posture on cardiovascular and autonomic nervous systems: A pilot study.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Wang H",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9674784",
+      "pmcid": "PMC9674784",
+      "pmid": "35894768",
+      "doi": "10.1111/anec.12996",
+      "title": "The effects of aerobic exercise combined with resistance training on inflammatory factors and heart rate variability in middle-aged and elderly women with type 2 diabetes mellitus.",
+      "journal": "Annals of noninvasive electrocardiology : the official journal of the International Society for Holter and Noninvasive Electrocardiology, Inc",
+      "pubdate": "2022 Nov",
+      "year": 2022,
+      "first_author": "Su X",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "9713005",
+      "pmcid": "PMC9713005",
+      "pmid": "36466624",
+      "doi": "10.3389/fnhum.2022.1057290",
+      "title": "Effect of music intervention on subjective scores, heart rate variability, and prefrontal hemodynamics in patients with chronic pain.",
+      "journal": "Frontiers in human neuroscience",
+      "pubdate": "2022",
+      "year": 2022,
+      "first_author": "Du J",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "9740393",
+      "pmcid": "PMC9740393",
+      "pmid": "36501959",
+      "doi": "10.3390/s22239258",
+      "title": "Fractal Properties of Heart Rate Dynamics: A New Biomarker for Anesthesia-Biphasic Changes in General Anesthesia and Decrease in Spinal Anesthesia.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2022 Nov 28",
+      "year": 2022,
+      "first_author": "Lan JY",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "9771218",
+      "pmcid": "PMC9771218",
+      "pmid": "36550889",
+      "doi": "10.1097/MD.0000000000032355",
+      "title": "Study on the effect of acupunture treatment on autonomic nerve dysfunction in convalescent period of stroke based on heart rate variability assessment technique.",
+      "journal": "Medicine",
+      "pubdate": "2022 Dec 16",
+      "year": 2022,
+      "first_author": "Jia S",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "7861407",
+      "pmcid": "PMC7861407",
+      "pmid": "33539419",
+      "doi": "10.1371/journal.pone.0245792",
+      "title": "Prognostic value of variables derived from heart rate variability in patients with traumatic brain injury after decompressive surgery.",
+      "journal": "PloS one",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Lu HY",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7959715",
+      "pmcid": "PMC7959715",
+      "pmid": "33732666",
+      "doi": "10.3389/fped.2021.575923",
+      "title": "Vitamin D Deficiency and Vasovagal Syncope in Children and Adolescents.",
+      "journal": "Frontiers in pediatrics",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Zhang Q",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7973363",
+      "pmcid": "PMC7973363",
+      "pmid": "33746767",
+      "doi": "10.3389/fphys.2021.607356",
+      "title": "Variations of Time Irreversibility of Heart Rate Variability Under Normobaric Hypoxic Exposure.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Li Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8021769",
+      "pmcid": "PMC8021769",
+      "pmid": "33833731",
+      "doi": "10.3389/fneur.2021.647092",
+      "title": "Heart Rate Variability Analysis in Episodic Migraine: A Cross-Sectional Study.",
+      "journal": "Frontiers in neurology",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Zhang L",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8073928",
+      "pmcid": "PMC8073928",
+      "pmid": "33923594",
+      "doi": "10.3390/ijerph18084239",
+      "title": "Exercise Thermal Sensation: Physiological Response to Dynamic-Static Steps at Moderate Exercise.",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2021 Apr 16",
+      "year": 2021,
+      "first_author": "Xu Q",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "8120337",
+      "pmcid": "PMC8120337",
+      "pmid": "33506267",
+      "doi": "10.1093/sleep/zsab018",
+      "title": "Heart rate variability during wakefulness as a marker of obstructive sleep apnea severity.",
+      "journal": "Sleep",
+      "pubdate": "2021 May 14",
+      "year": 2021,
+      "first_author": "Qin H",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "8200544",
+      "pmcid": "PMC8200544",
+      "pmid": "34135747",
+      "doi": "10.3389/fnagi.2021.646253",
+      "title": "Association Between Postoperative Long-Term Heart Rate Variability and Postoperative Delirium in Elderly Patients Undergoing Orthopedic Surgery: A Prospective Cohort Study.",
+      "journal": "Frontiers in aging neuroscience",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Sun J",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "8208883",
+      "pmcid": "PMC8208883",
+      "pmid": "34211574",
+      "doi": "10.1155/2021/6673190",
+      "title": "Relaxation or Regulation: The Acute Effect of Mind-Body Exercise on Heart Rate Variability and Subjective State in Experienced Qi Gong Practitioners.",
+      "journal": "Evidence-based complementary and alternative medicine : eCAM",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Goldbeck F",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8292667",
+      "pmcid": "PMC8292667",
+      "pmid": "34305797",
+      "doi": "10.3389/fneur.2021.691328",
+      "title": "Preoperative Heart Rate Variability During Sleep Predicts Vagus Nerve Stimulation Outcome Better in Patients With Drug-Resistant Epilepsy.",
+      "journal": "Frontiers in neurology",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Fang X",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8306794",
+      "pmcid": "PMC8306794",
+      "pmid": "34300066",
+      "doi": "10.3390/ijerph18147615",
+      "title": "Can Heart Rate Variability (HRV) Be Used as a Biomarker of Thermal Comfort for Mine Workers?",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2021 Jul 17",
+      "year": 2021,
+      "first_author": "Wu G",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "8422989",
+      "pmcid": "PMC8422989",
+      "pmid": "34504462",
+      "doi": "10.3389/fpsyg.2021.712823",
+      "title": "Can Exercise Reduce the Autonomic Dysfunction of Patients With Cancer and Its Survivors? A Systematic Review and Meta-Analysis.",
+      "journal": "Frontiers in psychology",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Lavín-Pérez AM",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "8447504",
+      "pmcid": "PMC8447504",
+      "pmid": "34530764",
+      "doi": "10.1186/s12883-021-02388-1",
+      "title": "Decreased nocturnal heart rate variability and potentially related brain regions in arteriosclerotic cerebral small vessel disease.",
+      "journal": "BMC neurology",
+      "pubdate": "2021 Sep 16",
+      "year": 2021,
+      "first_author": "Zhang M",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8507011",
+      "pmcid": "PMC8507011",
+      "pmid": "34650769",
+      "doi": "",
+      "title": "Value of ST-T changes and heart rate variability in pulmonary heart disease during 24 h dynamic electrocardiography examination.",
+      "journal": "American journal of translational research",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Ye H",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8709404",
+      "pmcid": "PMC8709404",
+      "pmid": "34941785",
+      "doi": "10.3390/toxics9120351",
+      "title": "Association between Levels of Urine Di-(2-ethylhexyl)phthalate Metabolites and Heart Rate Variability in Young Adults.",
+      "journal": "Toxics",
+      "pubdate": "2021 Dec 12",
+      "year": 2021,
+      "first_author": "Chen CW",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "8710426",
+      "pmcid": "PMC8710426",
+      "pmid": "34933863",
+      "doi": "10.1136/bmjopen-2021-055209",
+      "title": "Neonatal heart rate variability: a contemporary scoping review of analysis methods and clinical applications.",
+      "journal": "BMJ open",
+      "pubdate": "2021 Dec 21",
+      "year": 2021,
+      "first_author": "Latremouille S",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "8793277",
+      "pmcid": "PMC8793277",
+      "pmid": "35095540",
+      "doi": "10.3389/fphys.2021.688921",
+      "title": "Longitudinal Changes and Recovery in Heart Rate Variability of Young Healthy Subjects When Exposure to a Hypobaric Hypoxic Environment.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Ma C",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "8814436",
+      "pmcid": "PMC8814436",
+      "pmid": "35126184",
+      "doi": "10.3389/fphys.2021.805925",
+      "title": "Alternation of the Autonomic Nervous System Is Associated With Pulmonary Sequelae in Patients With COVID-19 After Six Months of Discharge.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2021",
+      "year": 2021,
+      "first_author": "Bai T",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "7064846",
+      "pmcid": "PMC7064846",
+      "pmid": "32190670",
+      "doi": "10.1155/2020/5246350",
+      "title": "Feature of Heart Rate Variability and Metabolic Mechanism in Female College Students with Depression.",
+      "journal": "BioMed research international",
+      "pubdate": "2020",
+      "year": 2020,
+      "first_author": "Zhao S",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "7330950",
+      "pmcid": "PMC7330950",
+      "pmid": "32611442",
+      "doi": "10.1186/s13063-020-04402-2",
+      "title": "Effect of voluntary breathing exercises on stable coronary artery disease in heart rate variability and rate-pressure product: a study protocol for a single-blind, prospective, randomized controlled trial.",
+      "journal": "Trials",
+      "pubdate": "2020 Jul 1",
+      "year": 2020,
+      "first_author": "Wu Q",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "7488228",
+      "pmcid": "PMC7488228",
+      "pmid": "32917130",
+      "doi": "10.1186/s12872-020-01699-4",
+      "title": "Early changes in ambulatory electrocardiography after transcatheter closure in patients with atrial septal defect and factors affecting heart rate variability.",
+      "journal": "BMC cardiovascular disorders",
+      "pubdate": "2020 Sep 11",
+      "year": 2020,
+      "first_author": "Su Z",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "7728663",
+      "pmcid": "PMC7728663",
+      "pmid": "33330668",
+      "doi": "10.3389/fcvm.2020.603957",
+      "title": "Study on the Relationship Between Orthostatic Hypotension and Heart Rate Variability, Pulse Wave Velocity Index, and Frailty Index in the Elderly: A Retrospective Observational Study.",
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubdate": "2020",
+      "year": 2020,
+      "first_author": "Li L",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "7737450",
+      "pmcid": "PMC7737450",
+      "pmid": "33354221",
+      "doi": "10.1155/2020/6626603",
+      "title": "Effects of 16-Form Wheelchair Tai Chi on the Autonomic Nervous System among Patients with Spinal Cord Injury.",
+      "journal": "Evidence-based complementary and alternative medicine : eCAM",
+      "pubdate": "2020",
+      "year": 2020,
+      "first_author": "Qi Y",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "7775674",
+      "pmcid": "PMC7775674",
+      "pmid": "33390936",
+      "doi": "10.3389/fphar.2020.547966",
+      "title": "Pinocembrin Decreases Ventricular Fibrillation Susceptibility in a Rat Model of Depression.",
+      "journal": "Frontiers in pharmacology",
+      "pubdate": "2020",
+      "year": 2020,
+      "first_author": "Ye T",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7783454",
+      "pmcid": "PMC7783454",
+      "pmid": "33414723",
+      "doi": "10.3389/fphys.2020.599838",
+      "title": "R-Wave Singularity: A New Morphological Approach to the Analysis of Cardiac Electrical Dyssynchrony.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2020",
+      "year": 2020,
+      "first_author": "Zhan P",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7785393",
+      "pmcid": "PMC7785393",
+      "pmid": "33457425",
+      "doi": "10.1155/2020/7419345",
+      "title": "Effects of Metformin Added to Insulin in Adolescents with Type 1 Diabetes: An Exploratory Crossover Randomized Trial.",
+      "journal": "Journal of diabetes research",
+      "pubdate": "2020",
+      "year": 2020,
+      "first_author": "Yang D",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "6387879",
+      "pmcid": "PMC6387879",
+      "pmid": "30793549",
+      "doi": "10.4093/dmj.2018.0259",
+      "title": "Update on the Impact, Diagnosis and Management of Cardiovascular Autonomic Neuropathy in Diabetes: What Is Defined, What Is New, and What Is Unmet.",
+      "journal": "Diabetes & metabolism journal",
+      "pubdate": "2019 Feb",
+      "year": 2019,
+      "first_author": "Spallone V",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "6442484",
+      "pmcid": "PMC6442484",
+      "pmid": "31011584",
+      "doi": "10.1155/2019/1706964",
+      "title": "Cystatin C Is an Important Biomarker for Cardiovascular Autonomic Dysfunction in Chinese Type 2 Diabetic Patients.",
+      "journal": "Journal of diabetes research",
+      "pubdate": "2019",
+      "year": 2019,
+      "first_author": "Yang X",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "6480269",
+      "pmcid": "PMC6480269",
+      "pmid": "30925693",
+      "doi": "10.3390/s19071502",
+      "title": "Detection of Congestive Heart Failure Based on LSTM-Based Deep Network via Short-Term RR Intervals.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2019 Mar 28",
+      "year": 2019,
+      "first_author": "Wang L",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "7389426",
+      "pmcid": "PMC7389426",
+      "pmid": "31104666",
+      "doi": "10.7499/j.issn.1008-8830.2019.05.015",
+      "title": "[Heart rate variability in neonates with non-benign tachyarrhythmia].",
+      "journal": "Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
+      "pubdate": "2019 May",
+      "year": 2019,
+      "first_author": "Yan XT",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "5880391",
+      "pmcid": "PMC5880391",
+      "pmid": "29608603",
+      "doi": "10.1371/journal.pone.0195166",
+      "title": "Heart rate variability in type 2 diabetes mellitus: A systematic review and meta-analysis.",
+      "journal": "PloS one",
+      "pubdate": "2018",
+      "year": 2018,
+      "first_author": "Benichou T",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "6033089",
+      "pmcid": "PMC6033089",
+      "pmid": "29997434",
+      "doi": "10.2147/CIA.S149920",
+      "title": "Autonomic function as indicated by heart rate deceleration capacity and deceleration runs in type 2 diabetes patients with or without essential hypertension.",
+      "journal": "Clinical interventions in aging",
+      "pubdate": "2018",
+      "year": 2018,
+      "first_author": "Wang XD",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "6111714",
+      "pmcid": "PMC6111714",
+      "pmid": "30081480",
+      "doi": "10.3390/s18082541",
+      "title": "Recording Heart Rate Variability of Dairy Cows to the Cloud-Why Smartphones Provide Smart Solutions.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2018 Aug 3",
+      "year": 2018,
+      "first_author": "Wierig M",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "6129761",
+      "pmcid": "PMC6129761",
+      "pmid": "30233384",
+      "doi": "10.3389/fphys.2018.01117",
+      "title": "Heart Rate Fragmentation as a Novel Biomarker of Adverse Cardiovascular Events: The Multi-Ethnic Study of Atherosclerosis.",
+      "journal": "Frontiers in physiology",
+      "pubdate": "2018",
+      "year": 2018,
+      "first_author": "Costa MD",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "6204178",
+      "pmcid": "PMC6204178",
+      "pmid": "30405909",
+      "doi": "10.1155/2018/4067601",
+      "title": "Value of Assessing Autonomic Nervous Function by Heart Rate Variability and Heart Rate Turbulence in Hypertensive Patients.",
+      "journal": "International journal of hypertension",
+      "pubdate": "2018",
+      "year": 2018,
+      "first_author": "Yu Y",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "6286749",
+      "pmcid": "PMC6286749",
+      "pmid": "30595830",
+      "doi": "10.1155/2018/6357351",
+      "title": "The Effect of Augmented Reality and Virtual Reality on Inducing Anxiety for Exposure Therapy: A Comparison Using Heart Rate Variability.",
+      "journal": "Journal of healthcare engineering",
+      "pubdate": "2018",
+      "year": 2018,
+      "first_author": "Tsai CF",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "6313592",
+      "pmcid": "PMC6313592",
+      "pmid": "30544491",
+      "doi": "10.3390/ijerph15122771",
+      "title": "The Effects of Tai Chi on Heart Rate Variability in Older Chinese Individuals with Depression.",
+      "journal": "International journal of environmental research and public health",
+      "pubdate": "2018 Dec 7",
+      "year": 2018,
+      "first_author": "Liu J",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "7389049",
+      "pmcid": "PMC7389049",
+      "pmid": "30369355",
+      "doi": "10.7499/j.issn.1008-8830.2018.10.006",
+      "title": "[Correlations of thyroid hormone with deceleration capacity of heart rate and heart rate variability in children with hyperthyroidism].",
+      "journal": "Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
+      "pubdate": "2018 Oct",
+      "year": 2018,
+      "first_author": "Yi LF",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "5419900",
+      "pmcid": "PMC5419900",
+      "pmid": "28471954",
+      "doi": "10.1097/MD.0000000000006523",
+      "title": "Sympathetic skin response and heart rate variability in predicting autonomic disorders in patients with Parkinson disease.",
+      "journal": "Medicine",
+      "pubdate": "2017 May",
+      "year": 2017,
+      "first_author": "Ke JQ",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "5649208",
+      "pmcid": "PMC5649208",
+      "pmid": "29085816",
+      "doi": "10.3389/fpubh.2017.00265",
+      "title": "Hidden Signals-The History and Methods of Heart Rate Variability.",
+      "journal": "Frontiers in public health",
+      "pubdate": "2017",
+      "year": 2017,
+      "first_author": "Ernst G",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "5690706",
+      "pmcid": "PMC5690706",
+      "pmid": "29137013",
+      "doi": "10.1097/MD.0000000000008296",
+      "title": "Combination of Ewing test, heart rate variability, and heart rate turbulence analysis for early diagnosis of diabetic cardiac autonomic neuropathy.",
+      "journal": "Medicine",
+      "pubdate": "2017 Nov",
+      "year": 2017,
+      "first_author": "Lin K",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "5696689",
+      "pmcid": "PMC5696689",
+      "pmid": "29167768",
+      "doi": "",
+      "title": "Correlation Analysis between Obstructive Sleep Apnea Syndrome (OSAS) and Heart Rate Variability.",
+      "journal": "Iranian journal of public health",
+      "pubdate": "2017 Nov",
+      "year": 2017,
+      "first_author": "Xie J",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "4890801",
+      "pmcid": "PMC4890801",
+      "pmid": "27253187",
+      "doi": "10.1371/journal.pone.0156628",
+      "title": "Correlation Analysis between Polysomnography Diagnostic Indices and Heart Rate Variability Parameters among Patients with Obstructive Sleep Apnea Hypopnea Syndrome.",
+      "journal": "PloS one",
+      "pubdate": "2016",
+      "year": 2016,
+      "first_author": "Gong X",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "4963423",
+      "pmcid": "PMC4963423",
+      "pmid": "27471360",
+      "doi": "10.6515/acs20150728b",
+      "title": "Posture and Gender Differentially Affect Heart Rate Variability of Symptomatic Mitral Valve Prolapse and Normal Adults.",
+      "journal": "Acta Cardiologica Sinica",
+      "pubdate": "2016 Jul",
+      "year": 2016,
+      "first_author": "Chang CJ",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "5010946",
+      "pmcid": "PMC5010946",
+      "pmid": "27396499",
+      "doi": "10.1016/j.jelectrocard.2016.06.008",
+      "title": "Reference ranges for short-term heart rate variability measures in individuals free of cardiovascular disease: The Multi-Ethnic Study of Atherosclerosis (MESA).",
+      "journal": "Journal of electrocardiology",
+      "pubdate": "2016 Sep-Oct",
+      "year": 2016,
+      "first_author": "O'Neal WT",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "4306639",
+      "pmcid": "PMC4306639",
+      "pmid": "25555635",
+      "doi": "10.1016/j.sleep.2014.10.007",
+      "title": "Sleep variability and cardiac autonomic modulation in adolescents - Penn State Child Cohort (PSCC) study.",
+      "journal": "Sleep medicine",
+      "pubdate": "2015 Jan",
+      "year": 2015,
+      "first_author": "Rodríguez-Colón SM",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "4364858",
+      "pmcid": "PMC4364858",
+      "pmid": "25802731",
+      "doi": "10.1111/jdi.12270",
+      "title": "Cardiovascular autonomic function analysis using approximate entropy from 24-h heart rate variability and its frequency components in patients with type 2 diabetes.",
+      "journal": "Journal of diabetes investigation",
+      "pubdate": "2015 Mar",
+      "year": 2015,
+      "first_author": "Li X",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "4372460",
+      "pmcid": "PMC4372460",
+      "pmid": "25684658",
+      "doi": "10.1016/j.metabol.2015.01.018",
+      "title": "Metabolic syndrome burden in apparently healthy adolescents is adversely associated with cardiac autonomic modulation--Penn State Children Cohort.",
+      "journal": "Metabolism: clinical and experimental",
+      "pubdate": "2015 May",
+      "year": 2015,
+      "first_author": "Rodríguez-Colón SM",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "4475552",
+      "pmcid": "PMC4475552",
+      "pmid": "26137491",
+      "doi": "10.1155/2015/687020",
+      "title": "The Effects of Guided Imagery on Heart Rate Variability in Simulated Spaceflight Emergency Tasks Performers.",
+      "journal": "BioMed research international",
+      "pubdate": "2015",
+      "year": 2015,
+      "first_author": "Yijing Z",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "4541821",
+      "pmcid": "PMC4541821",
+      "pmid": "26131666",
+      "doi": "10.3390/s150715067",
+      "title": "An Efficient Biometric-Based Algorithm Using Heart Rate Variability for Securing Body Sensor Networks.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "pubdate": "2015 Jun 26",
+      "year": 2015,
+      "first_author": "Pirbhulal S",
+      "query_tags": [
+        "Q4_chinese_5min_healthy_broad"
+      ]
+    },
+    {
+      "uid": "5779144",
+      "pmcid": "PMC5779144",
+      "pmid": "25550177",
+      "doi": "10.5152/akd.2014.5642",
+      "title": "Altered heart rate variability depend on the characteristics of coronary lesions in stable angina pectoris.",
+      "journal": "Anatolian journal of cardiology",
+      "pubdate": "2015 Jun",
+      "year": 2015,
+      "first_author": "Feng J",
+      "query_tags": [
+        "Q3_title_hrv_chinese_healthy"
+      ]
+    },
+    {
+      "uid": "4204613",
+      "pmcid": "PMC4204613",
+      "pmid": "25374530",
+      "doi": "10.3389/fnhum.2014.00851",
+      "title": "Effects of weekly low-frequency rTMS on autonomic measures in children with autism spectrum disorder.",
+      "journal": "Frontiers in human neuroscience",
+      "pubdate": "2014",
+      "year": 2014,
+      "first_author": "Casanova MF",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "4445364",
+      "pmcid": "PMC4445364",
+      "pmid": "24420543",
+      "doi": "10.1161/HYPERTENSIONAHA.113.02588",
+      "title": "Personal black carbon exposure influences ambulatory blood pressure: air pollution and cardiometabolic disease (AIRCMD-China) study.",
+      "journal": "Hypertension (Dallas, Tex. : 1979)",
+      "pubdate": "2014 Apr",
+      "year": 2014,
+      "first_author": "Zhao X",
+      "query_tags": [
+        "Q2_healthy_controls_students"
+      ]
+    },
+    {
+      "uid": "4086245",
+      "pmcid": "PMC4086245",
+      "pmid": "23646463",
+      "doi": "",
+      "title": "Cardiorespiratory biomarker responses in healthy young adults to drastic air quality changes surrounding the 2008 Beijing Olympics.",
+      "journal": "Research report (Health Effects Institute)",
+      "pubdate": "2013 Feb",
+      "year": 2013,
+      "first_author": "Zhang J",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "3159017",
+      "pmcid": "PMC3159017",
+      "pmid": "21869900",
+      "doi": "10.1155/2012/740813",
+      "title": "The effect of lavender aromatherapy on autonomic nervous system in midlife women with insomnia.",
+      "journal": "Evidence-based complementary and alternative medicine : eCAM",
+      "pubdate": "2012",
+      "year": 2012,
+      "first_author": "Chien LW",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "3357556",
+      "pmcid": "PMC3357556",
+      "pmid": "22649714",
+      "doi": "10.1155/2012/149516",
+      "title": "The Relationship between Heart Rate Variability and Adiposity Differs for Central and Overall Adiposity.",
+      "journal": "Journal of obesity",
+      "pubdate": "2012",
+      "year": 2012,
+      "first_author": "Windham BG",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "3443084",
+      "pmcid": "PMC3443084",
+      "pmid": "23024753",
+      "doi": "10.1371/journal.pone.0044562",
+      "title": "The dose-response decrease in heart rate variability: any association with the metabolites of polycyclic aromatic hydrocarbons in coke oven workers?",
+      "journal": "PloS one",
+      "pubdate": "2012",
+      "year": 2012,
+      "first_author": "Li X",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "3087751",
+      "pmcid": "PMC3087751",
+      "pmid": "21573230",
+      "doi": "10.1371/journal.pone.0019232",
+      "title": "Clustering heart rate dynamics is associated with β-adrenergic receptor polymorphisms: analysis by information-based similarity index.",
+      "journal": "PloS one",
+      "pubdate": "2011 May 4",
+      "year": 2011,
+      "first_author": "Yang AC",
+      "query_tags": [
+        "Q5_chinese_taiwanese_normative_community"
+      ]
+    },
+    {
+      "uid": "3093547",
+      "pmcid": "PMC3093547",
+      "pmid": "21240538",
+      "doi": "10.1007/s10286-010-0112-4",
+      "title": "The circadian pattern of cardiac autonomic modulation in a middle-aged population.",
+      "journal": "Clinical autonomic research : official journal of the Clinical Autonomic Research Society",
+      "pubdate": "2011 Jun",
+      "year": 2011,
+      "first_author": "Li X",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    },
+    {
+      "uid": "2957920",
+      "pmcid": "PMC2957920",
+      "pmid": "20529761",
+      "doi": "10.1289/ehp.0901778",
+      "title": "Particulate air pollution, metabolic syndrome, and heart rate variability: the multi-ethnic study of atherosclerosis (MESA).",
+      "journal": "Environmental health perspectives",
+      "pubdate": "2010 Oct",
+      "year": 2010,
+      "first_author": "Park SK",
+      "query_tags": [
+        "Q1_normative_chinese"
+      ]
+    }
+  ]
+}

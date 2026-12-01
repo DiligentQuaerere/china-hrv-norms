@@ -1,0 +1,196 @@
+"""Automated verification test suite for China-HRV-Norms.
+
+Verifies:
+1. Provenance metadata & 162-row manual_verification_log consistency (runs offline on fresh clones).
+2. Verbatim JATS XML spot-checks for included studies + Nunan (2010) Table 6 in PMC5624990
+   (automatically skipped if local gitignored xml_cache/ is absent).
+3. Physiological plausibility bounds & standard LFnu + HFnu ≈ 100 scale check.
+4. PRISMA 2020 count conservation across auto + manual audit logs.
+5. Mathematical accuracy of Cochrane pooling, Luo-Wan estimators, DL & HKSJ random-effects CI.
+6. Exact byte-level sync between processed CSVs and auto-rendered tables in README.md & README_zh.md.
+7. CITATION.cff required CFF 1.2.0 fields & figure completeness.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import math
+import re
+import sys
+import unittest
+from pathlib import Path
+from lxml import etree
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    return mod
+
+
+build_mod = load_module("build_mod", ROOT / "scripts" / "03_build_verified_dataset.py")
+ana_mod = load_module("ana_mod", ROOT / "scripts" / "04_analyze_norms.py")
+render_mod = load_module("render_mod", ROOT / "scripts" / "06_render_readme_tables.py")
+
+
+class TestChinaHRVNorms(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.studies = pd.read_csv(ROOT / "data" / "extracted" / "china_hrv_studies.csv")
+        cls.manual_log = pd.read_csv(ROOT / "data" / "extracted" / "manual_verification_log.csv")
+        cls.nunan = pd.read_csv(ROOT / "data" / "extracted" / "nunan_2010_reference.csv")
+        cls.prisma = json.loads((ROOT / "data" / "extracted" / "prisma_counts.json").read_text(encoding="utf-8"))
+        cls.overall = pd.read_csv(ROOT / "data" / "processed" / "pooled_norms_overall.csv")
+        cls.comp = pd.read_csv(ROOT / "data" / "processed" / "comparison_vs_nunan2010.csv")
+        cls.bands = pd.read_csv(ROOT / "data" / "processed" / "screening_reference_bands.csv")
+
+    def test_provenance_metadata_and_manual_log(self) -> None:
+        self.assertGreaterEqual(len(self.studies), 20)
+        self.assertEqual(self.studies["pmcid"].nunique(), len(self.studies), "Duplicate PMCIDs found")
+        for _, row in self.studies.iterrows():
+            self.assertTrue(str(row["pmcid"]).startswith("PMC"))
+            self.assertTrue(2010 <= int(row["year"]) <= 2026)
+            self.assertTrue(len(str(row["table_ref"]).strip()) > 3)
+
+        # Manual audit log must cover every automated candidate and match included PMCIDs 1:1
+        self.assertEqual(len(self.manual_log), self.prisma["manual_table_verification_assessed"])
+        inc_pmcids = set(self.manual_log.loc[self.manual_log["decision"] == "include", "pmcid"])
+        self.assertEqual(inc_pmcids, set(self.studies["pmcid"]))
+
+    def test_verbatim_xml_spot_audit(self) -> None:
+        """Verify extracted values & Nunan 2010 Table 6 verbatim against cached JATS XMLs (skips on fresh clone)."""
+        xml_dir = ROOT / "data" / "raw" / "xml_cache"
+        if not xml_dir.exists() or not any(xml_dir.glob("PMC*.xml")):
+            self.skipTest("Local gitignored data/raw/xml_cache/ not present; run scripts/02_fetch_and_mine_tables.py to enable XML verbatim audit.")
+
+        # 1. Every included study XML exists in cache
+        for pmcid in self.studies["pmcid"]:
+            self.assertTrue((xml_dir / f"{pmcid}.xml").exists(), f"Missing XML cache for {pmcid}")
+
+        # 2. Verbatim value spot checks across key studies
+        def xml_text(pmcid: str) -> str:
+            root = etree.fromstring((xml_dir / f"{pmcid}.xml").read_bytes())
+            return " ".join("".join(root.xpath(".//table-wrap//text()")).split())
+
+        wang_txt = xml_text("PMC13263787")
+        for tok in ["3180", "49.22", "37.70", "63.83", "40.74", "38.33", "45.22"]:
+            self.assertIn(tok, wang_txt, f"Wang 2026 token {tok} missing from XML tables")
+
+        chang_txt = xml_text("PMC11207773")
+        for tok in ["311", "41.95", "16.26", "31.41", "16.06"]:
+            self.assertIn(tok, chang_txt, f"Chang 2024 token {tok} missing from XML tables")
+
+        lan_txt = xml_text("PMC9740393")
+        for tok in ["41.47", "58.43", "50.57", "45.22", "66.09", "33.91"]:
+            self.assertIn(tok, lan_txt, f"Lan 2022 token {tok} missing from XML tables")
+
+        # 3. Verify Nunan (2010) Table 6 verbatim against Shaffer & Ginsberg (2017) PMC5624990
+        nunan_xml = xml_dir / "PMC5624990.xml"
+        if nunan_xml.exists():
+            sg_txt = xml_text("PMC5624990")
+            for tok in ["926", "50 (16)", "42 (15)", "519 (291)", "657 (777)", "2.8 (2.6)"]:
+                self.assertIn(tok, sg_txt, f"Nunan 2010 Table 6 token {tok} missing from PMC5624990")
+
+    def test_physiological_bounds_and_standard_nu_sum(self) -> None:
+        s5 = self.studies[self.studies["strict_5min"] == True]
+        sdnn = s5["SDNN_mean"].dropna()
+        rmssd = s5["RMSSD_mean"].dropna()
+        self.assertTrue(((sdnn >= 20) & (sdnn <= 80)).all(), f"Out-of-range 5-min SDNN: {sdnn.tolist()}")
+        self.assertTrue(((rmssd >= 18) & (rmssd <= 75)).all(), f"Out-of-range 5-min RMSSD: {rmssd.tolist()}")
+
+        lf = s5["LF_mean"].dropna()
+        hf = s5["HF_mean"].dropna()
+        self.assertTrue(((lf >= 80) & (lf <= 1500)).all(), f"Out-of-range LF ms2: {lf.tolist()}")
+        self.assertTrue(((hf >= 80) & (hf <= 2000)).all(), f"Out-of-range HF ms2: {hf.tolist()}")
+
+        lfhf = s5["LF_HF_mean"].dropna()
+        self.assertTrue(((lfhf >= 0.4) & (lfhf <= 6.0)).all(), f"Out-of-range LF/HF: {lfhf.tolist()}")
+
+        # Standard nu scale check: studies marked nu_scale_standard=True must satisfy LFnu + HFnu ≈ 100
+        std_nu = s5[(s5["nu_scale_standard"] == True) & s5["LF_nu_mean"].notna() & s5["HF_nu_mean"].notna()]
+        self.assertGreaterEqual(len(std_nu), 4)
+        for _, r in std_nu.iterrows():
+            nu_sum = float(r["LF_nu_mean"]) + float(r["HF_nu_mean"])
+            self.assertTrue(
+                95.0 <= nu_sum <= 105.0,
+                f"{r['study_id']} marked nu_scale_standard=True but LFnu+HFnu={nu_sum:.2f}",
+            )
+
+    def test_prisma_conservation(self) -> None:
+        p = self.prisma
+        self.assertEqual(p["unique_records_screened"] - p["excluded_at_title_screen"], p["fulltext_xml_assessed"])
+        self.assertEqual(p["fulltext_xml_assessed"] - p["excluded_at_auto_fulltext"], p["manual_table_verification_assessed"])
+        self.assertEqual(p["manual_table_verification_assessed"] - p["excluded_at_manual_verification"], p["studies_included_total"])
+        self.assertEqual(p["studies_included_total"], len(self.studies))
+        self.assertEqual(p["participants_total"], int(self.studies["n"].sum()))
+        self.assertEqual(sum(p["manual_exclusion_breakdown"].values()), p["excluded_at_manual_verification"])
+
+    def test_cochrane_luo_wan_and_hksj_math(self) -> None:
+        m, sd = build_mod.cochrane_combine([(20, 50.0, 10.0), (20, 50.0, 10.0)])
+        self.assertAlmostEqual(m, 50.0, places=3)
+        self.assertAlmostEqual(sd, math.sqrt((19 * 100 + 19 * 100) / 39), places=3)
+
+        lm, lsd = build_mod.luo_wan_mean_sd(43.255, 50.0, 56.745, 1000)
+        self.assertAlmostEqual(lm, 50.0, places=2)
+        self.assertAlmostEqual(lsd, 10.0, places=1)
+
+        # Zero heterogeneity -> tau2=0, I2=0, HKSJ CI >= DL Wald CI
+        res0 = ana_mod.dersimonian_laird(
+            np.array([40.0, 40.0, 40.0]),
+            np.array([10.0, 12.0, 8.0]),
+            np.array([50.0, 100.0, 80.0]),
+        )
+        self.assertAlmostEqual(res0["re_mean"], 40.0, places=6)
+        self.assertEqual(res0["tau2"], 0.0)
+        self.assertEqual(res0["I2_pct"], 0.0)
+        self.assertGreaterEqual(res0["hksj_ci_high"] - res0["hksj_ci_low"], res0["re_ci_high"] - res0["re_ci_low"])
+
+    def test_screening_bands_monotonicity(self) -> None:
+        for _, r in self.bands.iterrows():
+            self.assertTrue(r["P5"] < r["P10"] < r["P25"] < r["P50_lognorm"] < r["P75"] < r["P90"] < r["P95"])
+            self.assertGreater(r["P5"], 0.0, "Log-normal lower bound must stay strictly positive")
+
+    def test_readme_tables_synced_with_processed_csvs(self) -> None:
+        for fname, lang in [("README.md", "en"), ("README_zh.md", "zh")]:
+            txt = (ROOT / fname).read_text(encoding="utf-8")
+            for marker, expected in [
+                ("COMPARISON_TABLE", render_mod.render_comparison_table(lang)),
+                ("SENSITIVITY_TABLE", render_mod.render_sensitivity_table(lang)),
+                ("BANDS_TABLE", render_mod.render_bands_table(lang)),
+            ]:
+                m = re.search(rf"<!-- AUTO:{marker}:START -->\n(.*?)\n<!-- AUTO:{marker}:END -->", txt, re.S)
+                self.assertIsNotNone(m, f"Missing AUTO:{marker} block in {fname}")
+                self.assertEqual(
+                    m.group(1).strip(),
+                    expected.strip(),
+                    f"{fname} AUTO:{marker} drifted from processed CSVs; re-run scripts/06_render_readme_tables.py",
+                )
+
+    def test_citation_cff_and_figures_valid(self) -> None:
+        cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        for req in ["cff-version:", "title:", "authors:", "license:", "repository-code:"]:
+            self.assertIn(req, cff, f"CITATION.cff missing required key {req}")
+
+        self.assertEqual(len(self.nunan), 8)
+        expected_figs = [
+            "fig1_prisma_flow.png",
+            "fig2_china_vs_nunan2010.png",
+            "fig3_forest_sdnn_rmssd.png",
+            "fig4_age_posture_trends.png",
+            "fig5_screening_bands.png",
+        ]
+        for fn in expected_figs:
+            fp = ROOT / "figures" / fn
+            self.assertTrue(fp.exists() and fp.stat().st_size > 20_000, f"Figure missing or too small: {fn}")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

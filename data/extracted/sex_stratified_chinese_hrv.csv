@@ -1,0 +1,5 @@
+﻿study_id,pmcid,age_group,posture,sex,n,report_type,HR,SDNN,RMSSD,pNN50,LF,HF,LF_nu,HF_nu,LF_HF
+Wang_2026_Anqing,PMC13263787,College students (19.6 ± 1.0 y),Supine 5-min ECG,Male,784,"Median (Q1, Q3)","74.00 (66.00, 83.00)","50.78 (38.28, 67.25)","38.20 (24.17, 56.92)","7.32 (1.75, 16.34)","326.81 (187.41, 577.35)","254.63 (105.16, 573.44)","46.01 (34.68, 57.07)","35.48 (22.72, 49.09)","1.34 (0.78, 2.34)"
+Wang_2026_Anqing,PMC13263787,College students (19.6 ± 1.0 y),Supine 5-min ECG,Female,2396,"Median (Q1, Q3)","75.00 (68.00, 82.00)","48.84 (37.52, 62.82)","41.45 (27.71, 60.41)","8.93 (2.43, 19.42)","251.00 (143.62, 454.83)","333.33 (146.11, 690.14)","36.26 (26.05, 47.85)","48.40 (33.99, 61.00)","0.76 (0.45, 1.29)"
+Chang_2024_Kaohsiung,PMC11207773,"Healthy adults (20-70 y, mean 39.3)",Seated 5-min ECG,Male,137,Mean ± SD,,41.50 ± 16.80,28.17 ± 13.83,,lnLF 4.76 ± 1.26,lnHF 4.41 ± 1.29,,,ln(LF/HF) 0.35 ± 1.05
+Chang_2024_Kaohsiung,PMC11207773,"Healthy adults (20-70 y, mean 39.3)",Seated 5-min ECG,Female,174,Mean ± SD,,42.30 ± 15.87,33.96 ± 17.23,,lnLF 4.63 ± 1.04,lnHF 4.80 ± 1.19,,,ln(LF/HF) -0.17 ± 1.01

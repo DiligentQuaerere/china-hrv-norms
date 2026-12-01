@@ -1,0 +1,43 @@
+﻿age_stratum,metric,unit,k_studies,total_n,re_pooled_mean,total_pop_sd,P5,P10,P25,P50_lognorm,P75,P90,P95,screening_flag_rule,stratification_basis
+China_Strict_5min,SDNN,ms,21,7049,44.45,19.22,20.65,24.0,30.86,40.8,53.94,69.35,80.61,< 20.6 (strong low-HRV alert) / < 24.0 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+China_Strict_5min,RMSSD,ms,20,7015,35.91,21.32,12.51,15.27,21.32,30.88,44.73,62.44,76.24,< 12.5 (strong low-HRV alert) / < 15.3 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+China_Strict_5min,pNN50,%,9,3608,16.65,14.97,3.49,4.62,7.37,12.38,20.81,33.2,43.91,< 3.5 (strong low-HRV alert) / < 4.6 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+China_Strict_5min,TP,ms2,11,6191,1324.27,926.27,384.31,483.34,708.98,1085.16,1660.95,2436.33,3064.14,< 384.3 (strong low-HRV alert) / < 483.3 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+China_Strict_5min,LF,ms2,12,6224,378.96,280.59,102.66,130.53,194.99,304.56,475.71,710.64,903.57,< 102.7 (strong low-HRV alert) / < 130.5 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+China_Strict_5min,HF,ms2,12,6224,303.44,369.66,40.09,56.7,101.17,192.53,366.36,653.73,924.49,< 40.1 (strong low-HRV alert) / < 56.7 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+China_Strict_5min,LF_HF,ratio,15,5918,1.68,1.31,0.43,0.55,0.83,1.32,2.11,3.2,4.12,> 3.2 (sympathetic-dominant alert) or < 0.55 (low ratio),cohort_mean_age_ecological_fallacy_caveat
+Young (<30),SDNN,ms,9,3523,50.1,20.33,24.43,28.15,35.68,46.42,60.41,76.57,88.23,< 24.4 (strong low-HRV alert) / < 28.1 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Young (<30),RMSSD,ms,9,3523,40.32,24.86,13.49,16.58,23.4,34.32,50.33,71.04,87.3,< 13.5 (strong low-HRV alert) / < 16.6 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Young (<30),pNN50,%,6,3297,18.3,14.48,4.56,5.87,8.97,14.35,22.97,35.07,45.18,< 4.6 (strong low-HRV alert) / < 5.9 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Young (<30),TP,ms2,6,3287,1883.24,1093.63,670.99,816.15,1132.12,1628.55,2342.67,3249.64,3952.68,< 671.0 (strong low-HRV alert) / < 816.1 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Young (<30),LF,ms2,6,3287,604.35,336.99,224.29,270.96,371.61,527.84,749.75,1028.24,1242.2,< 224.3 (strong low-HRV alert) / < 271.0 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Young (<30),HF,ms2,6,3287,331.77,444.56,37.44,54.11,100.14,198.43,393.2,727.64,1051.71,< 37.4 (strong low-HRV alert) / < 54.1 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Young (<30),LF_HF,ratio,7,3429,2.13,1.53,0.6,0.76,1.12,1.73,2.67,3.95,5.0,> 3.95 (sympathetic-dominant alert) or < 0.76 (low ratio),cohort_mean_age_ecological_fallacy_caveat
+Middle (30-49),SDNN,ms,7,1362,42.76,16.23,21.86,24.98,31.21,39.98,51.2,63.97,73.09,< 21.9 (strong low-HRV alert) / < 25.0 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Middle (30-49),RMSSD,ms,7,1362,32.27,15.67,13.62,16.1,21.28,29.03,39.59,52.35,61.88,< 13.6 (strong low-HRV alert) / < 16.1 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Middle (30-49),pNN50,%,2,247,14.55,23.74,1.17,1.77,3.53,7.6,16.4,32.74,49.53,< 1.2 (strong low-HRV alert) / < 1.8 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Middle (30-49),TP,ms2,4,926,1092.9,904.21,256.74,333.75,517.38,842.06,1370.49,2124.52,2761.84,< 256.7 (strong low-HRV alert) / < 333.8 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Middle (30-49),LF,ms2,4,926,367.61,343.41,73.0,97.35,157.45,268.63,458.33,741.3,988.48,< 73.0 (strong low-HRV alert) / < 97.3 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Middle (30-49),HF,ms2,4,926,299.47,345.26,43.24,60.39,105.54,196.22,364.84,637.57,890.45,< 43.2 (strong low-HRV alert) / < 60.4 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Middle (30-49),LF_HF,ratio,3,325,1.28,1.16,0.27,0.35,0.56,0.95,1.6,2.56,3.39,> 2.56 (sympathetic-dominant alert) or < 0.35 (low ratio),cohort_mean_age_ecological_fallacy_caveat
+Older (>=50),SDNN,ms,5,2164,36.1,15.02,17.27,19.97,25.46,33.33,43.64,55.62,64.31,< 17.3 (strong low-HRV alert) / < 20.0 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Older (>=50),RMSSD,ms,4,2130,30.13,11.14,15.68,17.86,22.2,28.26,35.98,44.71,50.92,< 15.7 (strong low-HRV alert) / < 17.9 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Older (>=50),pNN50,%,1,64,12.43,14.76,1.71,2.41,4.25,8.01,15.07,26.64,37.45,< 1.7 (strong low-HRV alert) / < 2.4 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Older (>=50),TP,ms2,1,1978,948.02,720.71,248.5,317.6,478.56,754.7,1190.16,1793.34,2292.04,< 248.5 (strong low-HRV alert) / < 317.6 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Older (>=50),LF,ms2,2,2011,208.19,266.12,25.42,36.34,66.05,128.28,249.13,452.78,647.38,< 25.4 (strong low-HRV alert) / < 36.3 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Older (>=50),HF,ms2,2,2011,172.46,153.22,36.77,48.51,77.07,128.93,215.67,342.68,452.1,< 36.8 (strong low-HRV alert) / < 48.5 (borderline low),cohort_mean_age_ecological_fallacy_caveat
+Older (>=50),LF_HF,ratio,5,2164,1.44,1.56,0.23,0.32,0.54,0.98,1.77,3.02,4.16,> 3.02 (sympathetic-dominant alert) or < 0.32 (low ratio),cohort_mean_age_ecological_fallacy_caveat
+Supine,SDNN,ms,9,3706,46.16,22.53,19.39,22.94,30.37,41.48,56.66,75.01,88.73,< 19.4 (strong low-HRV alert) / < 22.9 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Supine,RMSSD,ms,9,3706,39.15,25.12,12.54,15.53,22.17,32.95,48.96,69.93,86.56,< 12.5 (strong low-HRV alert) / < 15.5 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Supine,pNN50,%,6,3560,16.79,14.4,3.76,4.92,7.72,12.74,21.03,33.01,43.23,< 3.8 (strong low-HRV alert) / < 4.9 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Supine,TP,ms2,4,3439,1581.04,1037.08,494.2,614.16,883.08,1322.01,1979.1,2845.66,3536.47,< 494.2 (strong low-HRV alert) / < 614.2 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Supine,LF,ms2,5,3472,428.16,302.98,122.55,154.47,227.41,349.5,537.14,790.81,996.79,< 122.5 (strong low-HRV alert) / < 154.5 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Supine,HF,ms2,5,3472,519.59,482.6,104.04,138.56,223.65,380.71,648.06,1046.04,1393.11,< 104.0 (strong low-HRV alert) / < 138.6 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Supine,LF_HF,ratio,8,3671,1.1,0.83,0.29,0.37,0.56,0.88,1.38,2.08,2.65,> 2.08 (sympathetic-dominant alert) or < 0.37 (low ratio),cohort_posture_supine_or_seated_strict_5min
+Seated,SDNN,ms,11,3288,43.4,16.26,22.39,25.54,31.83,40.64,51.9,64.67,73.77,< 22.4 (strong low-HRV alert) / < 25.5 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Seated,RMSSD,ms,10,3254,33.44,12.96,16.85,19.31,24.23,31.18,40.13,50.36,57.69,< 16.9 (strong low-HRV alert) / < 19.3 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Seated,pNN50,%,3,48,15.72,12.14,4.04,5.18,7.84,12.44,19.73,29.89,38.32,< 4.0 (strong low-HRV alert) / < 5.2 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Seated,TP,ms2,7,2752,1251.85,786.26,410.6,506.29,718.5,1060.1,1564.09,2219.69,2737.0,< 410.6 (strong low-HRV alert) / < 506.3 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Seated,LF,ms2,7,2752,406.5,287.89,116.23,146.53,215.79,331.73,509.98,751.01,946.77,< 116.2 (strong low-HRV alert) / < 146.5 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Seated,HF,ms2,7,2752,235.21,178.21,61.92,79.08,119.03,187.48,295.29,444.44,567.66,< 61.9 (strong low-HRV alert) / < 79.1 (borderline low),cohort_posture_supine_or_seated_strict_5min
+Seated,LF_HF,ratio,6,2192,2.33,1.86,0.57,0.74,1.13,1.82,2.92,4.48,5.78,> 4.48 (sympathetic-dominant alert) or < 0.74 (low ratio),cohort_posture_supine_or_seated_strict_5min

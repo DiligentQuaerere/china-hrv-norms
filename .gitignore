@@ -1,0 +1,7 @@
+# Raw JATS XML cache can be regenerated via scripts/02_fetch_and_mine_tables.py
+data/raw/xml_cache/
+data/raw/mined_candidates.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
