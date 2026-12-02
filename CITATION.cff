@@ -5,6 +5,13 @@ title: "China-HRV-Norms: A Reproducible Quantitative Systematic Review and Poole
 version: "1.2.0"
 date-released: "2026-12-02"
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24741127
+    description: Concept DOI (always resolves to the latest released version)
+  - type: doi
+    value: 10.5281/zenodo.24741129
+    description: Versioned DOI for release v1.2.0
 repository-code: "https://github.com/DiligentQuaerere/china-hrv-norms"
 url: "https://github.com/DiligentQuaerere/china-hrv-norms"
 authors:

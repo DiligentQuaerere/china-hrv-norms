@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README_zh.md)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24741127.svg)](https://doi.org/10.5281/zenodo.24741127)
+
 **A Reproducible Quantitative Systematic Review & Pooled Baseline of Short-Term (5-Minute) Resting Heart Rate Variability in Healthy Chinese Adults**
 
 ---

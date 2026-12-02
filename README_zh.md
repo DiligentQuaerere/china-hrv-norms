@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24741127.svg)](https://doi.org/10.5281/zenodo.24741127)
+
 **仿 Nunan et al. (2010) 口径的中国健康成年人短时（5 分钟）静息心率变异性（HRV）定量系统综述、Meta 分析与可复现开源基准。**
 
 ---
