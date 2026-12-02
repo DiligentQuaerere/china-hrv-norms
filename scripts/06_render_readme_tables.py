@@ -33,14 +33,17 @@ def fmt_ci(ci_str: str) -> str:
 
 def render_comparison_table(lang: str) -> str:
     comp = pd.read_csv(PROC / "comparison_vs_nunan2010.csv")
+    # Normalized units (LFnu/HFnu) are excluded from the headline comparison: the two
+    # largest contributors report unverifiable denominators (Wang 2026 sum=83.55,
+    # Aimaier 2022 sum=103.9), so the nu-vs-Nunan comparison is withdrawn (exploratory
+    # values remain in comparison_vs_nunan2010.csv and the StandardNuScale layer).
+    comp = comp[~comp["metric"].isin(["LF_nu", "HF_nu"])]
     metric_names = {
         "RR_mean": "Mean RR",
         "SDNN": "**SDNN**",
         "RMSSD": "**RMSSD**",
         "LF": "LF",
-        "LF_nu": "LFnu*",
         "HF": "HF",
-        "HF_nu": "HFnu*",
         "LF_HF": "**LF/HF**",
     }
     if lang == "en":
@@ -87,9 +90,9 @@ def render_bands_table(lang: str) -> str:
         ("Seated", "Posture: Seated (5-min)", "分体位：坐姿 (5-min)"),
     ]
     if lang == "en":
-        header = "| Stratum | Metric | RE Mean | P5 (Low Alert) | P10 (Borderline) | Core Band (P25–P75) | P90 (High Alert) |"
+        header = "| Stratum | Metric | RE Mean | P5 | P10 | Core Band (P25–P75) | P90 |"
     else:
-        header = "| 分层口径 | 指标 | RE 均值 | P5（低值强预警） | P10（边界偏低） | 核心带 (P25–P75) | P90（高值预警） |"
+        header = "| 分层口径 | 指标 | RE 均值 | P5 | P10 | 核心带 (P25–P75) | P90 |"
     sep = "| --- | --- | --- | --- | --- | --- | --- |"
     lines = [header, sep]
     for key, en_lbl, zh_lbl in strata_order:
@@ -118,7 +121,7 @@ def render_sensitivity_table(lang: str) -> str:
         ("Strict_5min_ECG_only", "ECG-only (exclude PPG)", "仅 ECG（剔除 PPG）"),
         ("Strict_5min_LeaveTwoLargestOut", "Leave-two-largest-out (no Anqing/Wuhan)", "剔除最大两队列（安庆/武汉）"),
         ("Strict_5min_OriginalMeanOnly_NoLuoWan", "Original Mean±SD only (no Luo–Wan)", "仅原始 Mean±SD（不做中位数转换）"),
-        ("Strict_5min_StandardNuScale_NoWang2026", "Standard LFnu+HFnu≈100 (no Wang 2026)", "标准 nu 刻度池（剔除 Wang 2026）"),
+        ("Strict_5min_StandardNuScale", "Standard nu scale (verified LFnu+HFnu≈100)", "标准 nu 刻度池（核验 LFnu+HFnu≈100）"),
     ]
     if lang == "en":
         header = "| Sensitivity Layer | SDNN (ms) | RMSSD (ms) | LF/HF (ratio) | LFnu (nu) | HFnu (nu) |"
@@ -134,7 +137,7 @@ def render_sensitivity_table(lang: str) -> str:
         for m in ["SDNN", "RMSSD", "LF_HF", "LF_nu", "HF_nu"]:
             if m in src.index:
                 r = src.loc[m]
-                cells.append(f"{r['re_pooled_mean']:.2f} (k={int(r['k_studies'])}, N={int(r['total_n']):,})")
+                cells.append(f"{r['re_pooled_mean']:.2f} (k={int(r['k_with_sd'])}, N={int(r['re_n']):,})")
             else:
                 cells.append("—")
         lines.append(f"| {lbl} | " + " | ".join(cells) + " |")
@@ -152,9 +155,9 @@ def render_pubbias_table(lang: str) -> str:
         ("Strict_5min_OriginalMeanOnly_NoLuoWan", "Sensitivity: original Mean±SD/SE only", "敏感层：仅原始 Mean±SD/SE"),
     ]
     if lang == "en":
-        header = "| Layer | Metric | k | Egger β₀ | p (OLS) | p (HC3) | Begg τ | Begg p | Egger verdict | Power |"
+        header = "| Layer | Metric | k | Egger β₀ | p (OLS) | p (HC3) | Kendall τ | Kendall p | Egger verdict | Power |"
     else:
-        header = "| 层 | 指标 | k | Egger β₀ | p (OLS) | p (HC3) | Begg τ | Begg p | Egger 判定 | 功效 |"
+        header = "| 层 | 指标 | k | Egger β₀ | p (OLS) | p (HC3) | Kendall τ | Kendall p | Egger 判定 | 功效 |"
     sep = "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"
     lines = [header, sep]
     for key, en_lbl, zh_lbl in rows_spec:

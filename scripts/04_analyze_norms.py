@@ -170,6 +170,7 @@ def summarize_subset(df: pd.DataFrame, subset_label: str, exclude_pmids: set[str
                 "unit": unit,
                 "k_studies": k,
                 "k_with_sd": len(sub_sd),
+                "re_n": int(np.sum(ns_sd)) if len(sub_sd) > 0 else 0,
                 "total_n": int(np.sum(ns)),
                 "unweighted_mean": round(uw_mean, 2),
                 "unweighted_sd": round(uw_sd, 2) if not np.isnan(uw_sd) else np.nan,
@@ -406,11 +407,7 @@ def build_screening_bands(age_df: pd.DataFrame) -> pd.DataFrame:
                 "re_pooled_mean": r["re_pooled_mean"],
                 "total_pop_sd": r["total_pop_sd"],
                 **{k: round(v, 2) for k, v in qs.items()},
-                "screening_flag_rule": (
-                    f"< {round(qs['P5'], 1)} (strong low-HRV alert) / < {round(qs['P10'], 1)} (borderline low)"
-                    if r["metric"] != "LF_HF"
-                    else f"> {round(qs['P90'], 2)} (sympathetic-dominant alert) or < {round(qs['P10'], 2)} (low ratio)"
-                ),
+                "band_type": "model_estimated_exploratory_percentiles",
             }
         )
     return pd.DataFrame(rows)
@@ -462,7 +459,7 @@ def main() -> None:
     sens_rows.extend(
         summarize_subset(
             strict_5[strict_5["nu_scale_standard"] == True],
-            "Strict_5min_StandardNuScale_NoWang2026",
+            "Strict_5min_StandardNuScale",
         )
     )
     sens_df = pd.DataFrame(sens_rows)
@@ -546,9 +543,10 @@ def main() -> None:
     narrow_df = pd.DataFrame(summarize_subset(narrow, "Young_NarrowCohort_CollegePrimarily"))
     narrow_df.to_csv(PROC_DIR / "pooled_norms_narrow_young.csv", index=False, encoding="utf-8-sig")
 
-    # 9. Standard-nu-scale sensitivity (excluding Wang 2026 nonstandard LFnorm+HFnorm denominator)
+    # 9. Standard-nu-scale sensitivity: only studies whose normalized units pass the
+    #    LFnu + HFnu ~ 100 verification (excludes Wang 2026 sum=83.55 and Aimaier 2022 sum=103.9)
     std_nu = pd.DataFrame(
-        summarize_subset(strict_5, "Strict_5min_StandardNuScale_NoWang2026", exclude_pmids={"PMC13263787"})
+        summarize_subset(strict_5[strict_5["nu_scale_standard"] == True], "Strict_5min_StandardNuScale")
     )
     std_nu.to_csv(PROC_DIR / "sensitivity_standard_nu_scale.csv", index=False, encoding="utf-8-sig")
 

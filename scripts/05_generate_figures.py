@@ -511,7 +511,7 @@ def make_fig6_funnel() -> None:
             ax.text(
                 0.03, 0.975,
                 f"Egger β₀ = {r['egger_intercept']:.3f}  [p(OLS) = {p_ols_txt}, p(HC3) = {p_hc3_txt}]\n"
-                f"Begg-Mazumdar τ (effect vs SE²) = {r['begg_tau']:.3f} (p = {p_begg_txt})\n"
+                f"Kendall τ (study means vs SE², exploratory) = {r['begg_tau']:.3f} (p = {p_begg_txt})\n"
                 f"→ {verdict}",
                 transform=ax.transAxes, ha="left", va="top", fontsize=8.2,
                 bbox=dict(facecolor="white", edgecolor=C_NAVY, lw=0.9, pad=4.5, alpha=0.92),
@@ -525,8 +525,8 @@ def make_fig6_funnel() -> None:
         ax.grid(alpha=0.22, ls=":")
 
     fig.suptitle(
-        "Funnel-Plot Asymmetry Assessment (Egger 1997 HC3 + Begg-Mazumdar 1994, Strict 5-min Pool; asymmetry ≠ publication bias under I²>95%)",
-        fontsize=12.0, fontweight="bold", y=1.02,
+        "Funnel-Plot Asymmetry Assessment (Egger 1997 HC3 + Exploratory Kendall Rank Correlation, Strict 5-min Pool; asymmetry ≠ publication bias under I²>95%)",
+        fontsize=11.6, fontweight="bold", y=1.02,
     )
     fig.savefig(FIG_DIR / "fig6_publication_bias_funnel.png")
     plt.close(fig)

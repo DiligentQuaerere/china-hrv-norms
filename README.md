@@ -4,15 +4,15 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24741127.svg)](https://doi.org/10.5281/zenodo.24741127)
 
-**A Reproducible Quantitative Systematic Review & Pooled Baseline of Short-Term (5-Minute) Resting Heart Rate Variability in Healthy Chinese Adults**
+**A Reproducible Quantitative Systematic Review & Pooled Baseline of Short-Term (5-Minute) Resting Heart Rate Variability in Chinese Adult Cohorts**
 
 ---
 
 ## Why This Project?
 
-Most short-term HRV tools (including Kubios HRV) default to **Nunan et al. (2010)** (*PACE*, 33:1379–1394; 44 studies, N = 21,438, predominantly Western cohorts from 1997–2008). Yet no unified, open, provenance-verified pooled baseline existed specifically for **healthy Chinese adults** post-2010.
+Most short-term HRV tools (including Kubios HRV) default to **Nunan et al. (2010)** (*PACE*, 33:1379–1394; 44 studies, N = 21,438, predominantly Western cohorts from 1997–2008). Yet no unified, open, provenance-verified pooled baseline existed specifically for **Chinese adults** post-2010.
 
-This repository systematically mines PubMed Central open-access full-text XMLs (2010–2026), verifies every extracted table verbatim against the original JATS XML, logs all 162 full-text screening decisions in `data/extracted/manual_verification_log.csv`, and synthesizes **24 independent healthy Chinese adult cohorts (N = 7,138; strict 5-min primary pool: 21 cohorts, N = 7,049)** across **17 cities/sites** in Mainland China, Taiwan, and Hong Kong.
+This repository systematically mines PubMed Central open-access full-text XMLs (2010–2026), verifies every extracted table verbatim against the original JATS XML, logs all 162 full-text screening decisions in `data/extracted/manual_verification_log.csv`, and synthesizes **24 independent Chinese adult cohorts (N = 7,138; strict 5-min primary pool: 21 cohorts, N = 7,049)** across **17 cities/sites** in Mainland China, Taiwan, and Hong Kong. Cohorts applied heterogeneous study-level health screening (e.g., community samples include participants with cardiometabolic risk factors — see cohort descriptions and METHODOLOGY §2); the synthesis is therefore a pooled *cohort* baseline rather than a strictly-healthy individual norm.
 
 ---
 
@@ -22,17 +22,17 @@ This repository systematically mines PubMed Central open-access full-text XMLs (
    - **SDNN**: Chinese RE pooled mean **44.45 ms** (DL 95% CI: 40.60–48.29; HKSJ 95% CI: 39.95–48.94) vs. Nunan 50 ms (**−11.1%**).
    - **RMSSD**: **35.91 ms** (DL: 31.79–40.03; HKSJ: 31.51–40.31) vs. Nunan 42 ms (**−14.5%**).
    - **Absolute spectral powers diverge sharply**: LF **378.96 ms²** vs. 519 ms² (**−27.0%**); HF **303.44 ms²** vs. 657 ms² (**−53.8%**); **LF/HF** **1.68** vs. 2.8 (**−40.0%**).
-   - **Normalized spectral units (`LFnu` / `HFnu`)**: Overall pool gives LFnu **53.34 nu** (+2.6%) and HFnu **44.12 nu** (+10.3%). Excluding Wang 2026 (whose Table 1 `LFnorm + HFnorm = 83.55 ≠ 100` uses a non-standard denominator; see sensitivity table below), the 5 standard-scale studies (N = 204) yield **LFnu = 56.59 nu** (+8.8%) and **HFnu = 44.22 nu** (+10.6%).
+   - **Normalized spectral units (`LFnu` / `HFnu`)**: The overall pool gives LFnu **53.34 nu** and HFnu **44.12 nu**, but normalized scales are unreliable across cohorts: Wang 2026 reports `LFnorm + HFnorm = 83.55 ≠ 100` and Aimaier 2022 reports `55.9 + 48.0 = 103.9`, both with unverifiable denominators. The verified standard-scale subset is small and **exploratory only** (k = 4, N = 157: LFnu = 56.68, HFnu = 43.30); normalized units are therefore not treated as a validated comparison against Nunan (2010).
 2. **Narrow-age Chinese young adults / college students (18–26 y) closely match Nunan (2010) in time-domain means, whereas older cohort strata fall far below.**
    - **Narrow-age young adult / college pool** (8 strict 5-min cohorts, N = 3,478, no wide-age cohorts mixed in): **SDNN = 50.09 ms** (DL: 46.01–54.16; HKSJ: 42.06–58.12), **RMSSD = 40.24 ms** (DL: 37.13–43.34; HKSJ: 34.08–46.39).
-   - **Older cohort-mean stratum** (mean age ≥50 y, k = 5, N = 2,164): **SDNN = 36.10 ms**, **RMSSD = 30.13 ms** — applying unstratified Western thresholds to older Chinese adults inflates false-positive low-HRV alerts.
+   - **Older cohort-mean stratum** (mean age ≥50 y, k = 5, N = 2,164): **SDNN = 36.10 ms**, **RMSSD = 30.13 ms** — cohort-level offsets of this size imply that unstratified Western thresholds require local re-validation before individual-level screening in older Chinese adults.
    - *Ecological caveat*: General age strata (`Young <30`, `Middle 30–49`, `Older ≥50`) are grouped by **study mean age**, not individual participant age (several studies span 20–79 years). For young university samples, prefer `data/processed/pooled_norms_narrow_young.csv`.
 3. **Significant study-level age decline (weighted meta-regression, strict 5-min):**
    - **SDNN**: **−4.31 ms per decade** (weighted $R^2 = 0.382$, $p = 0.0028$; Spearman $\rho = -0.666$, $p = 0.0010$).
    - **RMSSD**: **−4.16 ms per decade** (weighted $R^2 = 0.387$, $p = 0.0034$; Spearman $\rho = -0.669$, $p = 0.0013$).
 4. **Strong posture shift (Supine vs. Seated 5-min):**
    - **Supine**: RMSSD **39.15 ms** (k = 9, N = 3,706), HF **519.59 ms²** (k = 5, N = 3,472), **LF/HF = 1.10 (DL 95% CI: 0.86–1.34)** (k = 8, N = 3,671).
-   - **Seated**: RMSSD **33.44 ms** (−15%; k = 10, N = 3,254), HF **235.21 ms²** (−55%; k = 7, N = 2,752), **LF/HF = 2.33 (1.70–2.96)** (**+112%**, non-overlapping 95% CIs; k = 6, N = 2,192). Posture standardization is mandatory for short-term HRV protocols.
+   - **Seated**: RMSSD **33.44 ms** (−15%; k = 10, N = 3,254), HF **235.21 ms²** (−55%; k = 7, N = 2,752), **LF/HF = 2.33 (1.70–2.96)** (**+112%**; Wald CIs non-overlapping while HKSJ CIs overlap, so the between-strata difference is descriptive rather than formally tested; k = 6, N = 2,192). Posture standardization is strongly recommended for short-term HRV protocols.
 5. **Full sensitivity transparency (all 4 layers reported below):**
    - Time-domain metrics (`SDNN`, `RMSSD`) are stable across ECG-only and leave-two-largest-out checks (< 0.5 ms drift; max observed 0.37 ms).
    - However, restricting to **original Mean ± SD studies only (excluding Luo–Wan median conversions)** shifts SDNN to 47.24 ms (+6.3%), RMSSD to 37.63 ms (+4.8%), and **LF/HF to 1.96 (+16.7%)**, reflecting right-skewness and the dominance of median-reporting large community cohorts.
@@ -50,13 +50,11 @@ This repository systematically mines PubMed Central open-access full-text XMLs (
 | **SDNN** | ms | 50 ± 16 (32–93) | 21 (7,049) | 44.82 ± 9.85 | **44.45** (40.60–48.29) | 39.95–48.94 | 44.00 | **-11.1%** | 50.10 | 36.10 |
 | **RMSSD** | ms | 42 ± 15 (19–75) | 20 (7,015) | 36.83 ± 9.78 | **35.91** (31.79–40.03) | 31.51–40.31 | 34.66 | **-14.5%** | 40.32 | 30.13 |
 | LF | ms² | 519 ± 291 (193–1009) | 12 (6,224) | 482.54 ± 266.04 | 378.96 (333.06–424.85) | 262.37–495.54 | 314.73 | **-27.0%** | 604.35 | 208.19 |
-| LFnu* | nu | 52 ± 10 (30–65) | 6 (3,384) | 53.34 ± 10.15 | 53.34 (41.36–65.33) | 37.62–69.06 | 39.86 | +2.6% | 50.71 | — |
 | HF | ms² | 657 ± 777 (83–3630) | 12 (6,224) | 452.95 ± 410.23 | 303.44 (239.81–367.07) | 175.46–431.41 | 298.69 | **-53.8%** | 331.77 | 172.46 |
-| HFnu* | nu | 40 ± 10 (16–60) | 6 (3,384) | 44.57 ± 7.44 | 44.12 (39.38–48.86) | 36.39–51.85 | 44.80 | +10.3% | 44.76 | — |
 | **LF/HF** | ratio | 2.8 ± 2.6 (1.1–11.6) | 15 (5,918) | 1.71 ± 0.88 | **1.68** (1.38–1.97) | 1.13–2.22 | 1.42 | **-40.0%** | 2.13 | 1.44 |
 <!-- AUTO:COMPARISON_TABLE:END -->
 
-*\*Note on `LFnu` / `HFnu`: The 6-study pool includes Wang (2026, N = 3,180) whose `LFnorm + HFnorm = 83.55 ≠ 100`. See the standard-nu sensitivity row below (k = 5, N = 204: LFnu = 56.59, HFnu = 44.22).*
+*\*Note on `LFnu` / `HFnu`: The 6-study pool includes Wang (2026, N = 3,180) with `LFnorm + HFnorm = 83.55 ≠ 100` and Aimaier (2022) with `55.9 + 48.0 = 103.9`; both denominators are unverifiable. The verified standard-scale row below (k = 4, N = 157: LFnu = 56.68, HFnu = 43.30) is exploratory only.*
 
 ---
 
@@ -65,23 +63,23 @@ This repository systematically mines PubMed Central open-access full-text XMLs (
 <!-- AUTO:SENSITIVITY_TABLE:START -->
 | Sensitivity Layer | SDNN (ms) | RMSSD (ms) | LF/HF (ratio) | LFnu (nu) | HFnu (nu) |
 | --- | --- | --- | --- | --- | --- |
-| Primary: Strict 5-min (All) | 44.45 (k=21, N=7,049) | 35.91 (k=20, N=7,015) | 1.68 (k=15, N=5,918) | 53.34 (k=6, N=3,384) | 44.12 (k=6, N=3,384) |
-| ECG-only (exclude PPG) | 44.23 (k=20, N=6,952) | 35.54 (k=19, N=6,918) | 1.68 (k=15, N=5,918) | 53.34 (k=6, N=3,384) | 44.12 (k=6, N=3,384) |
-| Leave-two-largest-out (no Anqing/Wuhan) | 44.62 (k=19, N=1,891) | 36.02 (k=18, N=1,857) | 1.72 (k=13, N=760) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
-| Original Mean±SD only (no Luo–Wan) | 47.24 (k=15, N=1,029) | 37.63 (k=14, N=995) | 1.96 (k=11, N=527) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
-| Standard LFnu+HFnu≈100 (no Wang 2026) | 44.10 (k=20, N=3,869) | 35.12 (k=19, N=3,835) | 1.75 (k=14, N=2,738) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
+| Primary: Strict 5-min (All) | 44.45 (k=21, N=7,049) | 35.91 (k=20, N=7,015) | 1.68 (k=13, N=5,795) | 53.34 (k=6, N=3,384) | 44.12 (k=6, N=3,384) |
+| ECG-only (exclude PPG) | 44.23 (k=20, N=6,952) | 35.54 (k=19, N=6,918) | 1.68 (k=13, N=5,795) | 53.34 (k=6, N=3,384) | 44.12 (k=6, N=3,384) |
+| Leave-two-largest-out (no Anqing/Wuhan) | 44.62 (k=19, N=1,891) | 36.02 (k=18, N=1,857) | 1.72 (k=11, N=637) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
+| Original Mean±SD only (no Luo–Wan) | 47.24 (k=15, N=1,029) | 37.63 (k=14, N=995) | 1.96 (k=9, N=404) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
+| Standard nu scale (verified LFnu+HFnu≈100) | 43.95 (k=19, N=3,822) | 35.30 (k=18, N=3,788) | 1.75 (k=11, N=2,568) | 56.68 (k=4, N=157) | 43.30 (k=4, N=157) |
 <!-- AUTO:SENSITIVITY_TABLE:END -->
 
 ---
 
 ## Publication Bias Assessment (Strict 5-Min Pool)
 
-Funnel-plot asymmetry is assessed with the Egger (1997) intercept test (standard normal deviate = mean/SE regressed on precision = 1/SE; intercept p reported under both conventional OLS and **HC3 heteroscedasticity-robust covariance**, the latter preferred under heterogeneity) and the Begg & Mazumdar (1994) Kendall τ between **effect estimates and their variances (SE²)**, per the original paper and R `meta::metabias` convention. The verdict column is **Egger(HC3)-based**; Begg is reported alongside and never merged into it. Layers with k < 10 are flagged exploratory (Cochrane / `metabias` k.min threshold); metrics with k < 5 are omitted.
+Funnel-plot asymmetry is assessed with the Egger (1997) intercept test (standard normal deviate = mean/SE regressed on precision = 1/SE; intercept p reported under both conventional OLS and **HC3 heteroscedasticity-robust covariance**, the latter preferred under heterogeneity) and an **exploratory Kendall rank correlation between study means and their estimated sampling variances (SE²)**. Note this rank correlation is *not* the classic Begg–Mazumdar statistic, which centers and rescales effect estimates by a common-effect estimate (as implemented in R `meta::metabias`); ours is a simpler descriptive variant reported for transparency. The verdict column is **Egger(HC3)-based**; the Kendall correlation is reported alongside and never merged into it. Layers with k < 10 are flagged exploratory (Cochrane / `metabias` k.min threshold); metrics with k < 5 are omitted.
 
-**Headline result**: under the HC3-robust criterion, no primary-layer metric shows detectable asymmetry; the only flagged signal is the **exploratory TP sensitivity layer (k = 6, HC3 p = 0.020)**. Begg τ is **consistently positive** (smaller, higher-variance studies report larger means) and statistically significant for several metrics — a small-study-effect signature that, under I² > 95%, is most plausibly driven by heterogeneity and right-skewed HRV sampling. These Egger-based null verdicts therefore must **not** be read as "no publication bias".
+**Headline result**: under the HC3-robust criterion, no primary-layer metric reaches the significance threshold of the Egger test; the only flagged signal is the **exploratory TP sensitivity layer (k = 6, HC3 p = 0.020)**. The Kendall correlation is **consistently positive** (larger study means accompany larger estimated variances — a pattern also produced by larger within-study SDs, not only by sample size) and statistically significant for several metrics — a small-study-effect signature that, under I² > 95%, is most plausibly driven by heterogeneity and right-skewed HRV sampling, though the present data cannot adjudicate the cause. These Egger-based null verdicts therefore must **not** be read as "no publication bias".
 
 <!-- AUTO:PUBBIAS_TABLE:START -->
-| Layer | Metric | k | Egger β₀ | p (OLS) | p (HC3) | Begg τ | Begg p | Egger verdict | Power |
+| Layer | Metric | k | Egger β₀ | p (OLS) | p (HC3) | Kendall τ | Kendall p | Egger verdict | Power |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primary: all studies with SD (incl. Luo–Wan) | SDNN | 21 | 1.055 | 0.730 | 0.835 | 0.409 | 0.009 | no egger asymmetry | k at least 10 |
 | Primary: all studies with SD (incl. Luo–Wan) | RMSSD | 20 | 7.061 | 0.026 | 0.171 | 0.453 | 0.005 | no egger asymmetry | k at least 10 |
@@ -108,11 +106,11 @@ Funnel-plot asymmetry is assessed with the Egger (1997) intercept test (standard
 ## Reference Bands for Non-Diagnostic Anomaly Screening
 
 > **Scope & Methodological Caveats**:
-> 1. Short-term HRV is a non-specific physiological marker (Wang et al., *Transl. Psychiatry* 2025). These log-normal bands ($\sigma_{\text{total}}^2 = \bar{\sigma}_{\text{within}}^2 + \tau^2$) are **non-diagnostic ("smoke-alarm") screening ranges only** — never for clinical diagnosis.
-> 2. Cohort-mean-age strata mix supine and seated studies and group by **cohort mean age** (ecological grouping). Whenever measurement posture is controlled, use the **Posture-Stratified** rows (`Supine` vs. `Seated`) alongside local hardware calibration.
+> 1. Short-term HRV is a non-specific physiological marker (Wang Z et al., *Transl. Psychiatry* 2025). These log-normal bands ($\sigma_{\text{total}}^2 = \bar{\sigma}_{\text{within}}^2 + \tau^2$) are **model-estimated, exploratory percentiles for non-diagnostic use only** — they are not validated individual-level alert thresholds and are never for clinical diagnosis.
+> 2. Cohort-mean-age strata mix supine and seated studies and group by **cohort mean age** (ecological grouping). Whenever measurement posture is controlled, use the **Posture-Stratified** rows (`Supine` vs. `Seated`). Local pilot calibration (e.g., 30–50 subjects on the target device/posture) can be used to check the measurement workflow; these model percentiles themselves require validation in the intended population before any individual screening use.
 
 <!-- AUTO:BANDS_TABLE:START -->
-| Stratum | Metric | RE Mean | P5 (Low Alert) | P10 (Borderline) | Core Band (P25–P75) | P90 (High Alert) |
+| Stratum | Metric | RE Mean | P5 | P10 | Core Band (P25–P75) | P90 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Young Cohort-Mean (<30 y) | SDNN (ms) | 50.10 | **24.43** | 28.15 | 35.68–60.41 | 76.57 |
 | Young Cohort-Mean (<30 y) | RMSSD (ms) | 40.32 | **13.49** | 16.58 | 23.40–50.33 | 71.04 |
@@ -150,7 +148,7 @@ Funnel-plot asymmetry is assessed with the Egger (1997) intercept test (standard
 ### 5. Reference Bands by Cohort Mean-Age Stratum (Mixed Postures; Non-Diagnostic)
 ![Screening Reference Bands](figures/fig5_screening_bands.png)
 
-### 6. Publication-Bias Funnel Plots (SDNN & RMSSD; Egger Intercept + Begg-Mazumdar τ)
+### 6. Publication-Bias Funnel Plots (SDNN & RMSSD; Egger Intercept + Exploratory Kendall Rank Correlation)
 ![Publication Bias Funnel](figures/fig6_publication_bias_funnel.png)
 
 ---

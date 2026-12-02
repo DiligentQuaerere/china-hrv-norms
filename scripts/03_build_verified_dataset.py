@@ -421,7 +421,8 @@ def build_studies() -> list[dict]:
             "HF_nu": ("mean_sd", 48.0, 17.2),
             "LF_HF": ("mean_sd", 1.8, 1.6),
         },
-        "Zhongshan Hospital Fudan Univ non-epilepsy HC free of CVD/psychiatric/systemic disease; average of three 5-min supine awake ECG epochs.",
+        "Zhongshan Hospital Fudan Univ non-epilepsy HC free of CVD/psychiatric/systemic disease; average of three 5-min supine awake ECG epochs. Note: Table 3 reports LFnu=55.9 and HFnu=48.0 (sum=103.9 != 100) with no absolute LF/HF powers to verify the denominator; flagged nu_scale_standard=False (external review 2026-12-02).",
+        nu_scale_standard=False,
     )
 
     # 14. He B 2020 (PMC7765716) - China Medical University Shenyang healthy young adults, N=45 (Mean ± SE -> SD)
