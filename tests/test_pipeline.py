@@ -157,7 +157,7 @@ class TestChinaHRVNorms(unittest.TestCase):
         self.assertGreaterEqual(res0["hksj_ci_high"] - res0["hksj_ci_low"], res0["re_ci_high"] - res0["re_ci_low"])
 
     def test_egger_math_and_publication_bias_outputs(self) -> None:
-        """Egger OLS must recover a zero intercept for funnel-symmetric input; Begg tau must
+        """Egger OLS must recover a zero intercept for funnel-symmetric input; the exploratory Kendall tau must
         center on 0 under no bias (the SND-based form is a mechanical artifact); outputs must
         carry sane bounds, Egger-based verdicts, and k<10 exploratory power flags."""
         # 1. Egger math anchor: identical means with varying SE -> SND_i = 40 * precision_i
@@ -184,7 +184,7 @@ class TestChinaHRVNorms(unittest.TestCase):
         #    under small-study inflation.
         self.assertGreaterEqual(res_asym["egger_intercept_se_hc3"], 0.9 * res_asym["egger_intercept_se_ols"])
 
-        # 4. Begg regression guard (added after the 2026-12-02 review): under no bias
+        # 4. Kendall regression guard (added after the 2026-12-02 review): under no bias
         #    (means independent of SE), tau(mean, SE²) must center on ~0, while the buggy
         #    form tau(SE², SND) — used before the review — collapses to ~-1 mechanically
         #    because SND = mean/SE shares its denominator with the variance. The buggy
@@ -199,11 +199,11 @@ class TestChinaHRVNorms(unittest.TestCase):
             t_b, _ = stats.kendalltau(se_sim ** 2, snd_sim)
             taus_correct.append(t_c)
             taus_buggy.append(t_b)
-        self.assertLess(abs(float(np.mean(taus_correct))), 0.15, "Begg tau must be unbiased-centered under no bias")
+        self.assertLess(abs(float(np.mean(taus_correct))), 0.15, "the exploratory Kendall tau must be unbiased-centered under no bias")
         self.assertLess(float(np.mean(taus_buggy)), -0.9, "Documents the pre-review artifact; if this fails, the artifact form is no longer reproduced")
 
         # 4b. Implementation binding (2nd-review requirement): egger_regression_test itself
-        # must compute Begg tau on (means, SE²) — NOT the artifacted (SE², SND) form.
+        # must compute the exploratory Kendall tau on (means, SE²) — NOT the artifacted (SE², SND) form.
         # Without this, re-introducing the SND form above would not fail the suite.
         means_bind = np.array([40.0, 44.0, 36.0, 42.0, 38.0, 46.0])
         sds_bind = np.array([9.0, 15.0, 7.0, 13.0, 10.0, 17.0])

@@ -6,7 +6,7 @@ This document describes every file and column in `data/extracted/` and `data/pro
 
 ## 1. `data/extracted/china_hrv_studies.csv`
 
-One row per independent healthy Chinese adult cohort (24 rows; 21 strict 5-min + 3 sensitivity 7–10 min).
+One row per included Chinese adult cohort (24 rows; 21 strict 5-min + 3 sensitivity 7–10 min).
 
 ### Study Metadata & Provenance Columns
 
@@ -71,9 +71,9 @@ For each metric `<M>`:
 | `pooled_norms_by_age.csv` | Cohort-mean-age strata (`Young (<30)`, `Middle (30-49)`, `Older (>=50)`) with ecological caveat |
 | `pooled_norms_narrow_young.csv` | Strict 5-min narrow-age young adult / college cohorts only (k=8, N=3,478) |
 | `pooled_norms_by_posture.csv` | Strict 5-min `Supine` vs. `Seated` subgroups |
-| `sensitivity_analyses.csv` | Four sensitivity layers: `ECG-only`, `OriginalMeanOnly_NoLuoWan`, `LeaveTwoLargestOut`, and `StandardNuScale` (verified `LFnu+HFnu≈100` only) |
+| `sensitivity_analyses.csv` | Four sensitivity layers: `ECG-only`, `OriginalMeanOnly_NoLuoWan`, `LeaveTwoLargestOut`, and `StandardNuScale` (excluding both cohorts whose nu values were flagged) |
 | `sensitivity_standard_nu_scale.csv` | Verified-standard-nu output (excludes Wang 2026 sum=83.55 and Aimaier 2022 sum=103.9, both unverifiable denominators); exploratory |
 | `age_meta_regression.csv` | Random-effects WLS meta-regression slopes (per year & per decade), $R^2_w$, $p$-values, and Spearman $\rho$ |
-| `publication_bias.csv` | Egger (1997) intercept test (OLS of SND = mean/SE on precision 1/SE: intercept, SE/t/p under both OLS and HC3 robust covariance, slope) and an exploratory Kendall τ (study means vs estimated sampling variances SE²; a descriptive variant — the classic Begg-Mazumdar statistic additionally centers/rescales by a common-effect estimate, as in `meta::metabias`), per metric × layer (`Strict_5min_All` incl. Luo–Wan; `Strict_5min_OriginalMeanOnly_NoLuoWan`); `egger_verdict` (HC3-based, α=0.05) and `power_note` (`exploratory_k_below_10` flag) columns; metrics with k < 5 omitted |
+| `publication_bias.csv` | Egger (1997) intercept test (OLS of SND = mean/SE on precision 1/SE: intercept, SE/t/p under both OLS and HC3 robust covariance, slope) and an exploratory Kendall τ (study means vs estimated sampling variances SE²; legacy field names `begg_tau` and `begg_p`; the classic Begg–Mazumdar test uses centered, standardized effects), per metric × layer (`Strict_5min_All` incl. Luo–Wan; `Strict_5min_OriginalMeanOnly_NoLuoWan`); `egger_verdict` (HC3-based, α=0.05) and `power_note` (`exploratory_k_below_10` flag) columns; metrics with k < 5 omitted |
 | `comparison_vs_nunan2010.csv` | Side-by-side metric comparison of Chinese strict 5-min synthesis vs. Nunan et al. (2010) |
-| `screening_reference_bands.csv` | Log-normal total-variance percentiles (`P5`–`P95`) by cohort-mean-age strata and by posture (`Supine` vs. `Seated`) |
+| `screening_reference_bands.csv` | Exploratory log-normal total-variance percentiles (`P5`–`P95`) by cohort mean-age strata and by posture (`Supine` vs. `Seated`) |

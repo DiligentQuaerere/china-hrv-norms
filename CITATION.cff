@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: dataset
 message: "If you use this dataset or synthesis pipeline, please cite it as below."
 title: "China-HRV-Norms: A Reproducible Quantitative Systematic Review and Pooled Baseline of Short-Term (5-min) Resting Heart Rate Variability in Healthy Chinese Adults (2010–2026)"
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-02"
 license: MIT
 identifiers:

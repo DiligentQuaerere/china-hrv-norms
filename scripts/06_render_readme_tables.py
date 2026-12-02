@@ -121,7 +121,7 @@ def render_sensitivity_table(lang: str) -> str:
         ("Strict_5min_ECG_only", "ECG-only (exclude PPG)", "仅 ECG（剔除 PPG）"),
         ("Strict_5min_LeaveTwoLargestOut", "Leave-two-largest-out (no Anqing/Wuhan)", "剔除最大两队列（安庆/武汉）"),
         ("Strict_5min_OriginalMeanOnly_NoLuoWan", "Original Mean±SD only (no Luo–Wan)", "仅原始 Mean±SD（不做中位数转换）"),
-        ("Strict_5min_StandardNuScale", "Standard nu scale (verified LFnu+HFnu≈100)", "标准 nu 刻度池（核验 LFnu+HFnu≈100）"),
+        ("Strict_5min_StandardNuScale", "Excluding cohorts with flagged nu values", "排除 nu 值被标记的队列"),
     ]
     if lang == "en":
         header = "| Sensitivity Layer | SDNN (ms) | RMSSD (ms) | LF/HF (ratio) | LFnu (nu) | HFnu (nu) |"

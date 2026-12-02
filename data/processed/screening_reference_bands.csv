@@ -5,21 +5,21 @@ China_Strict_5min,pNN50,%,9,3608,16.65,14.97,3.49,4.62,7.37,12.38,20.81,33.2,43.
 China_Strict_5min,TP,ms2,11,6191,1324.27,926.27,384.31,483.34,708.98,1085.16,1660.95,2436.33,3064.14,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 China_Strict_5min,LF,ms2,12,6224,378.96,280.59,102.66,130.53,194.99,304.56,475.71,710.64,903.57,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 China_Strict_5min,HF,ms2,12,6224,303.44,369.66,40.09,56.7,101.17,192.53,366.36,653.73,924.49,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
-China_Strict_5min,LF_HF,ratio,15,5918,1.68,1.31,0.43,0.55,0.83,1.32,2.11,3.2,4.12,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
+China_Strict_5min,LF_HF,ratio,13,5795,1.68,1.31,0.43,0.55,0.83,1.32,2.11,3.2,4.12,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Young (<30),SDNN,ms,9,3523,50.1,20.33,24.43,28.15,35.68,46.42,60.41,76.57,88.23,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Young (<30),RMSSD,ms,9,3523,40.32,24.86,13.49,16.58,23.4,34.32,50.33,71.04,87.3,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Young (<30),pNN50,%,6,3297,18.3,14.48,4.56,5.87,8.97,14.35,22.97,35.07,45.18,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Young (<30),TP,ms2,6,3287,1883.24,1093.63,670.99,816.15,1132.12,1628.55,2342.67,3249.64,3952.68,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Young (<30),LF,ms2,6,3287,604.35,336.99,224.29,270.96,371.61,527.84,749.75,1028.24,1242.2,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Young (<30),HF,ms2,6,3287,331.77,444.56,37.44,54.11,100.14,198.43,393.2,727.64,1051.71,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
-Young (<30),LF_HF,ratio,7,3429,2.13,1.53,0.6,0.76,1.12,1.73,2.67,3.95,5.0,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
+Young (<30),LF_HF,ratio,6,3384,2.13,1.53,0.6,0.76,1.12,1.73,2.67,3.95,5.0,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Middle (30-49),SDNN,ms,7,1362,42.76,16.23,21.86,24.98,31.21,39.98,51.2,63.97,73.09,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Middle (30-49),RMSSD,ms,7,1362,32.27,15.67,13.62,16.1,21.28,29.03,39.59,52.35,61.88,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Middle (30-49),pNN50,%,2,247,14.55,23.74,1.17,1.77,3.53,7.6,16.4,32.74,49.53,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Middle (30-49),TP,ms2,4,926,1092.9,904.21,256.74,333.75,517.38,842.06,1370.49,2124.52,2761.84,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Middle (30-49),LF,ms2,4,926,367.61,343.41,73.0,97.35,157.45,268.63,458.33,741.3,988.48,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Middle (30-49),HF,ms2,4,926,299.47,345.26,43.24,60.39,105.54,196.22,364.84,637.57,890.45,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
-Middle (30-49),LF_HF,ratio,3,325,1.28,1.16,0.27,0.35,0.56,0.95,1.6,2.56,3.39,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
+Middle (30-49),LF_HF,ratio,2,247,1.28,1.16,0.27,0.35,0.56,0.95,1.6,2.56,3.39,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Older (>=50),SDNN,ms,5,2164,36.1,15.02,17.27,19.97,25.46,33.33,43.64,55.62,64.31,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Older (>=50),RMSSD,ms,4,2130,30.13,11.14,15.68,17.86,22.2,28.26,35.98,44.71,50.92,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
 Older (>=50),pNN50,%,1,64,12.43,14.76,1.71,2.41,4.25,8.01,15.07,26.64,37.45,model_estimated_exploratory_percentiles,cohort_mean_age_ecological_fallacy_caveat
@@ -33,7 +33,7 @@ Supine,pNN50,%,6,3560,16.79,14.4,3.76,4.92,7.72,12.74,21.03,33.01,43.23,model_es
 Supine,TP,ms2,4,3439,1581.04,1037.08,494.2,614.16,883.08,1322.01,1979.1,2845.66,3536.47,model_estimated_exploratory_percentiles,cohort_posture_supine_or_seated_strict_5min
 Supine,LF,ms2,5,3472,428.16,302.98,122.55,154.47,227.41,349.5,537.14,790.81,996.79,model_estimated_exploratory_percentiles,cohort_posture_supine_or_seated_strict_5min
 Supine,HF,ms2,5,3472,519.59,482.6,104.04,138.56,223.65,380.71,648.06,1046.04,1393.11,model_estimated_exploratory_percentiles,cohort_posture_supine_or_seated_strict_5min
-Supine,LF_HF,ratio,8,3671,1.1,0.83,0.29,0.37,0.56,0.88,1.38,2.08,2.65,model_estimated_exploratory_percentiles,cohort_posture_supine_or_seated_strict_5min
+Supine,LF_HF,ratio,6,3548,1.1,0.83,0.29,0.37,0.56,0.88,1.38,2.08,2.65,model_estimated_exploratory_percentiles,cohort_posture_supine_or_seated_strict_5min
 Seated,SDNN,ms,11,3288,43.4,16.26,22.39,25.54,31.83,40.64,51.9,64.67,73.77,model_estimated_exploratory_percentiles,cohort_posture_supine_or_seated_strict_5min
 Seated,RMSSD,ms,10,3254,33.44,12.96,16.85,19.31,24.23,31.18,40.13,50.36,57.69,model_estimated_exploratory_percentiles,cohort_posture_supine_or_seated_strict_5min
 Seated,pNN50,%,3,48,15.72,12.14,4.04,5.18,7.84,12.44,19.73,29.89,38.32,model_estimated_exploratory_percentiles,cohort_posture_supine_or_seated_strict_5min

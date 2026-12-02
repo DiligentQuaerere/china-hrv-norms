@@ -4,9 +4,9 @@ Figures produced in figures/:
 1. fig1_prisma_flow.png          - PRISMA 2020 study selection flow diagram
 2. fig2_china_vs_nunan2010.png   - Chinese 5-min baseline vs Nunan et al. (2010)
 3. fig3_forest_sdnn_rmssd.png    - Dual forest plot of SDNN and RMSSD (strict 5-min)
-4. fig4_age_posture_trends.png   - Age meta-regression bubbles & Supine vs Seated effect
-5. fig5_screening_bands.png      - Age-stratified anomaly screening reference bands
-6. fig6_publication_bias_funnel.png - Funnel plots (SDNN & RMSSD) with Egger / Begg-Mazumdar results
+4. fig4_age_posture_trends.png   - Age meta-regression and descriptive posture comparison
+5. fig5_screening_bands.png      - Model-based percentiles by cohort mean age
+6. fig6_publication_bias_funnel.png - Funnel plots (SDNN & RMSSD) with Egger and exploratory Kendall results
 """
 
 from __future__ import annotations
@@ -130,15 +130,15 @@ def make_fig1_prisma() -> None:
     # Manual verification
     box(
         0.5, 2.7, 4.4, 1.25,
-        f"Manual Full-Text & Verbatim Table Verification\n"
-        f"Candidates audited against Nunan (2010) criteria:\n"
+        f"Full-Text Candidate Decisions\n"
+        f"Inclusion entries, manual overrides, and rules:\n"
         f"n = {prisma['manual_table_verification_assessed']}\n"
         f"(Population health, posture, duration, units, duplicates)",
         fc="#FFFFFF",
     )
     box(
         5.55, 2.55, 4.0, 1.5,
-        f"Excluded at manual verification (n = {prisma['excluded_at_manual_verification']})\n"
+        f"Excluded at candidate assessment (n = {prisma['excluded_at_manual_verification']})\n"
         f"• Patients/subclinical/obese only (no healthy arm)\n"
         f"• 24-h Holter, sleep-only, or task/exercise-only\n"
         f"• Regression/correlation/definition tables only\n"
@@ -150,7 +150,7 @@ def make_fig1_prisma() -> None:
     box(
         0.5, 0.35, 9.05, 1.55,
         f"Studies Included in Quantitative Synthesis (2010–2026)\n"
-        f"All Short-Term Resting (5–10 min): k = {prisma['studies_included_total']} independent cohorts  |  Total N = {prisma['participants_total']:,} healthy Chinese adults\n"
+        f"All Short-Term Resting (5–10 min): k = {prisma['studies_included_total']} cohorts  |  N = {prisma['participants_total']:,} participants\n"
         f"Primary Analysis — Strict 5-Min Resting: k = {prisma['studies_included_strict_5min']} cohorts, N = {prisma['participants_strict_5min']:,} "
         f"(ECG: {prisma['strict_5min_ecg_studies']} studies, N = {prisma['strict_5min_ecg_n']:,}; PPG: {prisma['strict_5min_ppg_studies']} study, N = {prisma['strict_5min_ppg_n']:,})\n"
         f"Sensitivity Stratum (7–10 min supine rest): k = {prisma['studies_included_7_to_10min']} cohorts, N = {prisma['participants_total'] - prisma['participants_strict_5min']} adults",
@@ -176,9 +176,9 @@ def make_fig2_vs_nunan() -> None:
 
     # Left panel: % difference of Chinese Strict 5-min RE Pooled Mean vs Nunan 2010
     ax = axes[0]
-    order = ["HF", "LF_HF", "LF", "RMSSD", "SDNN", "RR_mean", "LF_nu", "HF_nu"]
+    order = ["HF", "LF_HF", "LF", "RMSSD", "SDNN", "RR_mean"]
     sub = comp.set_index("metric").loc[order].reset_index()
-    labels = ["HF (ms²)", "LF/HF", "LF (ms²)", "RMSSD (ms)", "SDNN (ms)", "Mean RR (ms)", "LF (nu)", "HF (nu)"]
+    labels = ["HF (ms²)", "LF/HF", "LF (ms²)", "RMSSD (ms)", "SDNN (ms)", "Mean RR (ms)"]
     y = np.arange(len(sub))
     vals = sub["pct_diff_re_vs_nunan"].to_numpy()
     colors = [C_CORAL if v < -10 else (C_TEAL if v > 5 else C_NAVY) for v in vals]
@@ -211,9 +211,9 @@ def make_fig2_vs_nunan() -> None:
     cn_old = 100.0 * sub2["china_older_re_mean"] / sub2["nunan_mean"]
 
     ax2.axhline(100.0, color="#222222", lw=1.4, ls="--", label="Nunan et al. (2010) = 100%")
-    b1 = ax2.bar(x - w, cn_yng, width=w, color=C_TEAL, label="China Young (<30 y)")
-    b2 = ax2.bar(x, cn_all, width=w, color=C_NAVY, label="China All Adults (5-min)")
-    b3 = ax2.bar(x + w, cn_old, width=w, color=C_CORAL, label="China Older (≥50 y)")
+    b1 = ax2.bar(x - w, cn_yng, width=w, color=C_TEAL, label="Cohort mean age <30 y")
+    b2 = ax2.bar(x, cn_all, width=w, color=C_NAVY, label="All five-minute cohorts")
+    b3 = ax2.bar(x + w, cn_old, width=w, color=C_CORAL, label="Cohort mean age ≥50 y")
 
     for bars, raw_series in [(b1, sub2["china_young_re_mean"]), (b2, sub2["china_re_mean"]), (b3, sub2["china_older_re_mean"])]:
         for rect, rv in zip(bars, raw_series):
@@ -234,7 +234,7 @@ def make_fig2_vs_nunan() -> None:
     ax2.legend(frameon=False, fontsize=8.8, loc="upper right")
     ax2.grid(axis="y", alpha=0.25, ls=":")
 
-    fig.suptitle("Chinese Short-Term (5-min) HRV Baseline vs. Western Reference (Nunan et al., 2010)", fontsize=13.5, fontweight="bold", y=1.02)
+    fig.suptitle("Five-Minute HRV in Chinese Cohorts and Historical Summaries by Nunan et al. (2010)", fontsize=13.5, fontweight="bold", y=1.02)
     fig.savefig(FIG_DIR / "fig2_china_vs_nunan2010.png")
     plt.close(fig)
 
@@ -288,8 +288,8 @@ def make_fig3_forest() -> None:
 
         # Pooled RE diamond at y=0.5 (using HKSJ 95% CI width)
         re_mu = re_5.loc[metric, "re_pooled_mean"]
-        re_l = re_5.loc[metric, "re_ci_low"]
-        re_h = re_5.loc[metric, "re_ci_high"]
+        re_l = re_5.loc[metric, "hksj_ci_low"]
+        re_h = re_5.loc[metric, "hksj_ci_high"]
         i2 = re_5.loc[metric, "I2_pct"]
         diamond_x = [re_l, re_mu, re_h, re_mu, re_l]
         diamond_y = [0.5, 0.9, 0.5, 0.1, 0.5]
@@ -299,13 +299,12 @@ def make_fig3_forest() -> None:
 
         # Vertical reference lines
         n_mu = float(nunan.loc[metric, "nunan_mean"])
-        ax.axvline(re_mu, color="#111111", lw=1.1, ls=":", alpha=0.8, label=f"China RE pooled ({re_mu:.1f} ms)")
-        ax.axvline(n_mu, color=C_CORAL, lw=1.4, ls="--", alpha=0.9, label=f"Nunan 2010 mean ({n_mu:.0f} ms)")
+        ax.axvline(re_mu, color="#111111", lw=1.1, ls=":", alpha=0.8)
+        ax.axvline(n_mu, color=C_CORAL, lw=1.4, ls="--", alpha=0.9)
 
         ax.set_xlim(xlim)
         ax.set_xlabel(f"{metric} (ms)  [Mean ± 95% t-CI of Study Mean]")
         ax.set_title(f"{title}  (I² = {i2:.1f}%)")
-        ax.legend(loc="lower left", fontsize=8.3, frameon=True, facecolor="white", framealpha=0.9)
         ax.grid(axis="x", alpha=0.22, ls=":")
 
     ylabels = [f"{r['first_author']} ({r['year']}, {r['city']})  [{r['age_mean']:.0f}y, {r['posture'][:3]}]" for _, r in strict.iterrows()]
@@ -315,12 +314,14 @@ def make_fig3_forest() -> None:
 
     # Legend for age colors
     handles = [
-        patches.Patch(color=C_TEAL, label="Young (<30 y)"),
-        patches.Patch(color=C_NAVY, label="Middle (30–49 y)"),
-        patches.Patch(color=C_CORAL, label="Older (≥50 y)"),
+        patches.Patch(color=C_TEAL, label="Cohort mean age <30 y"),
+        patches.Patch(color=C_NAVY, label="30 to <50 y"),
+        patches.Patch(color=C_CORAL, label="≥50 y"),
+        plt.Line2D([0], [0], color="#111111", lw=1.1, ls=":", label="Pooled mean"),
+        plt.Line2D([0], [0], color=C_CORAL, lw=1.4, ls="--", label="Nunan mean"),
     ]
-    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.99), fontsize=9.5)
-    fig.suptitle("Forest Plot of Short-Term (5-min) SDNN and RMSSD in Healthy Chinese Adults (Sorted by Mean Age)", fontsize=13, fontweight="bold", y=1.025)
+    fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 0.99), fontsize=9.5)
+    fig.suptitle("Five-Minute SDNN and RMSSD in Chinese Adult Cohorts (Sorted by Cohort Mean Age)", fontsize=13, fontweight="bold", y=1.025)
     fig.savefig(FIG_DIR / "fig3_forest_sdnn_rmssd.png")
     plt.close(fig)
 
@@ -362,7 +363,7 @@ def make_fig4_age_posture() -> None:
         ax.legend(fontsize=7.9, markerscale=0.65, frameon=True, facecolor="white", framealpha=0.88, loc="upper right")
         ax.grid(alpha=0.25, ls=":")
 
-    # Panel C: Posture effect (Supine vs Seated)
+    # Panel C: Descriptive comparison of supine and seated cohorts
     ax3 = axes[2]
     p_sup = pos[pos["subset"] == "Supine"].set_index("metric")
     p_sit = pos[pos["subset"] == "Seated"].set_index("metric")
@@ -387,11 +388,11 @@ def make_fig4_age_posture() -> None:
     max_neg = min(min(pct_shift), -60.0)
     max_pos = max(max(pct_shift), 100.0)
     ax3.set_xlim(max_neg - 95.0, max_pos + 85.0)
-    ax3.set_xlabel("Seated vs. Supine Change (%)")
-    ax3.set_title("C. Posture Shift (Seated vs. Supine 5-min)")
+    ax3.set_xlabel("Relative Difference in Pooled Estimates (%)")
+    ax3.set_title("C. Seated and Supine Cohorts")
     ax3.grid(axis="x", alpha=0.25, ls=":")
 
-    fig.suptitle("Study-Level Age Meta-Regression & Posture Sensitivity (5-min Healthy Chinese Adults)", fontsize=13.0, fontweight="bold", y=1.03)
+    fig.suptitle("Cohort Mean Age and Posture in the Five-Minute Analysis", fontsize=13.0, fontweight="bold", y=1.03)
     fig.savefig(FIG_DIR / "fig4_age_posture_trends.png")
     plt.close(fig)
 
@@ -403,12 +404,12 @@ def make_fig5_screening_bands() -> None:
 
     fig, axes = plt.subplots(1, 3, figsize=(14.0, 4.8))
     specs = [
-        ("SDNN", "SDNN (ms)", (0, 88), False),
-        ("RMSSD", "RMSSD (ms)", (0, 80), False),
-        ("LF_HF", "LF/HF Ratio", (0, 4.6), True),
+        ("SDNN", "SDNN (ms)"),
+        ("RMSSD", "RMSSD (ms)"),
+        ("LF_HF", "LF/HF ratio"),
     ]
 
-    for ax, (metric, ylabel, ylim, high_alert) in zip(axes, specs):
+    for ax, (metric, ylabel) in zip(axes, specs):
         sub = bands[(bands["metric"] == metric) & (bands["age_stratum"].isin(strata))].set_index("age_stratum").loc[strata]
         x = np.arange(len(strata))
 
@@ -416,7 +417,7 @@ def make_fig5_screening_bands() -> None:
             r = sub.loc[st]
             # P5-P95 light whisker
             ax.plot([xi, xi], [r["P5"], r["P95"]], color=C_SLATE, lw=1.6, zorder=1)
-            ax.plot([xi - 0.1, xi + 0.1], [r["P5"], r["P5"]], color=C_CORAL, lw=2.0, zorder=2)
+            ax.plot([xi - 0.1, xi + 0.1], [r["P5"], r["P5"]], color=C_SLATE, lw=1.6, zorder=2)
             ax.plot([xi - 0.1, xi + 0.1], [r["P95"], r["P95"]], color=C_SLATE, lw=1.6, zorder=2)
             # P10-P90 pale band
             ax.add_patch(patches.Rectangle((xi - 0.22, r["P10"]), 0.44, r["P90"] - r["P10"], facecolor="#D9E8F5", edgecolor=C_NAVY, lw=0.8, zorder=2))
@@ -426,31 +427,23 @@ def make_fig5_screening_bands() -> None:
             ax.plot([xi - 0.22, xi + 0.22], [r["P50_lognorm"], r["P50_lognorm"]], color="#111111", lw=2.2, zorder=4)
             ax.scatter([xi], [r["re_pooled_mean"]], color=C_CORAL, s=42, zorder=5, edgecolors="white", linewidth=0.7)
 
-            # Annotate alert cutoffs
-            if not high_alert:
-                ax.text(xi, r["P5"] - (ylim[1] * 0.04), f"P5={r['P5']:.1f}", ha="center", va="top", fontsize=8.0, color=C_CORAL, fontweight="bold")
-                ax.text(xi, r["P50_lognorm"] - (ylim[1] * 0.025), f"M={r['P50_lognorm']:.1f}", ha="center", va="top", fontsize=7.8, color="#111111")
-            else:
-                ax.text(xi, r["P90"] + 0.14, f"P90={r['P90']:.2f}", ha="center", va="bottom", fontsize=8.0, color=C_CORAL, fontweight="bold")
-                ax.text(xi, r["P50_lognorm"] - 0.08, f"M={r['P50_lognorm']:.2f}", ha="center", va="top", fontsize=7.8, color="#111111")
-
         ax.set_xticks(x)
         ax.set_xticklabels(strata_lbl)
-        ax.set_ylim(ylim)
+        ax.set_ylim(0, 1.08 * sub["P95"].max())
         ax.set_ylabel(ylabel)
         disp_m = "LF/HF" if metric == "LF_HF" else metric
-        ax.set_title(f"{disp_m} Reference Bands (Log-Normal)")
+        ax.set_title(disp_m)
         ax.grid(axis="y", alpha=0.25, ls=":")
 
     handles = [
         patches.Patch(facecolor=C_TEAL, alpha=0.55, edgecolor=C_NAVY, label="Core Band (P25–P75)"),
-        patches.Patch(facecolor="#D9E8F5", edgecolor=C_NAVY, label="Broad Normal (P10–P90)"),
-        plt.Line2D([0], [0], color=C_CORAL, lw=2.0, label="Low-HRV Alert Boundary (P5) / High LF/HF (P90)"),
+        patches.Patch(facecolor="#D9E8F5", edgecolor=C_NAVY, label="P10–P90"),
+        plt.Line2D([0], [0], color=C_SLATE, lw=1.6, label="P5–P95"),
         plt.Line2D([0], [0], color="#111111", lw=2.2, label="Log-Normal Median (P50)"),
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_CORAL, markersize=7, label="RE Pooled Mean"),
     ]
     fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.14), fontsize=8.8)
-    fig.suptitle("Chinese 5-min HRV Reference Bands by Cohort Mean-Age Stratum (Mixed Postures; Non-Diagnostic)", fontsize=12.2, fontweight="bold", y=1.02)
+    fig.suptitle("Exploratory Model Percentiles by Cohort Mean Age (Mixed Postures)", fontsize=12.2, fontweight="bold", y=1.02)
     fig.savefig(FIG_DIR / "fig5_screening_bands.png")
     plt.close(fig)
 
@@ -461,7 +454,7 @@ def make_fig6_funnel() -> None:
     Pseudo 95% confidence limits are drawn around the DL RE pooled mean
     (mu +/- 1.96*SE). Point colors distinguish original Mean±SD/SE studies from
     Luo-Wan median-converted studies (whose SEs are Wan-equation approximations).
-    Egger intercept and Begg-Mazumdar tau annotations come from publication_bias.csv.
+    Egger intercept and exploratory Kendall tau annotations come from publication_bias.csv.
     """
     df = pd.read_csv(EXT_DIR / "china_hrv_studies.csv")
     overall = pd.read_csv(PROC_DIR / "pooled_norms_overall.csv")
@@ -504,29 +497,26 @@ def make_fig6_funnel() -> None:
         pb_row = pb[(pb["subset"] == "Strict_5min_All") & (pb["metric"] == metric)]
         if len(pb_row) > 0:
             r = pb_row.iloc[0]
-            verdict = str(r["egger_verdict"]).replace("_", " ")
             p_ols_txt = "<0.001" if float(r["egger_p_ols"]) < 0.001 else f"{float(r['egger_p_ols']):.3f}"
             p_hc3_txt = "<0.001" if float(r["egger_p_hc3"]) < 0.001 else f"{float(r['egger_p_hc3']):.3f}"
             p_begg_txt = "<0.001" if float(r["begg_p"]) < 0.001 else f"{float(r['begg_p']):.3f}"
             ax.text(
-                0.03, 0.975,
+                0.5, 1.03,
                 f"Egger β₀ = {r['egger_intercept']:.3f}  [p(OLS) = {p_ols_txt}, p(HC3) = {p_hc3_txt}]\n"
-                f"Kendall τ (study means vs SE², exploratory) = {r['begg_tau']:.3f} (p = {p_begg_txt})\n"
-                f"→ {verdict}",
-                transform=ax.transAxes, ha="left", va="top", fontsize=8.2,
-                bbox=dict(facecolor="white", edgecolor=C_NAVY, lw=0.9, pad=4.5, alpha=0.92),
+                f"Exploratory Kendall τ = {r['begg_tau']:.3f} (p = {p_begg_txt})",
+                transform=ax.transAxes, ha="center", va="bottom", fontsize=8.2,
             )
 
         ax.set_xlabel(f"{metric} ({'ms' if metric != 'LF_HF' else 'ratio'})")
         ax.set_ylabel("Standard Error of Study Mean (SD/√n)")
-        ax.set_title(f"Funnel Plot: {metric} (Strict 5-min, k={len(sub)})")
+        ax.set_title(f"{metric} (k={len(sub)})", pad=36)
         ax.set_ylim(se_max, 0)
-        ax.legend(fontsize=7.4, loc="lower left", frameon=True, facecolor="white", framealpha=0.9)
+        ax.legend(fontsize=7.4, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2, frameon=False)
         ax.grid(alpha=0.22, ls=":")
 
     fig.suptitle(
-        "Funnel-Plot Asymmetry Assessment (Egger 1997 HC3 + Exploratory Kendall Rank Correlation, Strict 5-min Pool; asymmetry ≠ publication bias under I²>95%)",
-        fontsize=11.6, fontweight="bold", y=1.02,
+        "Funnel-Plot Asymmetry Assessment (Egger 1997 HC3 + Exploratory Kendall Rank Correlation, Strict 5-min Pool)",
+        fontsize=11.6, fontweight="bold", y=1.12,
     )
     fig.savefig(FIG_DIR / "fig6_publication_bias_funnel.png")
     plt.close(fig)

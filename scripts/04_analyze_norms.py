@@ -1,6 +1,6 @@
 """Step 4: Statistical synthesis, DerSimonian-Laird random-effects meta-analysis,
 subgroup & sensitivity analyses, age meta-regression, publication-bias assessment
-(Egger regression + Begg-Mazumdar tau), Nunan (2010) comparison,
+(Egger regression and exploratory Kendall tau), Nunan (2010) comparison,
 and age-stratified screening reference bands.
 
 Outputs (data/processed/):
@@ -9,7 +9,7 @@ Outputs (data/processed/):
 - pooled_norms_by_posture.csv      (Supine vs Seated)
 - sensitivity_analyses.csv         (Strict 5-min ECG-only, Mean±SD-only, Leave-largest-out)
 - age_meta_regression.csv          (Weighted regression of HRV vs mean age)
-- publication_bias.csv             (Egger intercept test & Begg-Mazumdar Kendall tau)
+- publication_bias.csv             (Egger intercept test and exploratory Kendall tau)
 - comparison_vs_nunan2010.csv      (Chinese pooled norms vs Nunan et al. 2010)
 - screening_reference_bands.csv    (Age-stratified population reference bands for anomaly screening)
 """
@@ -255,24 +255,20 @@ def run_age_meta_regression(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def egger_regression_test(means: np.ndarray, sds: np.ndarray, ns: np.ndarray) -> dict:
-    """Classic Egger (1997) funnel-plot asymmetry test for a mean-based meta-analysis,
-    plus the Begg & Mazumdar (1994) Kendall tau rank correlation.
+    """Egger intercept test and exploratory rank correlation for cohort means.
 
     Egger: standard normal deviate SND_i = mean_i / SE_i regressed (OLS) on
     precision_i = 1/SE_i; a non-zero intercept indicates small-study effects.
     Two p-values are reported for the intercept: the conventional OLS p and a
     HC3 heteroscedasticity-robust p. Under random-effects heterogeneity
-    (Var(SND_i) ≈ 1 + tau2/SE_i²) small studies are over-dispersed, OLS
-    standard errors are anticonservative, and the HC3 variant (mirroring
-    metafor::regtest robust defaults) is preferred; OLS is retained for
-    continuity with the original 1997 formulation.
+    the variance of the standardized response is approximately
+    1 + tau2/SE_i², which increases with precision. HC3 is used for the
+    reporting flag and OLS is reported for comparison.
 
-    Begg & Mazumdar: Kendall tau between the **effect estimates** and their
-    **variances (SE²)**, per the 1994 paper and the Cochrane Handbook (v10.4.2)
-    / R meta::metabias convention. Positive tau (larger estimates in smaller,
-    higher-variance studies) indicates funnel asymmetry. Note SND must NOT be
-    used here: SND = mean/SE is mechanically anti-correlated with SE² through
-    its denominator, producing spurious tau ≈ -1 regardless of bias.
+    Kendall tau correlates unstandardized study means with their estimated
+    sampling variances (SE²). The legacy begg_* output keys are kept for
+    compatibility. The classic Begg–Mazumdar test uses centered, standardized
+    effects instead.
     """
     se = sds / np.sqrt(ns)
     se = np.maximum(se, 1e-9)
@@ -324,7 +320,7 @@ def run_publication_bias(df: pd.DataFrame) -> pd.DataFrame:
     approximate). Sensitivity layer repeats on original Mean±SD/SE studies only.
     Metrics with fewer than 5 studies are skipped (test degenerate); layers with
     k < 10 are flagged `exploratory_k_below_10` (metabias k.min / Cochrane
-    Handbook threshold — Egger & Begg tests are severely underpowered there).
+    Handbook threshold for interpreting asymmetry tests).
     """
     strict = df[df["strict_5min"] == True].copy()
     df_mean_only = strict.copy()
@@ -349,7 +345,7 @@ def run_publication_bias(df: pd.DataFrame) -> pd.DataFrame:
             ns = sub["n"].astype(float).to_numpy()
             res = egger_regression_test(means, sds, ns)
             # Verdict is explicitly Egger-based (HC3-robust p, preferred under
-            # heterogeneity). Begg tau is reported alongside, not merged.
+            # heterogeneity). Exploratory Kendall tau is reported separately.
             verdict = "egger_asymmetry_detected" if res["egger_p_hc3"] < 0.05 else "no_egger_asymmetry"
             power = "exploratory_k_below_10" if k < 10 else "k_at_least_10"
             rows.append(
@@ -368,7 +364,7 @@ def run_publication_bias(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_screening_bands(age_df: pd.DataFrame) -> pd.DataFrame:
-    """Derive log-normal age-stratified population reference bands (P5, P10, P25, P50, P75, P90, P95)
+    """Derive exploratory log-normal percentiles (P5, P10, P25, P50, P75, P90, P95)
     from random-effects pooled mean and total population SD (sqrt(within_var + tau2)).
 
     Log-normal parameterization avoids physiologically impossible negative lower bounds on right-skewed HRV metrics.
@@ -402,8 +398,8 @@ def build_screening_bands(age_df: pd.DataFrame) -> pd.DataFrame:
                 "age_stratum": r["subset"],
                 "metric": r["metric"],
                 "unit": r["unit"],
-                "k_studies": int(r["k_studies"]),
-                "total_n": int(r["total_n"]),
+                "k_studies": int(r["k_with_sd"]),
+                "total_n": int(r["re_n"]),
                 "re_pooled_mean": r["re_pooled_mean"],
                 "total_pop_sd": r["total_pop_sd"],
                 **{k: round(v, 2) for k, v in qs.items()},
@@ -469,7 +465,7 @@ def main() -> None:
     reg_df = run_age_meta_regression(df)
     reg_df.to_csv(PROC_DIR / "age_meta_regression.csv", index=False, encoding="utf-8-sig")
 
-    # 5b. Publication-bias assessment (Egger regression + Begg-Mazumdar Kendall tau)
+    # 5b. Funnel asymmetry and exploratory Kendall rank correlation
     pb_df = run_publication_bias(df)
     pb_df.to_csv(PROC_DIR / "publication_bias.csv", index=False, encoding="utf-8-sig")
 
@@ -481,7 +477,7 @@ def main() -> None:
     comp_rows = []
     for _, nr in nunan.iterrows():
         m = nr["metric"]
-        if m not in cn_5.index:
+        if m not in cn_5.index or m in {"LF_nu", "HF_nu"}:
             continue
         cr = cn_5.loc[m]
         n_mu = float(nr["nunan_mean"])
@@ -561,7 +557,7 @@ def main() -> None:
     )
     print("\n=== AGE META-REGRESSION (Strict 5-min) ===")
     print(reg_df.to_string(index=False))
-    print("\n=== PUBLICATION BIAS (Egger intercept + Begg-Mazumdar tau, Strict 5-min) ===")
+    print("\n=== FUNNEL ASYMMETRY (Egger intercept and exploratory Kendall tau, strict 5-min) ===")
     print(
         pb_df[
             ["subset", "metric", "k_studies", "egger_intercept", "egger_p_ols", "egger_p_hc3", "begg_tau", "begg_p", "egger_verdict", "power_note"]

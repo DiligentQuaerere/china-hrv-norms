@@ -226,7 +226,7 @@ def build_studies() -> list[dict]:
             "HF": ("med_q1q3", 131.2, 63.6, 264.6),
             "LF_HF": ("med_q1q3", 1.8, 1.0, 3.1),
         },
-        "3-channel digital ECG (Lifecard CF, 1024 Hz), >=5-min rest seated, 5-min epoch; major CVD/cancer/arrhythmia excluded.",
+        "3-channel digital ECG (Lifecard CF, 1024 Hz), >=5-min rest seated, 5-min epoch; serious conditions and selected medications excluded; 7.8% had diabetes.",
     )
 
     # 3. Li X 2012 (PMC3443084) - Wuhan unexposed office controls, N=470
@@ -514,7 +514,7 @@ def build_studies() -> list[dict]:
             "HF": ("med_iqr_width", 210.34, 247.38),
             "LF_HF": ("med_iqr_width", 0.77, 1.15),
         },
-        "Hong Kong non-frail community adults >=50y; Polar H10 chest ECG + Kubios 3.5.0, 5-min lying (seated/standing saved separately for posture pairing).",
+        "Hong Kong non-frail community adults >=50y; 4/33 reported comorbidities; Polar H10 chest ECG + Kubios 3.5.0, 5-min lying (seated/standing saved separately for posture pairing).",
     )
 
     # 19. Chen S 2026 (PMC13130245) - Sun Yat-sen University 3rd Affiliated Hospital HC, N=30 (10-min supine rest)

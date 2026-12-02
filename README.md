@@ -10,28 +10,28 @@
 
 ## Why This Project?
 
-Most short-term HRV tools (including Kubios HRV) default to **Nunan et al. (2010)** (*PACE*, 33:1379–1394; 44 studies, N = 21,438, predominantly Western cohorts from 1997–2008). Yet no unified, open, provenance-verified pooled baseline existed specifically for **Chinese adults** post-2010.
+Nunan et al. (2010) provide a historical summary of short-term HRV across 44 published studies. This project assembles traceable cohort data for adults recruited in mainland China, Taiwan, and Hong Kong.
 
-This repository systematically mines PubMed Central open-access full-text XMLs (2010–2026), verifies every extracted table verbatim against the original JATS XML, logs all 162 full-text screening decisions in `data/extracted/manual_verification_log.csv`, and synthesizes **24 independent Chinese adult cohorts (N = 7,138; strict 5-min primary pool: 21 cohorts, N = 7,049)** across **17 cities/sites** in Mainland China, Taiwan, and Hong Kong. Cohorts applied heterogeneous study-level health screening (e.g., community samples include participants with cardiometabolic risk factors — see cohort descriptions and METHODOLOGY §2); the synthesis is therefore a pooled *cohort* baseline rather than a strictly-healthy individual norm.
+The PubMed Central search and XML filters yielded 162 candidates with recorded decisions, including rule-based exclusions. The synthesis includes **24 cohorts (7,138 participants)**, with **21 cohorts (7,049 participants)** in the primary five-minute analysis. Health eligibility varied, and some cohorts included participants with chronic conditions.
 
 ---
 
 ## Key Findings
 
-1. **Overall Chinese 5-min HRV is systematically lower than Nunan (2010), and the offset depends strongly on metric and cohort age.**
+1. **Pooled five-minute estimates in the included cohorts were lower than the historical summaries in Nunan (2010).** The comparison is descriptive.
    - **SDNN**: Chinese RE pooled mean **44.45 ms** (DL 95% CI: 40.60–48.29; HKSJ 95% CI: 39.95–48.94) vs. Nunan 50 ms (**−11.1%**).
    - **RMSSD**: **35.91 ms** (DL: 31.79–40.03; HKSJ: 31.51–40.31) vs. Nunan 42 ms (**−14.5%**).
    - **Absolute spectral powers diverge sharply**: LF **378.96 ms²** vs. 519 ms² (**−27.0%**); HF **303.44 ms²** vs. 657 ms² (**−53.8%**); **LF/HF** **1.68** vs. 2.8 (**−40.0%**).
    - **Normalized spectral units (`LFnu` / `HFnu`)**: The overall pool gives LFnu **53.34 nu** and HFnu **44.12 nu**, but normalized scales are unreliable across cohorts: Wang 2026 reports `LFnorm + HFnorm = 83.55 ≠ 100` and Aimaier 2022 reports `55.9 + 48.0 = 103.9`, both with unverifiable denominators. The verified standard-scale subset is small and **exploratory only** (k = 4, N = 157: LFnu = 56.68, HFnu = 43.30); normalized units are therefore not treated as a validated comparison against Nunan (2010).
-2. **Narrow-age Chinese young adults / college students (18–26 y) closely match Nunan (2010) in time-domain means, whereas older cohort strata fall far below.**
-   - **Narrow-age young adult / college pool** (8 strict 5-min cohorts, N = 3,478, no wide-age cohorts mixed in): **SDNN = 50.09 ms** (DL: 46.01–54.16; HKSJ: 42.06–58.12), **RMSSD = 40.24 ms** (DL: 37.13–43.34; HKSJ: 34.08–46.39).
-   - **Older cohort-mean stratum** (mean age ≥50 y, k = 5, N = 2,164): **SDNN = 36.10 ms**, **RMSSD = 30.13 ms** — cohort-level offsets of this size imply that unstratified Western thresholds require local re-validation before individual-level screening in older Chinese adults.
+2. **Pooled estimates varied by cohort mean age.**
+   - **Narrow-age young adult / college pool** (8 five-minute cohorts selected for young age profiles, N = 3,478): **SDNN = 50.09 ms** (DL: 46.01–54.16; HKSJ: 42.06–58.12), **RMSSD = 40.24 ms** (DL: 37.13–43.34; HKSJ: 34.08–46.39).
+   - **Cohort mean age ≥50 years:** SDNN 36.10 ms and RMSSD 30.13 ms. The Wuhan sample, itself spanning 20–74 years, accounted for 1,978 of the 2,164 participants contributing SDNN in this stratum.
    - *Ecological caveat*: General age strata (`Young <30`, `Middle 30–49`, `Older ≥50`) are grouped by **study mean age**, not individual participant age (several studies span 20–79 years). For young university samples, prefer `data/processed/pooled_norms_narrow_young.csv`.
-3. **Significant study-level age decline (weighted meta-regression, strict 5-min):**
+3. **Association with cohort mean age (univariable analysis of five-minute data):**
    - **SDNN**: **−4.31 ms per decade** (weighted $R^2 = 0.382$, $p = 0.0028$; Spearman $\rho = -0.666$, $p = 0.0010$).
    - **RMSSD**: **−4.16 ms per decade** (weighted $R^2 = 0.387$, $p = 0.0034$; Spearman $\rho = -0.669$, $p = 0.0013$).
-4. **Strong posture shift (Supine vs. Seated 5-min):**
-   - **Supine**: RMSSD **39.15 ms** (k = 9, N = 3,706), HF **519.59 ms²** (k = 5, N = 3,472), **LF/HF = 1.10 (DL 95% CI: 0.86–1.34)** (k = 8, N = 3,671).
+4. **Descriptive comparison of supine and seated cohorts:**
+   - **Supine**: RMSSD **39.15 ms** (k = 9, N = 3,706), HF **519.59 ms²** (k = 5, N = 3,472), **LF/HF = 1.10 (DL 95% CI: 0.86–1.34)** (k = 6, N = 3,548).
    - **Seated**: RMSSD **33.44 ms** (−15%; k = 10, N = 3,254), HF **235.21 ms²** (−55%; k = 7, N = 2,752), **LF/HF = 2.33 (1.70–2.96)** (**+112%**; Wald CIs non-overlapping while HKSJ CIs overlap, so the between-strata difference is descriptive rather than formally tested; k = 6, N = 2,192). Posture standardization is strongly recommended for short-term HRV protocols.
 5. **Full sensitivity transparency (all 4 layers reported below):**
    - Time-domain metrics (`SDNN`, `RMSSD`) are stable across ECG-only and leave-two-largest-out checks (< 0.5 ms drift; max observed 0.37 ms).
@@ -67,16 +67,16 @@ This repository systematically mines PubMed Central open-access full-text XMLs (
 | ECG-only (exclude PPG) | 44.23 (k=20, N=6,952) | 35.54 (k=19, N=6,918) | 1.68 (k=13, N=5,795) | 53.34 (k=6, N=3,384) | 44.12 (k=6, N=3,384) |
 | Leave-two-largest-out (no Anqing/Wuhan) | 44.62 (k=19, N=1,891) | 36.02 (k=18, N=1,857) | 1.72 (k=11, N=637) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
 | Original Mean±SD only (no Luo–Wan) | 47.24 (k=15, N=1,029) | 37.63 (k=14, N=995) | 1.96 (k=9, N=404) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
-| Standard nu scale (verified LFnu+HFnu≈100) | 43.95 (k=19, N=3,822) | 35.30 (k=18, N=3,788) | 1.75 (k=11, N=2,568) | 56.68 (k=4, N=157) | 43.30 (k=4, N=157) |
+| Excluding cohorts with flagged nu values | 43.95 (k=19, N=3,822) | 35.30 (k=18, N=3,788) | 1.75 (k=11, N=2,568) | 56.68 (k=4, N=157) | 43.30 (k=4, N=157) |
 <!-- AUTO:SENSITIVITY_TABLE:END -->
 
 ---
 
-## Publication Bias Assessment (Strict 5-Min Pool)
+## Funnel-Plot Asymmetry (Five-Minute Pool)
 
 Funnel-plot asymmetry is assessed with the Egger (1997) intercept test (standard normal deviate = mean/SE regressed on precision = 1/SE; intercept p reported under both conventional OLS and **HC3 heteroscedasticity-robust covariance**, the latter preferred under heterogeneity) and an **exploratory Kendall rank correlation between study means and their estimated sampling variances (SE²)**. Note this rank correlation is *not* the classic Begg–Mazumdar statistic, which centers and rescales effect estimates by a common-effect estimate (as implemented in R `meta::metabias`); ours is a simpler descriptive variant reported for transparency. The verdict column is **Egger(HC3)-based**; the Kendall correlation is reported alongside and never merged into it. Layers with k < 10 are flagged exploratory (Cochrane / `metabias` k.min threshold); metrics with k < 5 are omitted.
 
-**Headline result**: under the HC3-robust criterion, no primary-layer metric reaches the significance threshold of the Egger test; the only flagged signal is the **exploratory TP sensitivity layer (k = 6, HC3 p = 0.020)**. The Kendall correlation is **consistently positive** (larger study means accompany larger estimated variances — a pattern also produced by larger within-study SDs, not only by sample size) and statistically significant for several metrics — a small-study-effect signature that, under I² > 95%, is most plausibly driven by heterogeneity and right-skewed HRV sampling, though the present data cannot adjudicate the cause. These Egger-based null verdicts therefore must **not** be read as "no publication bias".
+No primary metric met the nominal 0.05 threshold with Egger HC3. Total power met that threshold in the sensitivity analysis of originally reported means (six cohorts, p = 0.020). The exploratory Kendall correlations were positive. Sampling variance reflects within-cohort dispersion as well as sample size, and the tests leave the cause of the observed patterns uncertain.
 
 <!-- AUTO:PUBBIAS_TABLE:START -->
 | Layer | Metric | k | Egger β₀ | p (OLS) | p (HC3) | Kendall τ | Kendall p | Egger verdict | Power |
@@ -97,17 +97,17 @@ Funnel-plot asymmetry is assessed with the Egger (1997) intercept test (standard
 | Sensitivity: original Mean±SD/SE only | LF/HF | 9 | 3.130 | 0.085 | 0.102 | 0.556 | 0.045 | no egger asymmetry | exploratory k below 10 |
 <!-- AUTO:PUBBIAS_TABLE:END -->
 
-*Interpretation caveats: (1) **with I² > 95%, funnel-asymmetry tests inherently conflate publication bias with heterogeneity-driven small-study effects — detected asymmetry is evidence of small-study effects, not proof of publication bias**; (2) at k ≈ 10–21 both tests are underpowered — non-significant means nothing was detected, not proof of symmetry; (3) the disappearance of the RMSSD primary-layer OLS signal under HC3 (and in the sensitivity layer) is *consistent with* anticonservative OLS standard errors under heteroscedasticity, approximate Luo–Wan SEs, and/or right-skewed sampling of small cohorts, but **may also reflect reduced power and layer-composition changes** — a hypothesis, not an attribution; (4) LF/HF is a ratio measure and its funnel is reported descriptively; (5) Begg τ and the Egger intercept probe related but distinct signatures — their disagreement (Begg positive and significant, Egger HC3 null) is expected under extreme heterogeneity and should be read through caveat (1).*
+The small number of cohorts and high heterogeneity limit the interpretation of the asymmetry tests.
 
 ![Publication-bias funnel plots](figures/fig6_publication_bias_funnel.png)
 
 ---
 
-## Reference Bands for Non-Diagnostic Anomaly Screening
+## Exploratory Model-Based Percentiles
 
 > **Scope & Methodological Caveats**:
-> 1. Short-term HRV is a non-specific physiological marker (Wang Z et al., *Transl. Psychiatry* 2025). These log-normal bands ($\sigma_{\text{total}}^2 = \bar{\sigma}_{\text{within}}^2 + \tau^2$) are **model-estimated, exploratory percentiles for non-diagnostic use only** — they are not validated individual-level alert thresholds and are never for clinical diagnosis.
-> 2. Cohort-mean-age strata mix supine and seated studies and group by **cohort mean age** (ecological grouping). Whenever measurement posture is controlled, use the **Posture-Stratified** rows (`Supine` vs. `Seated`). Local pilot calibration (e.g., 30–50 subjects on the target device/posture) can be used to check the measurement workflow; these model percentiles themselves require validation in the intended population before any individual screening use.
+> 1. The percentiles are estimated from reported cohort summaries using a log-normal model. Individual-level use requires validation in the intended population.
+> 2. The age and posture strata are summarized separately. Age strata are defined by the mean age of each cohort and include mixed postures.
 
 <!-- AUTO:BANDS_TABLE:START -->
 | Stratum | Metric | RE Mean | P5 | P10 | Core Band (P25–P75) | P90 |
@@ -211,7 +211,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Included Studies (24 Independent Chinese Cohorts, N = 7,138)
+## Included Studies (24 Chinese Adult Cohorts, N = 7,138)
 
 All 24 studies carry verified `PMCID`, `PMID`, `DOI`, and exact source table references in `data/extracted/china_hrv_studies.csv`:
 
@@ -224,7 +224,7 @@ All 24 studies carry verified `PMCID`, `PMID`, `DOI`, and exact source table ref
 | 5 | Li Y (2026) · `PMC12868892` | Mainland / Chengdu | 200 | 33.2 | 5 min Supine | ECG |
 | 6 | Tang R (2025) · `PMC12826916` | Mainland / Shiyan | 159 | 41.9 | 5 min Seated | ECG |
 | 7 | Tao M (2024) · `PMC11329759` | Mainland / Jinhua | 132 | 24.0 | 5 min Seated | ECG strap |
-| 8 | Ho BYW (2026) · `PMC13796441` | Hong Kong | 97 | 31.3 | 5 min Seated | Earlobe PPG |
+| 8 | Ho BYW (2026) · `PMC13796441` | Hong Kong | 97 | 31.5 | 5 min Seated | Earlobe PPG |
 | 9 | Lan JY (2022) · `PMC9740393` | Taiwan / Taipei–Hualien | 78 | 40.8 | 5 min Supine | ECG |
 | 10 | Yang S (2026) · `PMC13522768` | Taiwan / Hualien | 64 | 50.6 | 5 min Supine | Lead II ECG |
 | 11 | Xu Y (2025) · `PMC12829249` | Mainland / Hangzhou | 59 | 22.3 | 5 min Seated | Portable ECG |
