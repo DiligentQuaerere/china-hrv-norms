@@ -72,7 +72,38 @@
 
 ---
 
-## 五、面向「异常初筛」的中国参考带（非临床诊断）
+## 五、发表偏倚评估（严格 5 分钟池）
+
+漏斗图不对称性采用 **Egger (1997) 截距检验**（标准正态离差 SND = 均值/SE 对精度 1/SE 回归；截距 p 同时报告常规 OLS 与 **HC3 异方差稳健协方差**两个口径，高异质性下以后者为准）与 **Begg & Mazumdar (1994) Kendall τ**（按原文与 R `meta::metabias` 惯例，计算**效应估计与其方差 (SE²)** 的秩相关）。判定列以 **Egger(HC3)** 为准；Begg 单独并列报告，不并入判定。k < 10 的层标记为探索性（Cochrane / `metabias` k.min 门槛）；k < 5 的指标不报告。
+
+**核心结果**：HC3 稳健口径下，主层所有指标均未检出不对称；唯一被标记的信号是**探索性的 TP 敏感层（k = 6，HC3 p = 0.020）**。Begg τ **一致为正**（样本更小、方差更大的研究报告更高均值），且在多个指标上统计显著——在 I² > 95% 下这是「小研究效应存在」的签名，最可能的驱动是异质性与 HRV 右偏抽样。因此 Egger 阴性判定**不得**读作「无发表偏倚」。
+
+<!-- AUTO:PUBBIAS_TABLE:START -->
+| 层 | 指标 | k | Egger β₀ | p (OLS) | p (HC3) | Begg τ | Begg p | Egger 判定 | 功效 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 主层：全部有 SD 研究（含 Luo–Wan 转换） | SDNN | 21 | 1.055 | 0.730 | 0.835 | 0.409 | 0.009 | no egger asymmetry | k at least 10 |
+| 主层：全部有 SD 研究（含 Luo–Wan 转换） | RMSSD | 20 | 7.061 | 0.026 | 0.171 | 0.453 | 0.005 | no egger asymmetry | k at least 10 |
+| 主层：全部有 SD 研究（含 Luo–Wan 转换） | pNN50 | 9 | 4.125 | 0.133 | 0.520 | 0.444 | 0.119 | no egger asymmetry | exploratory k below 10 |
+| 主层：全部有 SD 研究（含 Luo–Wan 转换） | TP | 11 | 2.732 | 0.288 | 0.263 | 0.636 | 0.006 | no egger asymmetry | k at least 10 |
+| 主层：全部有 SD 研究（含 Luo–Wan 转换） | LF | 12 | 3.237 | 0.082 | 0.070 | 0.697 | 0.001 | no egger asymmetry | k at least 10 |
+| 主层：全部有 SD 研究（含 Luo–Wan 转换） | HF | 12 | 3.929 | 0.418 | 0.372 | 0.485 | 0.031 | no egger asymmetry | k at least 10 |
+| 主层：全部有 SD 研究（含 Luo–Wan 转换） | LF/HF | 13 | 5.058 | 0.131 | 0.261 | 0.487 | 0.022 | no egger asymmetry | k at least 10 |
+| 敏感层：仅原始 Mean±SD/SE | SDNN | 15 | -1.583 | 0.529 | 0.799 | 0.467 | 0.015 | no egger asymmetry | k at least 10 |
+| 敏感层：仅原始 Mean±SD/SE | RMSSD | 14 | 1.148 | 0.551 | 0.720 | 0.429 | 0.036 | no egger asymmetry | k at least 10 |
+| 敏感层：仅原始 Mean±SD/SE | pNN50 | 7 | -1.806 | 0.457 | 0.835 | 0.429 | 0.239 | no egger asymmetry | exploratory k below 10 |
+| 敏感层：仅原始 Mean±SD/SE | TP | 6 | 6.469 | 0.003 | **0.020** | 0.867 | 0.017 | egger asymmetry detected | exploratory k below 10 |
+| 敏感层：仅原始 Mean±SD/SE | LF | 6 | 6.085 | 0.008 | 0.087 | 1.000 | 0.003 | no egger asymmetry | exploratory k below 10 |
+| 敏感层：仅原始 Mean±SD/SE | HF | 6 | 0.557 | 0.749 | 0.893 | 0.600 | 0.136 | no egger asymmetry | exploratory k below 10 |
+| 敏感层：仅原始 Mean±SD/SE | LF/HF | 9 | 3.130 | 0.085 | 0.102 | 0.556 | 0.045 | no egger asymmetry | exploratory k below 10 |
+<!-- AUTO:PUBBIAS_TABLE:END -->
+
+*解读注意：(1) **本池 I² > 95%——漏斗不对称检验天然把「发表偏倚」与「异质性驱动的小研究效应」混在一起，检出的不对称只是「小研究效应存在」的证据，不等于证明发表偏倚**；(2) k ≈ 10–21 规模下两个检验功效都偏低——p > 0.05 仅表示「未检测到」，不等于证明对称；(3) RMSSD 主层的 OLS 信号在 HC3（及敏感层）下消失，与「异方差下 OLS 标准误反保守、Luo–Wan 近似 SE、小样本右偏抽样」*相容*，但**也可能只是功效下降与层组成变化所致**——这是假设，不是归因；(4) LF/HF 是比值指标，其漏斗图仅作描述性参考；(5) Begg τ 与 Egger 截距探测的签名相近但不相同——两者的分歧（Begg 显著为正、Egger HC3 阴性）在极端异质性下是预期行为，应按第 (1) 条解读。*
+
+![发表偏倚漏斗图](figures/fig6_publication_bias_funnel.png)
+
+---
+
+## 六、面向「异常初筛」的中国参考带（非临床诊断）
 
 > **边界与方法学声明**：
 > 1. 短时 HRV 是非特异性的自主神经调节指标（Wang et al., *Transl. Psychiatry* 2025）。下表基于对数正态总方差模型（$\sigma_{\text{total}}^2 = \bar{\sigma}_{\text{within}}^2 + \tau^2$）推导，**仅用于非诊断性的异常初筛提示（「烟雾报警器」定位），严禁用于任何临床疾病诊断**。
@@ -100,7 +131,7 @@
 
 ---
 
-## 六、统计步骤通俗版说明（给非医学统计背景读者）
+## 七、统计步骤通俗版说明（给非医学统计背景读者）
 
 | 专业术语 | 干了什么事（大白话） | 为什么要这么干 |
 | --- | --- | --- |
@@ -109,13 +140,14 @@
 | **Luo–Wan 中位数转换** | 把「中位数 + 四分位」换算成「均值 + 标准差」 | 论文报告口径不统一，对齐后才能合并；另做「不转换」敏感性对照 |
 | **DerSimonian–Laird 随机效应（RE）与 HKSJ 区间** | 同时考虑「样本量大小」和「不同实验室系统差异 $\tau^2$」的加权滤波，并用 HKSJ 在高异质性下给更保守的 95% 区间 | 既尊重样本量，又防止 3,180 人的单一大队列把其他 20 篇全淹没 |
 | **加权年龄 Meta 回归（WLS）** | 给带误差权重的 21 篇论文散点做直线拟合 | 量化研究层面上 HRV 每老 10 岁平均下降多少毫秒 |
+| **Egger 截距 + Begg-Mazumdar τ（发表偏倚）** | 画「散点漏斗」看小样本研究是否系统性偏离大样本研究 | 排除「只发表 HRV 偏高的研究」把合并均值拉高的可能；小样本下功效有限，只作筛查不作定论 |
 | **对数正态参考带（P5–P95）** | 先取对数算百分位再指数还原 | HRV 是右偏非负分布，直接算「均值 − 1.96×SD」容易算出负数，对数正态更贴合真实分布 |
 
 完整公式、字段定义与质控记录见 [METHODOLOGY.md](METHODOLOGY.md) 与 [DATA_DICTIONARY.md](DATA_DICTIONARY.md)。
 
 ---
 
-## 七、图表总览
+## 八、图表总览
 
 ### 1. PRISMA 2020 文献筛选流程图
 ![PRISMA 2020 Flow Diagram](figures/fig1_prisma_flow.png)
@@ -132,9 +164,12 @@
 ### 5. 按队列均龄分层的中国 5 分钟 HRV 初筛参考带（混合体位；非诊断）
 ![Screening Reference Bands](figures/fig5_screening_bands.png)
 
+### 6. 发表偏倚漏斗图（SDNN 与 RMSSD；Egger 截距 + Begg-Mazumdar τ）
+![Publication Bias Funnel](figures/fig6_publication_bias_funnel.png)
+
 ---
 
-## 八、一键复现步骤
+## 九、一键复现步骤
 
 ```bash
 pip install -r requirements.txt
@@ -154,7 +189,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-## 九、已知局限
+## 十、已知局限
 
 1. 自动化全文挖掘仅覆盖 PubMed Central 开放获取期刊（以英文为主），CNKI/万方/维普等中文付费库未自动抓取，后续可在 `data/extracted/` 追加手工核验中文队列重跑整套流程。
 2. 与 Nunan (2010) 类似，跨研究异质性很高（$I^2 > 95\%$），实际使用时优先选用**窄龄子池与分体位**参考值，不建议拿全人群总均值「一刀切」。

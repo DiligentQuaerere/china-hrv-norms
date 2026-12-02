@@ -72,6 +72,37 @@ This repository systematically mines PubMed Central open-access full-text XMLs (
 
 ---
 
+## Publication Bias Assessment (Strict 5-Min Pool)
+
+Funnel-plot asymmetry is assessed with the Egger (1997) intercept test (standard normal deviate = mean/SE regressed on precision = 1/SE; intercept p reported under both conventional OLS and **HC3 heteroscedasticity-robust covariance**, the latter preferred under heterogeneity) and the Begg & Mazumdar (1994) Kendall τ between **effect estimates and their variances (SE²)**, per the original paper and R `meta::metabias` convention. The verdict column is **Egger(HC3)-based**; Begg is reported alongside and never merged into it. Layers with k < 10 are flagged exploratory (Cochrane / `metabias` k.min threshold); metrics with k < 5 are omitted.
+
+**Headline result**: under the HC3-robust criterion, no primary-layer metric shows detectable asymmetry; the only flagged signal is the **exploratory TP sensitivity layer (k = 6, HC3 p = 0.020)**. Begg τ is **consistently positive** (smaller, higher-variance studies report larger means) and statistically significant for several metrics — a small-study-effect signature that, under I² > 95%, is most plausibly driven by heterogeneity and right-skewed HRV sampling. These Egger-based null verdicts therefore must **not** be read as "no publication bias".
+
+<!-- AUTO:PUBBIAS_TABLE:START -->
+| Layer | Metric | k | Egger β₀ | p (OLS) | p (HC3) | Begg τ | Begg p | Egger verdict | Power |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Primary: all studies with SD (incl. Luo–Wan) | SDNN | 21 | 1.055 | 0.730 | 0.835 | 0.409 | 0.009 | no egger asymmetry | k at least 10 |
+| Primary: all studies with SD (incl. Luo–Wan) | RMSSD | 20 | 7.061 | 0.026 | 0.171 | 0.453 | 0.005 | no egger asymmetry | k at least 10 |
+| Primary: all studies with SD (incl. Luo–Wan) | pNN50 | 9 | 4.125 | 0.133 | 0.520 | 0.444 | 0.119 | no egger asymmetry | exploratory k below 10 |
+| Primary: all studies with SD (incl. Luo–Wan) | TP | 11 | 2.732 | 0.288 | 0.263 | 0.636 | 0.006 | no egger asymmetry | k at least 10 |
+| Primary: all studies with SD (incl. Luo–Wan) | LF | 12 | 3.237 | 0.082 | 0.070 | 0.697 | 0.001 | no egger asymmetry | k at least 10 |
+| Primary: all studies with SD (incl. Luo–Wan) | HF | 12 | 3.929 | 0.418 | 0.372 | 0.485 | 0.031 | no egger asymmetry | k at least 10 |
+| Primary: all studies with SD (incl. Luo–Wan) | LF/HF | 13 | 5.058 | 0.131 | 0.261 | 0.487 | 0.022 | no egger asymmetry | k at least 10 |
+| Sensitivity: original Mean±SD/SE only | SDNN | 15 | -1.583 | 0.529 | 0.799 | 0.467 | 0.015 | no egger asymmetry | k at least 10 |
+| Sensitivity: original Mean±SD/SE only | RMSSD | 14 | 1.148 | 0.551 | 0.720 | 0.429 | 0.036 | no egger asymmetry | k at least 10 |
+| Sensitivity: original Mean±SD/SE only | pNN50 | 7 | -1.806 | 0.457 | 0.835 | 0.429 | 0.239 | no egger asymmetry | exploratory k below 10 |
+| Sensitivity: original Mean±SD/SE only | TP | 6 | 6.469 | 0.003 | **0.020** | 0.867 | 0.017 | egger asymmetry detected | exploratory k below 10 |
+| Sensitivity: original Mean±SD/SE only | LF | 6 | 6.085 | 0.008 | 0.087 | 1.000 | 0.003 | no egger asymmetry | exploratory k below 10 |
+| Sensitivity: original Mean±SD/SE only | HF | 6 | 0.557 | 0.749 | 0.893 | 0.600 | 0.136 | no egger asymmetry | exploratory k below 10 |
+| Sensitivity: original Mean±SD/SE only | LF/HF | 9 | 3.130 | 0.085 | 0.102 | 0.556 | 0.045 | no egger asymmetry | exploratory k below 10 |
+<!-- AUTO:PUBBIAS_TABLE:END -->
+
+*Interpretation caveats: (1) **with I² > 95%, funnel-asymmetry tests inherently conflate publication bias with heterogeneity-driven small-study effects — detected asymmetry is evidence of small-study effects, not proof of publication bias**; (2) at k ≈ 10–21 both tests are underpowered — non-significant means nothing was detected, not proof of symmetry; (3) the disappearance of the RMSSD primary-layer OLS signal under HC3 (and in the sensitivity layer) is *consistent with* anticonservative OLS standard errors under heteroscedasticity, approximate Luo–Wan SEs, and/or right-skewed sampling of small cohorts, but **may also reflect reduced power and layer-composition changes** — a hypothesis, not an attribution; (4) LF/HF is a ratio measure and its funnel is reported descriptively; (5) Begg τ and the Egger intercept probe related but distinct signatures — their disagreement (Begg positive and significant, Egger HC3 null) is expected under extreme heterogeneity and should be read through caveat (1).*
+
+![Publication-bias funnel plots](figures/fig6_publication_bias_funnel.png)
+
+---
+
 ## Reference Bands for Non-Diagnostic Anomaly Screening
 
 > **Scope & Methodological Caveats**:
@@ -116,6 +147,9 @@ This repository systematically mines PubMed Central open-access full-text XMLs (
 
 ### 5. Reference Bands by Cohort Mean-Age Stratum (Mixed Postures; Non-Diagnostic)
 ![Screening Reference Bands](figures/fig5_screening_bands.png)
+
+### 6. Publication-Bias Funnel Plots (SDNN & RMSSD; Egger Intercept + Begg-Mazumdar τ)
+![Publication Bias Funnel](figures/fig6_publication_bias_funnel.png)
 
 ---
 

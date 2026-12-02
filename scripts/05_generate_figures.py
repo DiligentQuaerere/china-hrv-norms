@@ -6,6 +6,7 @@ Figures produced in figures/:
 3. fig3_forest_sdnn_rmssd.png    - Dual forest plot of SDNN and RMSSD (strict 5-min)
 4. fig4_age_posture_trends.png   - Age meta-regression bubbles & Supine vs Seated effect
 5. fig5_screening_bands.png      - Age-stratified anomaly screening reference bands
+6. fig6_publication_bias_funnel.png - Funnel plots (SDNN & RMSSD) with Egger / Begg-Mazumdar results
 """
 
 from __future__ import annotations
@@ -454,13 +455,91 @@ def make_fig5_screening_bands() -> None:
     plt.close(fig)
 
 
+def make_fig6_funnel() -> None:
+    """Funnel plots (study mean vs. SE) for strict 5-min SDNN and RMSSD.
+
+    Pseudo 95% confidence limits are drawn around the DL RE pooled mean
+    (mu +/- 1.96*SE). Point colors distinguish original Mean±SD/SE studies from
+    Luo-Wan median-converted studies (whose SEs are Wan-equation approximations).
+    Egger intercept and Begg-Mazumdar tau annotations come from publication_bias.csv.
+    """
+    df = pd.read_csv(EXT_DIR / "china_hrv_studies.csv")
+    overall = pd.read_csv(PROC_DIR / "pooled_norms_overall.csv")
+    pb = pd.read_csv(PROC_DIR / "publication_bias.csv")
+
+    strict = df[df["strict_5min"] == True].copy()
+    re_5 = overall[overall["subset"] == "China_Strict_5min"].set_index("metric")
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 5.4))
+    for ax, metric in zip(axes, ["SDNN", "RMSSD"]):
+        m_col, s_col = f"{metric}_mean", f"{metric}_sd"
+        sub = strict[strict[m_col].notna() & strict[s_col].notna()].copy()
+        sub["se"] = sub[s_col].astype(float) / np.sqrt(sub["n"].astype(float))
+        mu_re = float(re_5.loc[metric, "re_pooled_mean"])
+
+        # Pseudo 95% confidence funnel around the pooled mean
+        se_max = sub["se"].max() * 1.18
+        se_grid = np.linspace(0.0, se_max, 120)
+        ax.fill_betweenx(
+            se_grid, mu_re - 1.96 * se_grid, mu_re + 1.96 * se_grid,
+            color=C_LIGHT, alpha=0.9, zorder=1,
+        )
+        ax.plot(mu_re - 1.96 * se_grid, se_grid, color=C_SLATE, lw=1.0, ls="--", zorder=2)
+        ax.plot(mu_re + 1.96 * se_grid, se_grid, color=C_SLATE, lw=1.0, ls="--", zorder=2)
+        ax.axvline(mu_re, color="#111111", lw=1.2, ls=":", zorder=2)
+
+        for scale_tag, col, marker, lbl in [
+            ("mean_sd", C_NAVY, "o", "Original Mean±SD"),
+            ("mean_se_converted", C_TEAL, "s", "Mean±SE→SD (SE√n)"),
+            ("median_iqr_luowan", C_CORAL, "^", "Luo–Wan median→Mean±SD"),
+            ("median_iqr_width_wan", C_GOLD, "D", "Wan IQR-width→Mean±SD"),
+        ]:
+            p = sub[sub[f"{metric}_scale"] == scale_tag]
+            if len(p) == 0:
+                continue
+            sizes = 28 + 95 * np.log10(p["n"].astype(float) / 10.0 + 1.0)
+            ax.scatter(p[m_col], p["se"], s=sizes, c=col, marker=marker, alpha=0.82,
+                       edgecolors="white", linewidth=0.8, label=f"{lbl} (k={len(p)})", zorder=3)
+
+        pb_row = pb[(pb["subset"] == "Strict_5min_All") & (pb["metric"] == metric)]
+        if len(pb_row) > 0:
+            r = pb_row.iloc[0]
+            verdict = str(r["egger_verdict"]).replace("_", " ")
+            p_ols_txt = "<0.001" if float(r["egger_p_ols"]) < 0.001 else f"{float(r['egger_p_ols']):.3f}"
+            p_hc3_txt = "<0.001" if float(r["egger_p_hc3"]) < 0.001 else f"{float(r['egger_p_hc3']):.3f}"
+            p_begg_txt = "<0.001" if float(r["begg_p"]) < 0.001 else f"{float(r['begg_p']):.3f}"
+            ax.text(
+                0.03, 0.975,
+                f"Egger β₀ = {r['egger_intercept']:.3f}  [p(OLS) = {p_ols_txt}, p(HC3) = {p_hc3_txt}]\n"
+                f"Begg-Mazumdar τ (effect vs SE²) = {r['begg_tau']:.3f} (p = {p_begg_txt})\n"
+                f"→ {verdict}",
+                transform=ax.transAxes, ha="left", va="top", fontsize=8.2,
+                bbox=dict(facecolor="white", edgecolor=C_NAVY, lw=0.9, pad=4.5, alpha=0.92),
+            )
+
+        ax.set_xlabel(f"{metric} ({'ms' if metric != 'LF_HF' else 'ratio'})")
+        ax.set_ylabel("Standard Error of Study Mean (SD/√n)")
+        ax.set_title(f"Funnel Plot: {metric} (Strict 5-min, k={len(sub)})")
+        ax.set_ylim(se_max, 0)
+        ax.legend(fontsize=7.4, loc="lower left", frameon=True, facecolor="white", framealpha=0.9)
+        ax.grid(alpha=0.22, ls=":")
+
+    fig.suptitle(
+        "Funnel-Plot Asymmetry Assessment (Egger 1997 HC3 + Begg-Mazumdar 1994, Strict 5-min Pool; asymmetry ≠ publication bias under I²>95%)",
+        fontsize=12.0, fontweight="bold", y=1.02,
+    )
+    fig.savefig(FIG_DIR / "fig6_publication_bias_funnel.png")
+    plt.close(fig)
+
+
 def main() -> None:
     make_fig1_prisma()
     make_fig2_vs_nunan()
     make_fig3_forest()
     make_fig4_age_posture()
     make_fig5_screening_bands()
-    print("Generated all 5 figures in:", FIG_DIR)
+    make_fig6_funnel()
+    print("Generated all 6 figures in:", FIG_DIR)
     for p in sorted(FIG_DIR.glob("*.png")):
         print(" ", p.name, f"({p.stat().st_size // 1024} KB)")
 

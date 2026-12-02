@@ -6,7 +6,8 @@ Verifies:
    (automatically skipped if local gitignored xml_cache/ is absent).
 3. Physiological plausibility bounds & standard LFnu + HFnu ≈ 100 scale check.
 4. PRISMA 2020 count conservation across auto + manual audit logs.
-5. Mathematical accuracy of Cochrane pooling, Luo-Wan estimators, DL & HKSJ random-effects CI.
+5. Mathematical accuracy of Cochrane pooling, Luo-Wan estimators, DL & HKSJ random-effects CI,
+   and the Egger (1997) funnel-asymmetry regression.
 6. Exact byte-level sync between processed CSVs and auto-rendered tables in README.md & README_zh.md.
 7. CITATION.cff required CFF 1.2.0 fields & figure completeness.
 """
@@ -23,6 +24,7 @@ from pathlib import Path
 from lxml import etree
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -51,6 +53,7 @@ class TestChinaHRVNorms(unittest.TestCase):
         cls.overall = pd.read_csv(ROOT / "data" / "processed" / "pooled_norms_overall.csv")
         cls.comp = pd.read_csv(ROOT / "data" / "processed" / "comparison_vs_nunan2010.csv")
         cls.bands = pd.read_csv(ROOT / "data" / "processed" / "screening_reference_bands.csv")
+        cls.pubbias = pd.read_csv(ROOT / "data" / "processed" / "publication_bias.csv")
 
     def test_provenance_metadata_and_manual_log(self) -> None:
         self.assertGreaterEqual(len(self.studies), 20)
@@ -153,6 +156,84 @@ class TestChinaHRVNorms(unittest.TestCase):
         self.assertEqual(res0["I2_pct"], 0.0)
         self.assertGreaterEqual(res0["hksj_ci_high"] - res0["hksj_ci_low"], res0["re_ci_high"] - res0["re_ci_low"])
 
+    def test_egger_math_and_publication_bias_outputs(self) -> None:
+        """Egger OLS must recover a zero intercept for funnel-symmetric input; Begg tau must
+        center on 0 under no bias (the SND-based form is a mechanical artifact); outputs must
+        carry sane bounds, Egger-based verdicts, and k<10 exploratory power flags."""
+        # 1. Egger math anchor: identical means with varying SE -> SND_i = 40 * precision_i
+        #    exactly, so intercept = 0 (up to float error) and slope = 40.
+        res = ana_mod.egger_regression_test(
+            np.array([40.0, 40.0, 40.0, 40.0, 40.0, 40.0]),
+            np.array([10.0, 12.0, 8.0, 11.0, 9.0, 13.0]),
+            np.array([30.0, 60.0, 45.0, 80.0, 25.0, 55.0]),
+        )
+        self.assertAlmostEqual(res["egger_intercept"], 0.0, places=8)
+        self.assertAlmostEqual(res["egger_slope"], 40.0, places=6)
+        self.assertGreaterEqual(res["egger_p_ols"], 0.05)
+        self.assertGreaterEqual(res["egger_p_hc3"], 0.05)
+
+        # 2. Egger asymmetry anchor: inflating small-study means pushes |t| away from 0.
+        means_asym = np.array([40.0, 40.0, 40.0, 40.0, 40.0, 40.0])
+        sds_asym = np.array([10.0, 12.0, 8.0, 11.0, 20.0, 24.0])
+        ns_asym = np.array([300.0, 300.0, 300.0, 300.0, 15.0, 12.0])
+        means_asym[4:] += 12.0
+        res_asym = ana_mod.egger_regression_test(means_asym, sds_asym, ns_asym)
+        self.assertGreater(abs(res_asym["egger_t_hc3"]), abs(res["egger_t_hc3"]))
+
+        # 3. HC3 robust SE must not shrink below the (anticonservative) OLS SE by much
+        #    under small-study inflation.
+        self.assertGreaterEqual(res_asym["egger_intercept_se_hc3"], 0.9 * res_asym["egger_intercept_se_ols"])
+
+        # 4. Begg regression guard (added after the 2026-12-02 review): under no bias
+        #    (means independent of SE), tau(mean, SE²) must center on ~0, while the buggy
+        #    form tau(SE², SND) — used before the review — collapses to ~-1 mechanically
+        #    because SND = mean/SE shares its denominator with the variance. The buggy
+        #    expectation is kept here on purpose so a regression of that form fails loudly.
+        rng = np.random.RandomState(42)
+        taus_correct, taus_buggy = [], []
+        for _ in range(40):
+            se_sim = rng.uniform(0.5, 5.0, size=15)
+            mean_sim = rng.normal(40.0, 2.0, size=15)
+            snd_sim = mean_sim / se_sim
+            t_c, _ = stats.kendalltau(mean_sim, se_sim ** 2)
+            t_b, _ = stats.kendalltau(se_sim ** 2, snd_sim)
+            taus_correct.append(t_c)
+            taus_buggy.append(t_b)
+        self.assertLess(abs(float(np.mean(taus_correct))), 0.15, "Begg tau must be unbiased-centered under no bias")
+        self.assertLess(float(np.mean(taus_buggy)), -0.9, "Documents the pre-review artifact; if this fails, the artifact form is no longer reproduced")
+
+        # 4b. Implementation binding (2nd-review requirement): egger_regression_test itself
+        # must compute Begg tau on (means, SE²) — NOT the artifacted (SE², SND) form.
+        # Without this, re-introducing the SND form above would not fail the suite.
+        means_bind = np.array([40.0, 44.0, 36.0, 42.0, 38.0, 46.0])
+        sds_bind = np.array([9.0, 15.0, 7.0, 13.0, 10.0, 17.0])
+        ns_bind = np.array([50.0, 120.0, 35.0, 90.0, 60.0, 150.0])
+        res_bind = ana_mod.egger_regression_test(means_bind, sds_bind, ns_bind)
+        tau_ref, _ = stats.kendalltau(means_bind, (sds_bind / np.sqrt(ns_bind)) ** 2)
+        self.assertAlmostEqual(res_bind["begg_tau"], float(tau_ref), delta=1e-9)
+
+        # 5. Output sanity for every reported layer/metric
+        self.assertFalse(self.pubbias.empty)
+        for _, r in self.pubbias.iterrows():
+            self.assertGreaterEqual(int(r["k_studies"]), 5, "Metrics below k=5 must not be reported")
+            self.assertTrue(0.0 <= float(r["egger_p_ols"]) <= 1.0)
+            self.assertTrue(0.0 <= float(r["egger_p_hc3"]) <= 1.0)
+            self.assertTrue(-1.0 <= float(r["begg_tau"]) <= 1.0)
+            self.assertTrue(0.0 <= float(r["begg_p"]) <= 1.0)
+            self.assertIn(r["egger_verdict"], {"no_egger_asymmetry", "egger_asymmetry_detected"})
+            expected_verdict = (
+                "egger_asymmetry_detected" if float(r["egger_p_hc3"]) < 0.05 else "no_egger_asymmetry"
+            )
+            self.assertEqual(
+                r["egger_verdict"], expected_verdict, "Verdict must track the HC3 p threshold (α=0.05)"
+            )
+            expected_power = "exploratory_k_below_10" if int(r["k_studies"]) < 10 else "k_at_least_10"
+            self.assertEqual(r["power_note"], expected_power, "Power flag must track the k<10 threshold")
+        # Both layers must be present and cover SDNN & RMSSD (the headline metrics)
+        for layer in {"Strict_5min_All", "Strict_5min_OriginalMeanOnly_NoLuoWan"}:
+            self.assertIn(layer, set(self.pubbias["subset"]))
+            self.assertTrue({"SDNN", "RMSSD"}.issubset(set(self.pubbias[self.pubbias["subset"] == layer]["metric"])))
+
     def test_screening_bands_monotonicity(self) -> None:
         for _, r in self.bands.iterrows():
             self.assertTrue(r["P5"] < r["P10"] < r["P25"] < r["P50_lognorm"] < r["P75"] < r["P90"] < r["P95"])
@@ -164,6 +245,7 @@ class TestChinaHRVNorms(unittest.TestCase):
             for marker, expected in [
                 ("COMPARISON_TABLE", render_mod.render_comparison_table(lang)),
                 ("SENSITIVITY_TABLE", render_mod.render_sensitivity_table(lang)),
+                ("PUBBIAS_TABLE", render_mod.render_pubbias_table(lang)),
                 ("BANDS_TABLE", render_mod.render_bands_table(lang)),
             ]:
                 m = re.search(rf"<!-- AUTO:{marker}:START -->\n(.*?)\n<!-- AUTO:{marker}:END -->", txt, re.S)
@@ -186,6 +268,7 @@ class TestChinaHRVNorms(unittest.TestCase):
             "fig3_forest_sdnn_rmssd.png",
             "fig4_age_posture_trends.png",
             "fig5_screening_bands.png",
+            "fig6_publication_bias_funnel.png",
         ]
         for fn in expected_figs:
             fp = ROOT / "figures" / fn

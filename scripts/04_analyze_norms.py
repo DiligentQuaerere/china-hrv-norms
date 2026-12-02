@@ -1,5 +1,6 @@
 """Step 4: Statistical synthesis, DerSimonian-Laird random-effects meta-analysis,
-subgroup & sensitivity analyses, age meta-regression, Nunan (2010) comparison,
+subgroup & sensitivity analyses, age meta-regression, publication-bias assessment
+(Egger regression + Begg-Mazumdar tau), Nunan (2010) comparison,
 and age-stratified screening reference bands.
 
 Outputs (data/processed/):
@@ -8,6 +9,7 @@ Outputs (data/processed/):
 - pooled_norms_by_posture.csv      (Supine vs Seated)
 - sensitivity_analyses.csv         (Strict 5-min ECG-only, Mean±SD-only, Leave-largest-out)
 - age_meta_regression.csv          (Weighted regression of HRV vs mean age)
+- publication_bias.csv             (Egger intercept test & Begg-Mazumdar Kendall tau)
 - comparison_vs_nunan2010.csv      (Chinese pooled norms vs Nunan et al. 2010)
 - screening_reference_bands.csv    (Age-stratified population reference bands for anomaly screening)
 """
@@ -251,6 +253,119 @@ def run_age_meta_regression(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def egger_regression_test(means: np.ndarray, sds: np.ndarray, ns: np.ndarray) -> dict:
+    """Classic Egger (1997) funnel-plot asymmetry test for a mean-based meta-analysis,
+    plus the Begg & Mazumdar (1994) Kendall tau rank correlation.
+
+    Egger: standard normal deviate SND_i = mean_i / SE_i regressed (OLS) on
+    precision_i = 1/SE_i; a non-zero intercept indicates small-study effects.
+    Two p-values are reported for the intercept: the conventional OLS p and a
+    HC3 heteroscedasticity-robust p. Under random-effects heterogeneity
+    (Var(SND_i) ≈ 1 + tau2/SE_i²) small studies are over-dispersed, OLS
+    standard errors are anticonservative, and the HC3 variant (mirroring
+    metafor::regtest robust defaults) is preferred; OLS is retained for
+    continuity with the original 1997 formulation.
+
+    Begg & Mazumdar: Kendall tau between the **effect estimates** and their
+    **variances (SE²)**, per the 1994 paper and the Cochrane Handbook (v10.4.2)
+    / R meta::metabias convention. Positive tau (larger estimates in smaller,
+    higher-variance studies) indicates funnel asymmetry. Note SND must NOT be
+    used here: SND = mean/SE is mechanically anti-correlated with SE² through
+    its denominator, producing spurious tau ≈ -1 regardless of bias.
+    """
+    se = sds / np.sqrt(ns)
+    se = np.maximum(se, 1e-9)
+    snd = means / se
+    prec = 1.0 / se
+    k = len(se)
+
+    X = np.column_stack([np.ones(k), prec])
+    XtX_inv = np.linalg.pinv(X.T @ X)
+    beta = XtX_inv @ (X.T @ snd)
+    resid = snd - X @ beta
+    dof = k - 2
+    s2 = float(resid @ resid) / dof
+    cov_ols = s2 * XtX_inv
+    se_b0_ols = math.sqrt(float(cov_ols[0, 0]))
+    t_ols = float(beta[0]) / se_b0_ols
+    p_ols = float(2.0 * (1.0 - stats.t.cdf(abs(t_ols), df=dof)))
+
+    # HC3 heteroscedasticity-robust covariance for the intercept
+    h = np.einsum("ij,jk,ik->i", X, XtX_inv, X)  # leverage h_ii
+    omega = (resid ** 2) / ((1.0 - h) ** 2)
+    meat = (X * omega[:, None]).T @ X
+    cov_hc3 = XtX_inv @ meat @ XtX_inv
+    se_b0_hc3 = math.sqrt(float(cov_hc3[0, 0]))
+    t_hc3 = float(beta[0]) / se_b0_hc3
+    p_hc3 = float(2.0 * (1.0 - stats.t.cdf(abs(t_hc3), df=dof)))
+
+    tau, p_tau = stats.kendalltau(means, se ** 2)
+
+    return {
+        "egger_intercept": float(beta[0]),
+        "egger_intercept_se_ols": se_b0_ols,
+        "egger_t_ols": t_ols,
+        "egger_p_ols": p_ols,
+        "egger_intercept_se_hc3": se_b0_hc3,
+        "egger_t_hc3": t_hc3,
+        "egger_p_hc3": p_hc3,
+        "egger_slope": float(beta[1]),
+        "begg_tau": float(tau),
+        "begg_p": float(p_tau),
+    }
+
+
+def run_publication_bias(df: pd.DataFrame) -> pd.DataFrame:
+    """Funnel-plot asymmetry assessment on the strict 5-min pool.
+
+    Primary layer uses all studies with mean + SD (Luo-Wan median conversions
+    included; their SDs are Wan-equation approximations, so their SEs are
+    approximate). Sensitivity layer repeats on original Mean±SD/SE studies only.
+    Metrics with fewer than 5 studies are skipped (test degenerate); layers with
+    k < 10 are flagged `exploratory_k_below_10` (metabias k.min / Cochrane
+    Handbook threshold — Egger & Begg tests are severely underpowered there).
+    """
+    strict = df[df["strict_5min"] == True].copy()
+    df_mean_only = strict.copy()
+    for metric, _ in METRICS:
+        mask = df_mean_only[f"{metric}_scale"].isin(["median_iqr_luowan", "median_iqr_width_wan"])
+        df_mean_only.loc[mask, f"{metric}_mean"] = np.nan
+        df_mean_only.loc[mask, f"{metric}_sd"] = np.nan
+
+    rows = []
+    for label, layer in [
+        ("Strict_5min_All", strict),
+        ("Strict_5min_OriginalMeanOnly_NoLuoWan", df_mean_only),
+    ]:
+        for metric, unit in [("SDNN", "ms"), ("RMSSD", "ms"), ("pNN50", "%"), ("TP", "ms2"), ("LF", "ms2"), ("HF", "ms2"), ("LF_HF", "ratio")]:
+            m_col, s_col = f"{metric}_mean", f"{metric}_sd"
+            sub = layer[layer[m_col].notna() & layer[s_col].notna()]
+            k = len(sub)
+            if k < 5:
+                continue
+            means = sub[m_col].astype(float).to_numpy()
+            sds = sub[s_col].astype(float).to_numpy()
+            ns = sub["n"].astype(float).to_numpy()
+            res = egger_regression_test(means, sds, ns)
+            # Verdict is explicitly Egger-based (HC3-robust p, preferred under
+            # heterogeneity). Begg tau is reported alongside, not merged.
+            verdict = "egger_asymmetry_detected" if res["egger_p_hc3"] < 0.05 else "no_egger_asymmetry"
+            power = "exploratory_k_below_10" if k < 10 else "k_at_least_10"
+            rows.append(
+                {
+                    "subset": label,
+                    "metric": metric,
+                    "unit": unit,
+                    "k_studies": k,
+                    "total_n": int(ns.sum()),
+                    **{kk: round(vv, 4) for kk, vv in res.items()},
+                    "egger_verdict": verdict,
+                    "power_note": power,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
 def build_screening_bands(age_df: pd.DataFrame) -> pd.DataFrame:
     """Derive log-normal age-stratified population reference bands (P5, P10, P25, P50, P75, P90, P95)
     from random-effects pooled mean and total population SD (sqrt(within_var + tau2)).
@@ -357,6 +472,10 @@ def main() -> None:
     reg_df = run_age_meta_regression(df)
     reg_df.to_csv(PROC_DIR / "age_meta_regression.csv", index=False, encoding="utf-8-sig")
 
+    # 5b. Publication-bias assessment (Egger regression + Begg-Mazumdar Kendall tau)
+    pb_df = run_publication_bias(df)
+    pb_df.to_csv(PROC_DIR / "publication_bias.csv", index=False, encoding="utf-8-sig")
+
     # 6. Comparison vs Nunan 2010
     cn_5 = overall_df[overall_df["subset"] == "China_Strict_5min"].set_index("metric")
     cn_young = age_df[age_df["subset"] == "Young (<30)"].set_index("metric")
@@ -444,6 +563,12 @@ def main() -> None:
     )
     print("\n=== AGE META-REGRESSION (Strict 5-min) ===")
     print(reg_df.to_string(index=False))
+    print("\n=== PUBLICATION BIAS (Egger intercept + Begg-Mazumdar tau, Strict 5-min) ===")
+    print(
+        pb_df[
+            ["subset", "metric", "k_studies", "egger_intercept", "egger_p_ols", "egger_p_hc3", "begg_tau", "begg_p", "egger_verdict", "power_note"]
+        ].to_string(index=False)
+    )
     print("\n=== POSTURE SUBGROUPS (SDNN, RMSSD, LF, HF, LF_HF) ===")
     print(
         posture_df[posture_df["metric"].isin(["SDNN", "RMSSD", "LF", "HF", "LF_HF"])][

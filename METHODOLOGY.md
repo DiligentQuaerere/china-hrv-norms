@@ -46,7 +46,24 @@ All transforms are deterministic and encoded in `scripts/03_build_verified_datas
 
 ---
 
-## 4. Known Limitations
+## 4. Publication Bias Assessment
+
+Funnel-plot asymmetry on the strict 5-min pool is assessed in `scripts/04_analyze_norms.py` (`run_publication_bias` → `data/processed/publication_bias.csv`) and visualized in `figures/fig6_publication_bias_funnel.png`:
+
+1. **Egger (1997) intercept test**: the standard normal deviate $SND_i = \bar{x}_i / SE_i$ is regressed on precision $1/SE_i$, with $SE_i = SD_i / \sqrt{n_i}$. Two intercept p-values are reported: conventional OLS and **HC3 heteroscedasticity-robust** (small-sample correction; mirroring `metafor::regtest` robust defaults). The HC3 variant is used as primary evidence because under random-effects heterogeneity $\mathrm{Var}(SND_i) \approx 1 + \tau^2/SE_i^2$ inflates small-study variance, making OLS standard errors anticonservative.
+2. **Begg & Mazumdar (1994)**: Kendall $\tau$ between the **effect estimates and their variances ($SE_i^2$)** — the convention of the original paper, the Cochrane Handbook (Section 10.4.2) and `meta::metabias`. Positive $\tau$ (larger estimates in smaller, higher-variance studies) indicates asymmetry. $SND_i$ is deliberately *not* used on either side: it is mechanically anti-correlated with $SE_i^2$ through its denominator, which would produce a spurious $\tau \approx -1$ independent of bias.
+3. **Verdict & power flags**: `egger_verdict` is based on the HC3-robust intercept p (α = 0.05); Begg is reported alongside and never merged into the verdict. Layers with k < 10 are flagged `exploratory_k_below_10` (the `metabias` default k.min / Cochrane threshold); metrics with k < 5 are omitted (test degenerate).
+4. **Two layers**: primary (all studies with mean + SD, including Luo–Wan conversions whose SEs are Wan-equation approximations) and sensitivity (original Mean±SD/SE only), mirroring the harmonization transparency of Section 3.
+
+**Interpretation caveats** (in order of importance):
+1. **Asymmetry ≠ publication bias under extreme heterogeneity.** With $I^2 > 95\%$, funnel-asymmetry tests inherently conflate genuine publication bias with heterogeneity-driven small-study effects (large and small cohorts sampled from different age/posture strata). Any signal detected here is read as "small-study effects exist", never as proof of publication bias.
+2. **Power limits**: at the k ≈ 10–21 scale of this synthesis neither test is powerful; non-significant results indicate absence of *detected* asymmetry, not proof of symmetry, and are framed as screening evidence only.
+3. **Attribution is hypothesis-level**: the disappearance of the RMSSD primary-layer signal in the sensitivity layer is *consistent with* approximate Luo–Wan SEs and/or right-skewed sampling of small cohorts, but the sensitivity layer also changes composition and k (20→14) — a causal attribution to the conversion method is not warranted; the corresponding pooled-mean shift (35.91→37.63 ms, +4.8%) is evidence that summary estimates depend on harmonization, not evidence about the asymmetry mechanism.
+4. **Headline result and its reading**: under the HC3-robust criterion no primary-layer metric shows detectable asymmetry; the only flagged signal is the exploratory TP sensitivity layer (k = 6, HC3 p ≈ 0.020). Begg τ is consistently positive and significant for several metrics — under extreme heterogeneity this is a small-study-effect signature most plausibly driven by heterogeneity and right-skewed HRV sampling, and the Egger null verdicts must not be read as "no publication bias". Begg τ and the Egger intercept probe related but distinct signatures; their disagreement (Begg positive and significant, Egger HC3 null) is expected under extreme heterogeneity. LF/HF is a ratio estimator and its funnel is descriptive; tests assume cohort independence — residual campus volunteer-pool overlap between Geng (2022a) and Geng (2022b) (Section 3) can perturb these study-level correlations only marginally.
+
+---
+
+## 5. Known Limitations
 
 1. **Open-Access English Indexing Bias**: Automated PMC retrieval misses paywalled Chinese databases (CNKI, Wanfang, VIP).
 2. **High Heterogeneity ($I^2 > 95\%$) & Ecological Grouping**: Both DL and HKSJ intervals reflect high between-study variance across age, posture, spectral algorithms (FFT vs. AR vs. Lomb–Scargle), and detrending. Prefer narrow-age and posture-stratified estimates over a grand mean.

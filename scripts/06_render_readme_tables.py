@@ -141,6 +141,46 @@ def render_sensitivity_table(lang: str) -> str:
     return "\n".join(lines)
 
 
+def fmt_p(p: float) -> str:
+    return "<0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def render_pubbias_table(lang: str) -> str:
+    pb = pd.read_csv(PROC / "publication_bias.csv")
+    rows_spec = [
+        ("Strict_5min_All", "Primary: all studies with SD (incl. Luo–Wan)", "主层：全部有 SD 研究（含 Luo–Wan 转换）"),
+        ("Strict_5min_OriginalMeanOnly_NoLuoWan", "Sensitivity: original Mean±SD/SE only", "敏感层：仅原始 Mean±SD/SE"),
+    ]
+    if lang == "en":
+        header = "| Layer | Metric | k | Egger β₀ | p (OLS) | p (HC3) | Begg τ | Begg p | Egger verdict | Power |"
+    else:
+        header = "| 层 | 指标 | k | Egger β₀ | p (OLS) | p (HC3) | Begg τ | Begg p | Egger 判定 | 功效 |"
+    sep = "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"
+    lines = [header, sep]
+    for key, en_lbl, zh_lbl in rows_spec:
+        lbl = en_lbl if lang == "en" else zh_lbl
+        sub = pb[pb["subset"] == key]
+        for m in ["SDNN", "RMSSD", "pNN50", "TP", "LF", "HF", "LF_HF"]:
+            r = sub[sub["metric"] == m]
+            if len(r) == 0:
+                continue
+            r = r.iloc[0]
+            disp = "LF/HF" if m == "LF_HF" else m
+            p_ols = float(r["egger_p_ols"])
+            p_hc3 = float(r["egger_p_hc3"])
+            p_ols_str = fmt_p(p_ols)
+            p_hc3_str = fmt_p(p_hc3)
+            if p_hc3 < 0.05:
+                p_hc3_str = f"**{p_hc3_str}**"
+            verdict = str(r["egger_verdict"]).replace("_", " ")
+            power = str(r["power_note"]).replace("_", " ")
+            lines.append(
+                f"| {lbl} | {disp} | {int(r['k_studies'])} | {float(r['egger_intercept']):.3f} | {p_ols_str} | {p_hc3_str} | "
+                f"{float(r['begg_tau']):.3f} | {fmt_p(float(r['begg_p']))} | {verdict} | {power} |"
+            )
+    return "\n".join(lines)
+
+
 def replace_block(text: str, marker: str, content: str) -> str:
     pattern = re.compile(
         rf"(<!-- AUTO:{marker}:START -->).*?(<!-- AUTO:{marker}:END -->)",
@@ -157,6 +197,7 @@ def main() -> None:
         txt = fp.read_text(encoding="utf-8")
         txt = replace_block(txt, "COMPARISON_TABLE", render_comparison_table(lang))
         txt = replace_block(txt, "SENSITIVITY_TABLE", render_sensitivity_table(lang))
+        txt = replace_block(txt, "PUBBIAS_TABLE", render_pubbias_table(lang))
         txt = replace_block(txt, "BANDS_TABLE", render_bands_table(lang))
         fp.write_text(txt, encoding="utf-8")
         print(f"Synced auto-rendered tables in {fname}")
