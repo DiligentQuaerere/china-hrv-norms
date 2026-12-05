@@ -194,3 +194,14 @@ python -m unittest discover -s tests -v
 1. 自动化全文挖掘仅覆盖 PubMed Central 开放获取期刊，付费墙期刊（无论英文刊还是 CNKI/万方/维普中文库）均未自动抓取。最显著的例证是 Zeng et al. (2014, *J Endocrinol Invest* 37:385–391, PMID 24633734)——上海社区研究（筛查 3,012 → 分析 2,092，其中 371 名严格健康人，均龄 56.5 岁，仰卧位），仅报告频域参考 cutoff（TP P5=356.13 ms²、LF P5=55.45 ms²、HF P5=36.64 ms²、LF/HF 0.3–6.5）。即使全文可及，它也不满足严格 5-min 纳入标准：①记录 15 min 但未报告分析窗口；②仅频域指标（无 SDNN/RMSSD）；③以桡动脉脉搏波（HMX-3C＋复旦 FDP-1 系统）而非 ECG 的 RR 间期采集。该研究作为单中心对照在配套论文的 Discussion 中引用，不进入本仓库合成。
 2. 与 Nunan (2010) 类似，跨研究异质性很高（$I^2 > 95\%$），实际使用时优先选用**窄龄子池与分体位**参考值，不建议拿全人群总均值「一刀切」。
 3. 百分位由汇总数据建模算出，个体筛查需要独立验证；小规模设备试测可用于检查采集流程。
+
+---
+
+## 许可与复用
+
+- **代码**（`scripts/`、`tests/`、绘图脚本）：MIT，见 [`LICENSE`](LICENSE)。
+- **提取的数据与筛选记录**（`data/extracted/*.csv`、`data/extracted/prisma_counts.json`、`data/raw/screening_log_auto.csv`、`data/raw/pmc_search_results.json`）：**CC BY 4.0**。允许复用，需注明本仓库及其 DOI。
+- **第三方全文**（PubMed Central JATS XML）：不再分发。由 `scripts/02_fetch_and_mine_tables.py` 重新下载，每篇原文各自保留其原始许可。
+- **图件**：由 `scripts/05_generate_figures.py` 从公开数据生成，复用条款同上（CC BY 4.0）。
+
+引用时请标明所用版本：v1.3.0 用版本 DOI `10.5281/zenodo.24743351`，跟踪最新版用概念 DOI `10.5281/zenodo.24741127`。机器可读格式见 `CITATION.cff`。

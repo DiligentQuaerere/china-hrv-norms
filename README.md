@@ -243,3 +243,14 @@ All 24 studies carry verified `PMCID`, `PMID`, `DOI`, and exact source table ref
 | 24 | Yijing Z (2015) · `PMC4475552` | Mainland / Beijing | 10 | 23.3 | 5 min Seated | 3-lead ECG |
 
 *\*Studies marked with `*` (7–10 min resting ECG) are excluded from the strict 5-min primary synthesis and retained in the 5–10 min all-short-term sensitivity layer.*
+
+---
+
+## License and reuse
+
+- **Code** (`scripts/`, `tests/`, figure scripts): MIT, see [`LICENSE`](LICENSE).
+- **Extracted data and screening records** (`data/extracted/*.csv`, `data/extracted/prisma_counts.json`, `data/raw/screening_log_auto.csv`, `data/raw/pmc_search_results.json`): **CC BY 4.0**. Reuse is permitted with attribution to this repository and its DOI.
+- **Third-party full texts** (PubMed Central JATS XML): not redistributed. They are re-downloaded by `scripts/02_fetch_and_mine_tables.py`, and each source article keeps its own license.
+- **Figures**: generated from the released data by `scripts/05_generate_figures.py`; reuse them under the same CC BY 4.0 terms.
+
+If you use the dataset or the synthesis pipeline, cite the version you used: version DOI `10.5281/zenodo.24743351` for release v1.3.0, or the concept DOI `10.5281/zenodo.24741127` for the latest version. `CITATION.cff` contains the machine-readable form.
