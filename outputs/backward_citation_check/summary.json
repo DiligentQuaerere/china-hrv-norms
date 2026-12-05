@@ -1,0 +1,13 @@
+{
+  "cohorts_with_xml": 24,
+  "cohorts_missing_xml": [],
+  "references_parsed": 1008,
+  "references_unique": 941,
+  "keyword_candidates": 318,
+  "already_screened": 14,
+  "to_check": 304,
+  "to_check_priority": 10,
+  "to_check_tier_a": 219,
+  "to_check_tier_b": 85,
+  "with_doi": 290
+}
