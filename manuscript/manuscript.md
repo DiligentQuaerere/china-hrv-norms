@@ -62,7 +62,7 @@ For the Egger intercept test (Egger et al., 1997), we regressed study mean divid
 
 The public repository contains the search and selection scripts, study registry, decision logs, statistical code, output tables, figure scripts, and unit tests. With dependencies installed, a fresh clone can rebuild the extracted analysis dataset, pooled estimates, figures, and README tables from the committed inputs. A new literature search and retrieval of source XML require network access.
 
-GLM, Qwen, DeepSeek, and GPT assisted development of the search, extraction, and analysis code. GLM and GPT also assisted drafting and editing the manuscript; the division of labour between the author and these tools is documented in `AI_USE.md` in the repository. The protocol was not preregistered; it was registered retrospectively on OSF Registries (https://osf.io/dfx3s) using the Generalized Systematic Review Registration form, with the retrospective status and the analyses added after inspecting results stated in the registration record. We did not apply a formal study-level risk-of-bias instrument.
+GLM, Qwen, DeepSeek, and GPT assisted development of the search, extraction, and analysis code. GLM and GPT also assisted drafting and editing the manuscript; the division of labour between the author and these tools is documented in `AI_USE.md` in the repository. The protocol was not preregistered; it was registered retrospectively on OSF Registries (https://doi.org/10.17605/OSF.IO/DFX3S) using the Generalized Systematic Review Registration form, with the retrospective status and the analyses added after inspecting results stated in the registration record. We did not apply a formal study-level risk-of-bias instrument.
 
 ---
 
