@@ -28,24 +28,25 @@
   "manual_table_verification_assessed": 162,
   "excluded_at_manual_verification": 138,
   "manual_exclusion_breakdown": {
-    "long_recording_30min_to_24h": 42,
+    "long_recording_30min_to_24h": 44,
     "patients_obese_or_subclinical_only": 31,
-    "regression_or_correlation_table_only": 14,
-    "protocol_or_population_ineligible": 10,
-    "task_stress_or_environmental_exposure_only": 9,
+    "regression_or_correlation_table_only": 16,
+    "task_stress_or_environmental_exposure_only": 11,
     "non_chinese_or_public_dataset": 8,
     "ultra_short_or_nonstandard_protocol": 6,
-    "log_transformed_only": 3,
+    "log_transformed_only": 4,
     "review_article": 3,
     "adolescent_or_elite_athletes": 2,
-    "implausible_outlier_or_unspecified_device": 2,
+    "no_original_cohort_summary": 2,
     "relative_change_or_delta_only": 2,
+    "sleep_or_overnight_psg_only": 2,
+    "fixed_rate_paced_breathing": 1,
     "incomplete_hrv_metrics_only": 1,
     "non_adult_population": 1,
     "non_healthy_control_comorbidities": 1,
-    "paced_breathing_or_outlier_protocol": 1,
+    "outside_physiological_bounds": 1,
     "post_covid_cohort_not_general_healthy": 1,
-    "sleep_or_overnight_psg_only": 1
+    "unreported_signal_type_or_device": 1
   },
   "studies_included_total": 24,
   "studies_included_strict_5min": 21,
@@ -55,5 +56,20 @@
   "strict_5min_ecg_studies": 20,
   "strict_5min_ecg_n": 6952,
   "strict_5min_ppg_studies": 1,
-  "strict_5min_ppg_n": 97
+  "strict_5min_ppg_n": 97,
+  "plausibility_bounds_ms": {
+    "SDNN": [
+      20.0,
+      80.0
+    ],
+    "RMSSD": [
+      18.0,
+      75.0
+    ]
+  },
+  "excluded_outside_bounds_reincluded_in_sensitivity": 3,
+  "manual_log_decision_origin": {
+    "manual_confirmed": 84,
+    "rule_based": 78
+  }
 }

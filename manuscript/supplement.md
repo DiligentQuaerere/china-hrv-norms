@@ -64,3 +64,15 @@ The epoch column describes the analysis epoch or the epoch length used in the or
 | [Goldbeck_2021_Shanghai](https://doi.org/10.1155/2021/6673190) | 18 | 28.81 | Adults | 7.0 | Supine | ECG | Table 1 & Table 7 (Chinese sample RS0) | Shanghai Univ of Sport Chinese subsample (n=18 valid HRV of 21 recruited); 7-min supine initial rest RS0 (sensitivity stratum). |
 | [Geng_2022b_Tianjin](https://doi.org/10.1371/journal.pone.0263833) | 14 | 23.42 | College students | 5.0 | Seated | ECG | Table 2 (taVNS Baseline) | Hebei Univ of Tech Study 1 (distinct experimental protocol from PMC9632923, though same lab/year campus volunteer pool); 10-min rest + 5-min block seated ECG. |
 | [Yijing_2015_Beijing](https://doi.org/10.1155/2015/687020) | 10 | 23.27 | 21-26 | 5.0 | Seated | ECG | Table 1 & Table 2 (Control IGI) | China Astronaut Research & Training Center control group (n=10 healthy males seated still); 3-lead 250 Hz ECG, 5-min window. |
+
+## Table S2. Candidates excluded by protocol, reporting or plausibility rules
+
+These three candidates met the basic eligibility criteria but were excluded under the rules in Section 2.1 of the manuscript. Their values are kept in the repository (`data/extracted/excluded_outside_bounds.csv`) and are re-included in the sensitivity analysis reported in Section 3.5.
+
+| Candidate | Arm used | Analyzed N | SDNN, ms | RMSSD, ms | Rule |
+| --- | --- | ---: | ---: | ---: | --- |
+| [Kong_2026_Anhui](https://doi.org/10.1186/s12888-026-08000-5) | Healthy controls, seated 5 min, Spirit biofeedback system | 50 | 40.045 ± 8.640 | 7.071 ± 2.383 | Signal type not reported (modular device); RMSSD below 18 ms |
+| [Zhang_2025_Beijing](https://doi.org/10.1097/MD.0000000000042346) | Pooled pre-exercise baseline of three arms, supine, Polar V800 heart-rate monitor | 35 | 103.51 ± 124.75 | 124.95 ± 161.90 | SDNN and RMSSD above 80 and 75 ms in all three arms |
+| [Wang_2015_Ganzhou](https://doi.org/10.1155/2015/268471) | Healthy students before GUASHA, seated, metronome-paced breathing | 10 | 152.82 ± 90.37 | 149.37 ± 90.59 | Fixed-rate paced breathing (0.25 Hz); SDNN and RMSSD above the bounds |
+
+Values are mean ± SD. For Zhang (2025) the three arms (n = 10, 13 and 12) were combined with the same formula used for the included cohorts; the text of that report states 34 analyzed participants.

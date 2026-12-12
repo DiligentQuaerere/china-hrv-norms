@@ -113,6 +113,15 @@ def render_bands_table(lang: str) -> str:
 
 def render_sensitivity_table(lang: str) -> str:
     sens = pd.read_csv(PROC / "sensitivity_analyses.csv")
+    reincl_path = PROC / "sensitivity_plausibility_reinclusion.csv"
+    if reincl_path.exists():
+        sens = pd.concat([sens, pd.read_csv(reincl_path)], ignore_index=True)
+    # Leave-one-out rows are collapsed to a min–max row below; its other subsets are listed like the rest.
+    loo_prefix = "Strict_5min_LeaveOneOut_"
+    loo_path = PROC / "sensitivity_leave_one_out.csv"
+    loo = pd.read_csv(loo_path) if loo_path.exists() else pd.DataFrame()
+    if not loo.empty:
+        sens = pd.concat([sens, loo[~loo["subset"].str.startswith(loo_prefix)]], ignore_index=True)
     overall = pd.read_csv(PROC / "pooled_norms_overall.csv")
     base = overall[overall["subset"] == "China_Strict_5min"].set_index("metric")
 
@@ -122,6 +131,13 @@ def render_sensitivity_table(lang: str) -> str:
         ("Strict_5min_LeaveTwoLargestOut", "Leave-two-largest-out (no Anqing/Wuhan)", "剔除最大两队列（安庆/武汉）"),
         ("Strict_5min_OriginalMeanOnly_NoLuoWan", "Original Mean±SD only (no Luo–Wan)", "仅原始 Mean±SD（不做中位数转换）"),
         ("Strict_5min_StandardNuScale", "Excluding cohorts with flagged nu values", "排除 nu 值被标记的队列"),
+        (
+            "Strict_5min_Plus_AllOutsideBounds",
+            "Primary + 3 cohorts excluded outside plausibility bounds (Kong 2026, Wang 2015, Zhang 2025)",
+            "主分析＋越出生理界限被排除的 3 个队列（Kong 2026、Wang 2015、Zhang 2025）",
+        ),
+        ("Strict_5min_SmallCohorts_n_lt_500", "Cohorts with n < 500 only", "仅 n < 500 的队列"),
+        ("Strict_5min_Without_BothTianjin", "Without both Tianjin reports (Geng 2022a/b)", "去掉天津两篇（Geng 2022a/b）"),
     ]
     if lang == "en":
         header = "| Sensitivity Layer | SDNN (ms) | RMSSD (ms) | LF/HF (ratio) | LFnu (nu) | HFnu (nu) |"
@@ -140,6 +156,15 @@ def render_sensitivity_table(lang: str) -> str:
                 cells.append(f"{r['re_pooled_mean']:.2f} (k={int(r['k_with_sd'])}, N={int(r['re_n']):,})")
             else:
                 cells.append("—")
+        lines.append(f"| {lbl} | " + " | ".join(cells) + " |")
+
+    if not loo.empty:
+        loo_only = loo[loo["subset"].str.startswith(loo_prefix)]
+        cells = []
+        for m in ["SDNN", "RMSSD", "LF_HF", "LF_nu", "HF_nu"]:
+            vals = loo_only.loc[loo_only["metric"] == m, "re_pooled_mean"].dropna()
+            cells.append(f"{vals.min():.2f}–{vals.max():.2f}" if len(vals) else "—")
+        lbl = "Leave-one-cohort-out (min–max)" if lang == "en" else "逐队列留一法（最小–最大）"
         lines.append(f"| {lbl} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 

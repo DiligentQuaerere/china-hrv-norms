@@ -127,22 +127,26 @@ def make_fig1_prisma() -> None:
         fc="#FFF5F2", ec=C_CORAL,
     )
 
-    # Manual verification
+    # Candidate decisions
+    origin = prisma.get("manual_log_decision_origin", {})
     box(
         0.5, 2.7, 4.4, 1.25,
         f"Full-Text Candidate Decisions\n"
-        f"Inclusion entries, manual overrides, and rules:\n"
-        f"n = {prisma['manual_table_verification_assessed']}\n"
+        f"Inclusion entries, manual exclusion notes, and rules\n"
+        f"n = {prisma['manual_table_verification_assessed']} "
+        f"(manual notes: {origin.get('manual_confirmed', 0)}; rule-based: {origin.get('rule_based', 0)})\n"
         f"(Population health, posture, duration, units, duplicates)",
         fc="#FFFFFF",
     )
     box(
-        5.55, 2.55, 4.0, 1.5,
+        5.55, 2.35, 4.0, 1.95,
         f"Excluded at candidate assessment (n = {prisma['excluded_at_manual_verification']})\n"
         f"• Patients/subclinical/obese only (no healthy arm)\n"
         f"• 24-h Holter, sleep-only, or task/exercise-only\n"
         f"• Regression/correlation/definition tables only\n"
-        f"• Log-only linear scales, <3-min, or non-Chinese DB",
+        f"• Log-only linear scales, <3-min, or non-Chinese DB\n"
+        f"• Protocol/reporting rules or plausibility bounds\n"
+        f"  ({prisma.get('excluded_outside_bounds_reincluded_in_sensitivity', 0)} cohorts; re-included in sensitivity)",
         fc="#FFF5F2", ec=C_CORAL,
     )
 
@@ -291,6 +295,18 @@ def make_fig3_forest() -> None:
         re_l = re_5.loc[metric, "hksj_ci_low"]
         re_h = re_5.loc[metric, "hksj_ci_high"]
         i2 = re_5.loc[metric, "I2_pct"]
+        # 95% prediction interval for the mean of a new cohort: a thin capped line behind the diamond
+        pi_l = re_5.loc[metric, "re_pi_low"]
+        pi_h = re_5.loc[metric, "re_pi_high"]
+        has_pi = pd.notna(pi_l) and pd.notna(pi_h)
+        if has_pi:
+            ax.plot([pi_l, pi_h], [0.5, 0.5], color="#555555", lw=1.3, zorder=0.5)
+            for xp in (pi_l, pi_h):
+                ax.plot([xp, xp], [0.3, 0.7], color="#555555", lw=1.3, zorder=0.5)
+            ax.text(
+                xlim[1] - 0.8, -0.08, f"95% PI {pi_l:.1f}–{pi_h:.1f}",
+                va="center", ha="right", fontsize=8.0, color="#555555",
+            )
         diamond_x = [re_l, re_mu, re_h, re_mu, re_l]
         diamond_y = [0.5, 0.9, 0.5, 0.1, 0.5]
         ax.fill(diamond_x, diamond_y, color="#111111", alpha=0.88)
@@ -319,8 +335,9 @@ def make_fig3_forest() -> None:
         patches.Patch(color=C_CORAL, label="≥50 y"),
         plt.Line2D([0], [0], color="#111111", lw=1.1, ls=":", label="Pooled mean"),
         plt.Line2D([0], [0], color=C_CORAL, lw=1.4, ls="--", label="Nunan mean"),
+        plt.Line2D([0], [0], color="#555555", lw=1.3, label="95% prediction interval"),
     ]
-    fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 0.99), fontsize=9.5)
+    fig.legend(handles=handles, loc="upper center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 0.99), fontsize=9.5)
     fig.suptitle("Five-Minute SDNN and RMSSD in Chinese Adult Cohorts (Sorted by Cohort Mean Age)", fontsize=13, fontweight="bold", y=1.025)
     fig.savefig(FIG_DIR / "fig3_forest_sdnn_rmssd.png")
     plt.close(fig)

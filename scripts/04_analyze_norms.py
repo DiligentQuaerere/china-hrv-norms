@@ -8,6 +8,10 @@ Outputs (data/processed/):
 - pooled_norms_by_age.csv          (Young <30, Middle 30-49, Older >=50)
 - pooled_norms_by_posture.csv      (Supine vs Seated)
 - sensitivity_analyses.csv         (Strict 5-min ECG-only, Mean±SD-only, Leave-largest-out)
+- sensitivity_plausibility_reinclusion.csv (strict 5-min pool plus the candidates excluded outside
+                                     the plausibility bounds, one at a time and all together)
+- sensitivity_leave_one_out.csv     (each strict 5-min cohort removed in turn; cohorts with n < 500;
+                                     pool without both Tianjin reports)
 - age_meta_regression.csv          (Weighted regression of HRV vs mean age)
 - publication_bias.csv             (Egger intercept test and exploratory Kendall tau)
 - comparison_vs_nunan2010.csv      (Chinese pooled norms vs Nunan et al. 2010)
@@ -363,6 +367,55 @@ def run_publication_bias(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def run_plausibility_reinclusion(df: pd.DataFrame) -> pd.DataFrame:
+    """Sensitivity layer that re-includes the candidates excluded outside PLAUSIBILITY_BOUNDS.
+
+    The main synthesis never sees these rows (they live in
+    data/extracted/excluded_outside_bounds.csv). Each is added to the strict 5-min pool on its
+    own and then all together, so readers can see what the exclusion rule is worth.
+    """
+    path = EXT_DIR / "excluded_outside_bounds.csv"
+    if not path.exists():
+        return pd.DataFrame()
+    strict = df[df["strict_5min"] == True]
+    excluded = pd.read_csv(path)
+    rows = []
+    for _, r in excluded.iterrows():
+        one = excluded[excluded["pmcid"] == r["pmcid"]]
+        rows.extend(
+            summarize_subset(pd.concat([strict, one], ignore_index=True), f"Strict_5min_Plus_{r['study_id']}")
+        )
+    rows.extend(
+        summarize_subset(
+            pd.concat([strict, excluded], ignore_index=True), "Strict_5min_Plus_AllOutsideBounds"
+        )
+    )
+    return pd.DataFrame(rows)
+
+
+def run_leave_one_out(df: pd.DataFrame) -> pd.DataFrame:
+    """Leave-one-cohort-out sensitivity on the strict 5-min pool, plus two related checks.
+
+    Each cohort is removed in turn and the rest is re-pooled. Two further subsets are reported
+    alongside: cohorts with fewer than 500 participants, and the pool without both Tianjin reports
+    (Geng 2022a/b), whose campus volunteer pools may overlap.
+    """
+    strict = df[df["strict_5min"] == True]
+    rows = []
+    for sid in strict["study_id"]:
+        rows.extend(
+            summarize_subset(strict[strict["study_id"] != sid], f"Strict_5min_LeaveOneOut_{sid}")
+        )
+    rows.extend(summarize_subset(strict[strict["n"] < 500], "Strict_5min_SmallCohorts_n_lt_500"))
+    rows.extend(
+        summarize_subset(
+            strict[~strict["study_id"].isin(["Geng_2022a_Tianjin", "Geng_2022b_Tianjin"])],
+            "Strict_5min_Without_BothTianjin",
+        )
+    )
+    return pd.DataFrame(rows)
+
+
 def build_screening_bands(age_df: pd.DataFrame) -> pd.DataFrame:
     """Derive exploratory log-normal percentiles (P5, P10, P25, P50, P75, P90, P95)
     from random-effects pooled mean and total population SD (sqrt(within_var + tau2)).
@@ -461,6 +514,15 @@ def main() -> None:
     sens_df = pd.DataFrame(sens_rows)
     sens_df.to_csv(PROC_DIR / "sensitivity_analyses.csv", index=False, encoding="utf-8-sig")
 
+    # 4b. Re-inclusion of the candidates excluded outside the plausibility bounds (separate file;
+    #     the main pools above are untouched)
+    reincl_df = run_plausibility_reinclusion(df)
+    reincl_df.to_csv(PROC_DIR / "sensitivity_plausibility_reinclusion.csv", index=False, encoding="utf-8-sig")
+
+    # 4c. Leave-one-cohort-out, the small-cohort subset and the Tianjin overlap check
+    loo_df = run_leave_one_out(df)
+    loo_df.to_csv(PROC_DIR / "sensitivity_leave_one_out.csv", index=False, encoding="utf-8-sig")
+
     # 5. Age meta-regression
     reg_df = run_age_meta_regression(df)
     reg_df.to_csv(PROC_DIR / "age_meta_regression.csv", index=False, encoding="utf-8-sig")
@@ -555,6 +617,28 @@ def main() -> None:
             ]
         ].to_string(index=False)
     )
+    print("\n=== SENSITIVITY: cohorts excluded outside the plausibility bounds, re-included ===")
+    print(
+        reincl_df[reincl_df["metric"].isin(["SDNN", "RMSSD", "LF_HF", "LF_nu", "HF_nu"])][
+            ["subset", "metric", "k_with_sd", "re_n", "re_pooled_mean", "hksj_ci_low", "hksj_ci_high", "I2_pct", "tau2"]
+        ].to_string(index=False)
+    )
+    print("\n=== LEAVE-ONE-COHORT-OUT, SMALL COHORTS AND TIANJIN OVERLAP (strict 5-min) ===")
+    loo_prefix = "Strict_5min_LeaveOneOut_"
+    for metric in ("SDNN", "RMSSD", "LF_HF"):
+        loo = loo_df[loo_df["subset"].str.startswith(loo_prefix) & (loo_df["metric"] == metric)]
+        if loo.empty:
+            continue
+        lo_row = loo.loc[loo["re_pooled_mean"].idxmin()]
+        hi_row = loo.loc[loo["re_pooled_mean"].idxmax()]
+        print(
+            f"{metric}: {lo_row['re_pooled_mean']:.2f} (without {lo_row['subset'][len(loo_prefix):]}) "
+            f"to {hi_row['re_pooled_mean']:.2f} (without {hi_row['subset'][len(loo_prefix):]})"
+        )
+    for label in ("Strict_5min_SmallCohorts_n_lt_500", "Strict_5min_Without_BothTianjin"):
+        sub = loo_df[(loo_df["subset"] == label) & loo_df["metric"].isin(["SDNN", "RMSSD", "LF_HF"])]
+        print(sub[["subset", "metric", "k_with_sd", "re_n", "re_pooled_mean"]].to_string(index=False))
+
     print("\n=== AGE META-REGRESSION (Strict 5-min) ===")
     print(reg_df.to_string(index=False))
     print("\n=== FUNNEL ASYMMETRY (Egger intercept and exploratory Kendall tau, strict 5-min) ===")

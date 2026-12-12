@@ -56,10 +56,11 @@ For each metric `<M>`:
 
 ## 2. Other `data/extracted/` Files
 
-- **`manual_verification_log.csv`**: All 162 candidates passing automated XML filters with per-article `pmcid`, `decision` (`include`/`exclude`), `category`, and `audit_note`.
+- **`manual_verification_log.csv`**: Decision log for all 162 candidates passing automated XML filters, with per-article `pmcid`, `decision` (`include`/`exclude`), `category`, `audit_note`, and `decision_origin`. `manual_confirmed` marks the 24 inclusion entries and 60 hand-written exclusion notes, written from the full texts or from the mined tables; `rule_based` marks the 78 exclusions inferred from title and table text, whose note states the pattern that matched. No candidate uses the `rule_default` fallback. The file name predates the `decision_origin` column and is kept for compatibility.
+- **`excluded_outside_bounds.csv`**: The three candidates excluded by protocol, reporting or plausibility rules (Kong 2026, Wang 2015, Zhang 2025), in the column schema of `china_hrv_studies.csv` plus `synthesis_role`. Each has a five-minute cohort mean outside `PLAUSIBILITY_BOUNDS` (SDNN 20–80 ms, RMSSD 18–75 ms; defined in `scripts/03_build_verified_dataset.py`). They are not part of the synthesis; only `04_analyze_norms.py` reads them, to build `sensitivity_plausibility_reinclusion.csv`.
 - **`nunan_2010_reference.csv`**: Nunan et al. (2010) short-term norms verified verbatim against Shaffer & Ginsberg (2017) `PMC5624990` Table 6.
 - **`sex_stratified_chinese_hrv.csv`**: Sex-disaggregated baselines from Wang (2026, N=3,180) and Chang (2024, N=311).
-- **`prisma_counts.json`**: Conservation-checked PRISMA 2020 counts computed directly from `screening_log_auto.csv` and `manual_verification_log.csv`.
+- **`prisma_counts.json`**: Conservation-checked PRISMA 2020 counts computed directly from `screening_log_auto.csv` and `manual_verification_log.csv`, plus the plausibility bounds, the number of candidates re-included in that sensitivity layer, and the `decision_origin` breakdown.
 
 ---
 
@@ -72,6 +73,8 @@ For each metric `<M>`:
 | `pooled_norms_narrow_young.csv` | Strict 5-min narrow-age young adult / college cohorts only (k=8, N=3,478) |
 | `pooled_norms_by_posture.csv` | Strict 5-min `Supine` vs. `Seated` subgroups |
 | `sensitivity_analyses.csv` | Four sensitivity layers: `ECG-only`, `OriginalMeanOnly_NoLuoWan`, `LeaveTwoLargestOut`, and `StandardNuScale` (excluding both cohorts whose nu values were flagged) |
+| `sensitivity_leave_one_out.csv` | Strict 5-min pool with each cohort removed in turn (`Strict_5min_LeaveOneOut_<study_id>`), cohorts with n < 500 (`Strict_5min_SmallCohorts_n_lt_500`), and the pool without both Tianjin reports (`Strict_5min_Without_BothTianjin`) |
+| `sensitivity_plausibility_reinclusion.csv` | Strict 5-min pool plus the candidates from `excluded_outside_bounds.csv`: one at a time (`Strict_5min_Plus_<study_id>`) and all together (`Strict_5min_Plus_AllOutsideBounds`) |
 | `sensitivity_standard_nu_scale.csv` | Verified-standard-nu output (excludes Wang 2026 sum=83.55 and Aimaier 2022 sum=103.9, both unverifiable denominators); exploratory |
 | `age_meta_regression.csv` | Random-effects WLS meta-regression slopes (per year & per decade), $R^2_w$, $p$-values, and Spearman $\rho$ |
 | `publication_bias.csv` | Egger (1997) intercept test (OLS of SND = mean/SE on precision 1/SE: intercept, SE/t/p under both OLS and HC3 robust covariance, slope) and an exploratory Kendall τ (study means vs estimated sampling variances SE²; legacy field names `begg_tau` and `begg_p`; the classic Begg–Mazumdar test uses centered, standardized effects), per metric × layer (`Strict_5min_All` incl. Luo–Wan; `Strict_5min_OriginalMeanOnly_NoLuoWan`); `egger_verdict` (HC3-based, α=0.05) and `power_note` (`exploratory_k_below_10` flag) columns; metrics with k < 5 omitted |

@@ -1,15 +1,19 @@
 """Automated verification test suite for China-HRV-Norms.
 
 Verifies:
-1. Provenance metadata & 162-row manual_verification_log consistency (runs offline on fresh clones).
-2. Verbatim JATS XML spot-checks for included studies + Nunan (2010) Table 6 in PMC5624990
+1. Provenance metadata & 162-row candidate decision log consistency, including the
+   `decision_origin` split between manual notes and rule-based decisions (runs offline on fresh clones).
+2. Verbatim JATS XML spot-checks for included studies, the candidates excluded outside the
+   plausibility bounds, and Nunan (2010) Table 6 in PMC5624990
    (automatically skipped if local gitignored xml_cache/ is absent).
-3. Physiological plausibility bounds & standard LFnu + HFnu ≈ 100 scale check.
+3. Physiological plausibility bounds (single source of truth: PLAUSIBILITY_BOUNDS in script 03) &
+   standard LFnu + HFnu ≈ 100 scale check, plus consistency of the excluded-outside-bounds file.
 4. PRISMA 2020 count conservation across auto + manual audit logs.
 5. Mathematical accuracy of Cochrane pooling, Luo-Wan estimators, DL & HKSJ random-effects CI,
    and the Egger (1997) funnel-asymmetry regression.
 6. Exact byte-level sync between processed CSVs and auto-rendered tables in README.md & README_zh.md.
 7. CITATION.cff required CFF 1.2.0 fields & figure completeness.
+8. Leave-one-cohort-out coverage, and agreement of the n < 500 subset with the leave-two-largest-out layer.
 """
 
 from __future__ import annotations
@@ -54,6 +58,7 @@ class TestChinaHRVNorms(unittest.TestCase):
         cls.comp = pd.read_csv(ROOT / "data" / "processed" / "comparison_vs_nunan2010.csv")
         cls.bands = pd.read_csv(ROOT / "data" / "processed" / "screening_reference_bands.csv")
         cls.pubbias = pd.read_csv(ROOT / "data" / "processed" / "publication_bias.csv")
+        cls.excluded_bounds = pd.read_csv(ROOT / "data" / "extracted" / "excluded_outside_bounds.csv")
 
     def test_provenance_metadata_and_manual_log(self) -> None:
         self.assertGreaterEqual(len(self.studies), 20)
@@ -67,6 +72,21 @@ class TestChinaHRVNorms(unittest.TestCase):
         self.assertEqual(len(self.manual_log), self.prisma["manual_table_verification_assessed"])
         inc_pmcids = set(self.manual_log.loc[self.manual_log["decision"] == "include", "pmcid"])
         self.assertEqual(inc_pmcids, set(self.studies["pmcid"]))
+
+        # Every decision states where it came from; the log is not "162 manual reviews"
+        self.assertIn("decision_origin", self.manual_log.columns)
+        origins = self.manual_log["decision_origin"].value_counts().to_dict()
+        self.assertEqual(origins, self.prisma["manual_log_decision_origin"])
+        self.assertTrue(set(origins) <= {"manual_confirmed", "rule_based", "rule_default"})
+        self.assertTrue(
+            (self.manual_log.loc[self.manual_log["decision"] == "include", "decision_origin"] == "manual_confirmed").all()
+        )
+        # Rule-based notes must say so: they are pattern inferences, not readings of the paper
+        is_rule = self.manual_log["decision_origin"] != "manual_confirmed"
+        self.assertTrue(
+            self.manual_log.loc[is_rule, "audit_note"].str.startswith(("Rule:", "Default exclusion")).all()
+        )
+        self.assertEqual(origins.get("rule_default", 0), 0, "A default exclusion was not individually reviewed; write a manual note for it")
 
     def test_verbatim_xml_spot_audit(self) -> None:
         """Verify extracted values & Nunan 2010 Table 6 verbatim against cached JATS XMLs (skips on fresh clone)."""
@@ -95,6 +115,20 @@ class TestChinaHRVNorms(unittest.TestCase):
         for tok in ["41.47", "58.43", "50.57", "45.22", "66.09", "33.91"]:
             self.assertIn(tok, lan_txt, f"Lan 2022 token {tok} missing from XML tables")
 
+        # 2b. Candidates excluded outside the plausibility bounds (excluded_outside_bounds.csv)
+        for pmcid, toks in {
+            "PMC13141333": ["40.045", "8.640", "7.071", "2.383", "0.653", "0.347", "2.334"],
+            "PMC12074143": [
+                "80.17", "103.61", "111.54", "134.20", "114.26", "137.74",
+                "95.79", "151.48", "135.28", "169.13", "138.07", "173.07",
+            ],
+            "PMC4433678": ["152.82", "90.37", "149.37", "90.59", "45.011"],
+        }.items():
+            self.assertTrue((xml_dir / f"{pmcid}.xml").exists(), f"Missing XML cache for {pmcid}")
+            txt = xml_text(pmcid)
+            for tok in toks:
+                self.assertIn(tok, txt, f"{pmcid} token {tok} missing from XML tables")
+
         # 3. Verify Nunan (2010) Table 6 verbatim against Shaffer & Ginsberg (2017) PMC5624990
         nunan_xml = xml_dir / "PMC5624990.xml"
         if nunan_xml.exists():
@@ -103,11 +137,18 @@ class TestChinaHRVNorms(unittest.TestCase):
                 self.assertIn(tok, sg_txt, f"Nunan 2010 Table 6 token {tok} missing from PMC5624990")
 
     def test_physiological_bounds_and_standard_nu_sum(self) -> None:
+        # Single source of truth for the bounds; changing them is a protocol change
+        bounds = build_mod.PLAUSIBILITY_BOUNDS
+        self.assertEqual(bounds, {"SDNN": (20.0, 80.0), "RMSSD": (18.0, 75.0)})
+        self.assertEqual(self.prisma["plausibility_bounds_ms"], {"SDNN": [20.0, 80.0], "RMSSD": [18.0, 75.0]})
+
         s5 = self.studies[self.studies["strict_5min"] == True]
         sdnn = s5["SDNN_mean"].dropna()
         rmssd = s5["RMSSD_mean"].dropna()
-        self.assertTrue(((sdnn >= 20) & (sdnn <= 80)).all(), f"Out-of-range 5-min SDNN: {sdnn.tolist()}")
-        self.assertTrue(((rmssd >= 18) & (rmssd <= 75)).all(), f"Out-of-range 5-min RMSSD: {rmssd.tolist()}")
+        sdnn_lo, sdnn_hi = bounds["SDNN"]
+        rmssd_lo, rmssd_hi = bounds["RMSSD"]
+        self.assertTrue(((sdnn >= sdnn_lo) & (sdnn <= sdnn_hi)).all(), f"Out-of-range 5-min SDNN: {sdnn.tolist()}")
+        self.assertTrue(((rmssd >= rmssd_lo) & (rmssd <= rmssd_hi)).all(), f"Out-of-range 5-min RMSSD: {rmssd.tolist()}")
 
         lf = s5["LF_mean"].dropna()
         hf = s5["HF_mean"].dropna()
@@ -126,6 +167,42 @@ class TestChinaHRVNorms(unittest.TestCase):
                 95.0 <= nu_sum <= 105.0,
                 f"{r['study_id']} marked nu_scale_standard=True but LFnu+HFnu={nu_sum:.2f}",
             )
+
+    def test_excluded_outside_bounds_file(self) -> None:
+        """Candidates kept out of the synthesis by the plausibility rule: each must violate a bound,
+        be a manually confirmed exclusion in the decision log, and never appear in the main dataset."""
+        excl = self.excluded_bounds
+        self.assertEqual(len(excl), self.prisma["excluded_outside_bounds_reincluded_in_sensitivity"])
+        self.assertEqual(set(excl["synthesis_role"]), {"excluded_outside_bounds_sensitivity_only"})
+        log_excl = self.manual_log[self.manual_log["decision"] == "exclude"].set_index("pmcid")
+        for _, r in excl.iterrows():
+            self.assertTrue(build_mod.outside_bounds(r.to_dict()), f"{r['study_id']} respects the bounds")
+            self.assertIn(r["pmcid"], log_excl.index)
+            self.assertEqual(log_excl.loc[r["pmcid"], "decision_origin"], "manual_confirmed")
+            self.assertNotIn(r["pmcid"], set(self.studies["pmcid"]))
+
+        # The re-inclusion layer reports each candidate alone and all together
+        reincl = pd.read_csv(ROOT / "data" / "processed" / "sensitivity_plausibility_reinclusion.csv")
+        labels = set(reincl["subset"])
+        self.assertIn("Strict_5min_Plus_AllOutsideBounds", labels)
+        for sid in excl["study_id"]:
+            self.assertIn(f"Strict_5min_Plus_{sid}", labels)
+
+    def test_leave_one_out_output(self) -> None:
+        """Leave-one-cohort-out must cover every strict 5-min cohort. The n < 500 subset is, with the
+        present cohorts, the same set as the leave-two-largest-out layer, so the two must agree."""
+        loo = pd.read_csv(ROOT / "data" / "processed" / "sensitivity_leave_one_out.csv")
+        sens = pd.read_csv(ROOT / "data" / "processed" / "sensitivity_analyses.csv")
+        strict_ids = set(self.studies.loc[self.studies["strict_5min"] == True, "study_id"])
+        prefix = "Strict_5min_LeaveOneOut_"
+        covered = {s[len(prefix):] for s in set(loo["subset"]) if s.startswith(prefix)}
+        self.assertEqual(covered, strict_ids)
+        for m in ("SDNN", "RMSSD"):
+            got = loo[(loo["subset"] == "Strict_5min_SmallCohorts_n_lt_500") & (loo["metric"] == m)].iloc[0]
+            ref = sens[(sens["subset"] == "Strict_5min_LeaveTwoLargestOut") & (sens["metric"] == m)].iloc[0]
+            self.assertEqual(int(got["k_with_sd"]), int(ref["k_with_sd"]))
+            self.assertAlmostEqual(float(got["re_pooled_mean"]), float(ref["re_pooled_mean"]), places=2)
+        self.assertIn("Strict_5min_Without_BothTianjin", set(loo["subset"]))
 
     def test_prisma_conservation(self) -> None:
         p = self.prisma

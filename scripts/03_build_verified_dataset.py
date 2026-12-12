@@ -8,6 +8,7 @@ converted to SD via SD = SE * sqrt(n).
 Outputs:
 - data/extracted/china_hrv_studies.csv
 - data/extracted/sex_stratified_chinese_hrv.csv
+- data/extracted/excluded_outside_bounds.csv   (3 candidates outside PLAUSIBILITY_BOUNDS; sensitivity use only)
 - data/extracted/prisma_counts.json
 """
 
@@ -23,6 +24,14 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 EXT_DIR = ROOT / "data" / "extracted"
 EXT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Five-minute cohort means outside these ranges are treated as implausible for the synthesis
+# (a device, algorithm or reporting problem rather than physiological variation). The same
+# bounds guard the included cohorts in tests/test_pipeline.py.
+PLAUSIBILITY_BOUNDS: dict[str, tuple[float, float]] = {
+    "SDNN": (20.0, 80.0),
+    "RMSSD": (18.0, 75.0),
+}
 
 
 def cochrane_combine(arms: list[tuple[int, float, float]]) -> tuple[float, float]:
@@ -65,7 +74,7 @@ def iqr_width_to_sd(iqr_width: float, n: int) -> float:
     return round(iqr_width / (2.0 * z), 3)
 
 
-def build_studies() -> list[dict]:
+def build_studies(excluded: list[dict] | None = None) -> list[dict]:
     studies: list[dict] = []
 
     # Helper to create uniform record
@@ -82,7 +91,7 @@ def build_studies() -> list[dict]:
         n: int,
         n_male: int | None,
         n_female: int | None,
-        age_mean: float,
+        age_mean: float | None,
         age_sd: float | None,
         age_range: str,
         duration_min: float,
@@ -94,6 +103,7 @@ def build_studies() -> list[dict]:
         notes: str = "",
         narrow_young_adult: bool = False,
         nu_scale_standard: bool = True,
+        _sink: list[dict] | None = None,
     ) -> None:
         row = {
             "study_id": study_id,
@@ -113,9 +123,13 @@ def build_studies() -> list[dict]:
             "age_sd": age_sd if age_sd is not None else "",
             "age_range": age_range,
             "age_group": (
-                "Young (<30)"
-                if age_mean < 30
-                else ("Middle (30-49)" if age_mean < 50 else "Older (>=50)")
+                ""
+                if age_mean is None
+                else (
+                    "Young (<30)"
+                    if age_mean < 30
+                    else ("Middle (30-49)" if age_mean < 50 else "Older (>=50)")
+                )
             ),
             "narrow_young_adult": narrow_young_adult,
             "nu_scale_standard": nu_scale_standard,
@@ -187,7 +201,7 @@ def build_studies() -> list[dict]:
                     row[f"{m}_med"] = med
                     row[f"{m}_q3"] = ""
                     row[f"{m}_scale"] = "median_iqr_width_wan"
-        studies.append(row)
+        (_sink if _sink is not None else studies).append(row)
 
     # 1. Wang J 2026 (PMC13263787) - Anqing Medical College, N=3180
     add_study(
@@ -647,7 +661,108 @@ def build_studies() -> list[dict]:
         narrow_young_adult=True,
     )
 
+    if excluded is not None:
+        add_excluded_candidates(add_study, excluded)
+
     return studies
+
+
+def add_excluded_candidates(add_study, sink: list[dict]) -> None:
+    """The three candidates behind `excluded_outside_bounds.csv`.
+
+    Each was excluded by a protocol, reporting or plausibility rule (see
+    scripts/02b_generate_manual_log.py) and also has a five-minute cohort mean outside
+    PLAUSIBILITY_BOUNDS. They never enter the main dataset; scripts/04_analyze_norms.py
+    re-includes them in one sensitivity layer. Values were verified verbatim against the
+    cached JATS XML on 2026-12-12.
+    """
+    # X1. Kong S 2026 (PMC13141333) - Anhui (Bengbu Medical University); male community healthy controls, N=50
+    add_study(
+        "Kong_2026_Anhui", "Kong S", 2026, "PMC13141333", "41872840", "10.1186/s12888-026-08000-5",
+        "Mainland China", "Anhui", "Community healthy controls (male)",
+        50, 50, 0, 35.4, 8.332, "18-55 (matched to patient groups)", 5.0, "Seated", "Unspecified",
+        "Mean ± SD", "Table 1 (HC group, n=50)",
+        {
+            "HR": ("mean_sd", 76.12, 10.54),
+            "SDNN": ("mean_sd", 40.045, 8.64),
+            "RMSSD": ("mean_sd", 7.071, 2.383),
+            "LF_nu": ("mean_sd", 65.3, 10.2),
+            "HF_nu": ("mean_sd", 34.7, 10.2),
+            "LF_HF": ("mean_sd", 2.334, 1.679),
+        },
+        "Excluded: the report names a Spirit biofeedback system but not the sensor type or signal "
+        "principle (modular device); RMSSD 7.071 ms is also below the 18 ms plausibility bound. Seated, "
+        "5 min after 5-10 min adaptation, with visual cues to keep breathing at 12-15/min. LFn/HFn are "
+        "reported on a 0-1 scale and multiplied by 100 here. Not part of the synthesis.",
+        _sink=sink,
+    )
+
+    # X2. Zhang Y 2025 (PMC12074143) - Beijing Sport University sedentary college students; three randomized
+    #     pre-exercise baseline arms (ATE n=10, HIIT n=13, SIE n=12; text reports 34 analyzed) pooled with the
+    #     Cochrane formula
+    z_age = cochrane_combine([(10, 20.6, 2.4), (13, 21.7, 4.2), (12, 21.2, 2.8)])
+    z_sdnn = cochrane_combine([(10, 80.17, 103.61), (13, 111.54, 134.2), (12, 114.26, 137.74)])
+    z_rmssd = cochrane_combine([(10, 95.79, 151.48), (13, 135.28, 169.13), (12, 138.07, 173.07)])
+    z_lfnu = cochrane_combine([(10, 61.32, 20.65), (13, 55.49, 19.27), (12, 66.12, 15.59)])
+    z_hfnu = cochrane_combine([(10, 38.61, 20.57), (13, 44.27, 19.15), (12, 33.76, 15.51)])
+    z_lfhf = cochrane_combine([(10, 2.72, 2.85), (13, 1.8, 1.49), (12, 2.91, 2.51)])
+    add_study(
+        "Zhang_2025_Beijing", "Zhang Y", 2025, "PMC12074143", "40355219", "10.1097/MD.0000000000042346",
+        "Mainland China", "Beijing", "Sedentary college students",
+        35, 9, 26, z_age[0], z_age[1], "18-30", 5.0, "Supine", "ECG",
+        "Mean ± SD (pooled 3 baseline arms)",
+        "Table 1 (baseline characteristics) & HRV table 'Effects of a single bout of exercise on HRV' (Baseline column)",
+        {
+            "SDNN": ("mean_sd", z_sdnn[0], z_sdnn[1]),
+            "RMSSD": ("mean_sd", z_rmssd[0], z_rmssd[1]),
+            "LF_nu": ("mean_sd", z_lfnu[0], z_lfnu[1]),
+            "HF_nu": ("mean_sd", z_hfnu[0], z_hfnu[1]),
+            "LF_HF": ("mean_sd", z_lfhf[0], z_lfhf[1]),
+        },
+        "Excluded: baseline SDNN and RMSSD outside the 20-80 / 18-75 ms plausibility bounds in all "
+        "three arms (SD > mean in each). Supine 10-min baseline analysed in 5-min segments; Polar V800 "
+        "heart-rate monitor. Not part of the synthesis.",
+        _sink=sink,
+    )
+
+    # X3. Wang X 2015 (PMC4433678) - Gannan Normal University; healthy male students, N=10 (Before GUASHA)
+    add_study(
+        "Wang_2015_Ganzhou", "Wang X", 2015, "PMC4433678", "26120346", "10.1155/2015/268471",
+        "Mainland China", "Ganzhou", "Healthy male university students",
+        10, 10, 0, None, None, "University students (age reported for the full sample of 25 only)",
+        5.0, "Seated", "Unspecified",
+        "Mean ± SD", "Time-domain table (Healthy, n=10; Before GUASHA)",
+        {
+            "SDNN": ("mean_sd", 152.82, 90.37),
+            "RMSSD": ("mean_sd", 149.37, 90.59),
+            "pNN50": ("mean_sd", 45.011, 16.03),
+        },
+        "Excluded: fixed-rate paced breathing (1 breath/4 s, 0.25 Hz) with an electric metronome; SDNN "
+        "and RMSSD are also outside the plausibility bounds. The report is inconsistent on the sensor "
+        "(ear sensor in the methods, chest-wall electrodes elsewhere). Not part of the synthesis.",
+        _sink=sink,
+    )
+
+
+def outside_bounds(row: dict) -> list[str]:
+    """Metrics of this row whose reported five-minute mean lies outside PLAUSIBILITY_BOUNDS."""
+    out = []
+    for metric, (lo, hi) in PLAUSIBILITY_BOUNDS.items():
+        v = row.get(f"{metric}_mean")
+        if v not in ("", None) and not (lo <= float(v) <= hi):
+            out.append(metric)
+    return out
+
+
+def check_plausibility(studies: list[dict], excluded: list[dict]) -> None:
+    """Included five-minute cohorts must respect the bounds and every excluded candidate must
+    violate at least one of them, so the two files cannot drift apart silently."""
+    for s in studies:
+        if s["strict_5min"]:
+            bad = outside_bounds(s)
+            assert not bad, f"Included cohort {s['study_id']} outside plausibility bounds: {bad}"
+    for e in excluded:
+        assert outside_bounds(e), f"{e['study_id']} is listed as excluded outside bounds but respects them"
 
 
 def build_sex_stratified() -> list[dict]:
@@ -728,7 +843,7 @@ def build_sex_stratified() -> list[dict]:
     ]
 
 
-def build_prisma_counts(studies: list[dict]) -> dict:
+def build_prisma_counts(studies: list[dict], excluded: list[dict] | None = None) -> dict:
     search_meta = json.loads((RAW_DIR / "pmc_search_results.json").read_text(encoding="utf-8"))
     auto_log = pd.read_csv(RAW_DIR / "screening_log_auto.csv")
     manual_log = pd.read_csv(EXT_DIR / "manual_verification_log.csv")
@@ -777,11 +892,20 @@ def build_prisma_counts(studies: list[dict]) -> dict:
         "strict_5min_ecg_n": n_ecg_strict_n,
         "strict_5min_ppg_studies": n_ppg_strict,
         "strict_5min_ppg_n": n_ppg_strict_n,
+        "plausibility_bounds_ms": {k: list(v) for k, v in PLAUSIBILITY_BOUNDS.items()},
+        "excluded_outside_bounds_reincluded_in_sensitivity": len(excluded or []),
+        "manual_log_decision_origin": (
+            manual_log["decision_origin"].value_counts().to_dict()
+            if "decision_origin" in manual_log.columns
+            else {}
+        ),
     }
 
 
 def main() -> None:
-    studies = build_studies()
+    excluded: list[dict] = []
+    studies = build_studies(excluded)
+    check_plausibility(studies, excluded)
     df = pd.DataFrame(studies)
     out_csv = EXT_DIR / "china_hrv_studies.csv"
     df.to_csv(out_csv, index=False, encoding="utf-8-sig")
@@ -789,12 +913,18 @@ def main() -> None:
     sex_df = pd.DataFrame(build_sex_stratified())
     sex_df.to_csv(EXT_DIR / "sex_stratified_chinese_hrv.csv", index=False, encoding="utf-8-sig")
 
-    prisma = build_prisma_counts(studies)
+    # Candidates excluded outside the plausibility bounds; only scripts/04 re-includes them (sensitivity layer).
+    excluded_df = pd.DataFrame(excluded)
+    excluded_df["synthesis_role"] = "excluded_outside_bounds_sensitivity_only"
+    excluded_df.to_csv(EXT_DIR / "excluded_outside_bounds.csv", index=False, encoding="utf-8-sig")
+
+    prisma = build_prisma_counts(studies, excluded)
     (EXT_DIR / "prisma_counts.json").write_text(
         json.dumps(prisma, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
     print(f"Built {out_csv}: {len(df)} studies, total N={df['n'].sum()} (strict 5-min: {df['strict_5min'].sum()} studies, N={df.loc[df['strict_5min'], 'n'].sum()})")
+    print(f"Built excluded_outside_bounds.csv: {len(excluded_df)} candidates (sensitivity use only)")
     print("Age groups:\n", df.groupby("age_group")["n"].agg(["count", "sum"]))
     print("Postures:\n", df.groupby("posture")["n"].agg(["count", "sum"]))
     print("Sensors:\n", df.groupby("sensor")["n"].agg(["count", "sum"]))

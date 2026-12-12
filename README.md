@@ -12,7 +12,7 @@
 
 Nunan et al. (2010) provide a historical summary of short-term HRV across 44 published studies. This project assembles traceable cohort data for adults recruited in mainland China, Taiwan, and Hong Kong.
 
-The PubMed Central search and XML filters yielded 162 candidates with recorded decisions, including rule-based exclusions. The synthesis includes **24 cohorts (7,138 participants)**, with **21 cohorts (7,049 participants)** in the primary five-minute analysis. Health eligibility varied, and some cohorts included participants with chronic conditions.
+The PubMed Central search and XML filters yielded 162 candidates, each with a recorded decision and its origin: 24 inclusion entries and 60 hand-written exclusion notes, plus 78 rule-based exclusions inferred from titles and table text. Three otherwise eligible candidates are excluded by protocol, reporting or plausibility rules and are re-included in one sensitivity layer. The synthesis includes **24 cohorts (7,138 participants)**, with **21 cohorts (7,049 participants)** in the primary five-minute analysis. Health eligibility varied, and some cohorts included participants with chronic conditions.
 
 ---
 
@@ -33,9 +33,11 @@ The PubMed Central search and XML filters yielded 162 candidates with recorded d
 4. **Descriptive comparison of supine and seated cohorts:**
    - **Supine**: RMSSD **39.15 ms** (k = 9, N = 3,706), HF **519.59 ms²** (k = 5, N = 3,472), **LF/HF = 1.10 (DL 95% CI: 0.86–1.34)** (k = 6, N = 3,548).
    - **Seated**: RMSSD **33.44 ms** (−15%; k = 10, N = 3,254), HF **235.21 ms²** (−55%; k = 7, N = 2,752), **LF/HF = 2.33 (1.70–2.96)** (**+112%**; Wald CIs non-overlapping while HKSJ CIs overlap, so the between-strata difference is descriptive rather than formally tested; k = 6, N = 2,192). Posture standardization is strongly recommended for short-term HRV protocols.
-5. **Full sensitivity transparency (all 4 layers reported below):**
+5. **Sensitivity transparency (all layers reported below):**
    - Time-domain metrics (`SDNN`, `RMSSD`) are stable across ECG-only and leave-two-largest-out checks (< 0.5 ms drift; max observed 0.37 ms).
    - However, restricting to **original Mean ± SD studies only (excluding Luo–Wan median conversions)** shifts SDNN to 47.24 ms (+6.3%), RMSSD to 37.63 ms (+4.8%), and **LF/HF to 1.96 (+16.7%)**, reflecting right-skewness and the dominance of median-reporting large community cohorts.
+   - Adding back the 3 candidates excluded by protocol, reporting or plausibility rules moves SDNN to 45.07 ms and RMSSD to 36.25 ms; added alone, Kong (2026) lowers RMSSD to 34.73 ms.
+   - Leave-one-cohort-out analysis moves pooled SDNN between 43.76 and 45.45 ms and RMSSD between 35.12 and 36.72 ms; the cohorts with fewer than 500 participants are the same 19 as in the leave-two-largest-out layer.
 
 ---
 
@@ -68,7 +70,13 @@ The PubMed Central search and XML filters yielded 162 candidates with recorded d
 | Leave-two-largest-out (no Anqing/Wuhan) | 44.62 (k=19, N=1,891) | 36.02 (k=18, N=1,857) | 1.72 (k=11, N=637) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
 | Original Mean±SD only (no Luo–Wan) | 47.24 (k=15, N=1,029) | 37.63 (k=14, N=995) | 1.96 (k=9, N=404) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
 | Excluding cohorts with flagged nu values | 43.95 (k=19, N=3,822) | 35.30 (k=18, N=3,788) | 1.75 (k=11, N=2,568) | 56.68 (k=4, N=157) | 43.30 (k=4, N=157) |
+| Primary + 3 cohorts excluded outside plausibility bounds (Kong 2026, Wang 2015, Zhang 2025) | 45.07 (k=24, N=7,144) | 36.25 (k=23, N=7,110) | 1.76 (k=15, N=5,880) | 55.78 (k=8, N=3,469) | 42.29 (k=8, N=3,469) |
+| Cohorts with n < 500 only | 44.62 (k=19, N=1,891) | 36.02 (k=18, N=1,857) | 1.72 (k=11, N=637) | 56.59 (k=5, N=204) | 44.22 (k=5, N=204) |
+| Without both Tianjin reports (Geng 2022a/b) | 43.81 (k=19, N=7,011) | 35.84 (k=18, N=6,977) | 1.60 (k=11, N=5,757) | 53.34 (k=6, N=3,384) | 44.12 (k=6, N=3,384) |
+| Leave-one-cohort-out (min–max) | 43.76–45.45 | 35.12–36.72 | 1.48–1.76 | 50.55–56.59 | 42.61–46.18 |
 <!-- AUTO:SENSITIVITY_TABLE:END -->
+
+The last row re-includes the three candidates excluded by protocol, reporting or plausibility rules (Kong 2026, Wang 2015, Zhang 2025; values in `data/extracted/excluded_outside_bounds.csv`). Each is also reported on its own in `data/processed/sensitivity_plausibility_reinclusion.csv`. The rules and the bounds (SDNN 20–80 ms, RMSSD 18–75 ms on five-minute cohort means) are described in [METHODOLOGY.md](METHODOLOGY.md).
 
 ---
 
@@ -139,7 +147,7 @@ The small number of cohorts and high heterogeneity limit the interpretation of t
 ### 2. Chinese 5-Min Baseline vs. Nunan et al. (2010)
 ![China vs Nunan 2010](figures/fig2_china_vs_nunan2010.png)
 
-### 3. Forest Plot of Strict 5-Min SDNN & RMSSD (Sorted by Cohort Mean Age; 95% t-CIs)
+### 3. Forest Plot of Strict 5-Min SDNN & RMSSD (Sorted by Cohort Mean Age; 95% t-CIs and 95% Prediction Intervals)
 ![Forest Plot](figures/fig3_forest_sdnn_rmssd.png)
 
 ### 4. Study-Level Age Meta-Regression & Posture Sensitivity
@@ -171,7 +179,8 @@ china-hrv-norms/
 │   │   └── (xml_cache/ — gitignored; rebuild via scripts/02_fetch_and_mine_tables.py)
 │   ├── extracted/
 │   │   ├── china_hrv_studies.csv                 # 24 audited studies (PMCID/PMID/DOI/Table)
-│   │   ├── manual_verification_log.csv           # Per-article audit log for all 162 full-text candidates
+│   │   ├── manual_verification_log.csv           # Decision log for all 162 candidates; `decision_origin` marks manual notes vs rules
+│   │   ├── excluded_outside_bounds.csv           # 3 candidates excluded outside the plausibility bounds (sensitivity use only)
 │   │   ├── sex_stratified_chinese_hrv.csv        # Sex-disaggregated tables (Wang 2026 & Chang 2024)
 │   │   ├── nunan_2010_reference.csv              # Nunan (2010) verified via PMC5624990 Table 6
 │   │   └── prisma_counts.json                    # Exact PRISMA flow counts derived from logs
@@ -179,7 +188,7 @@ china-hrv-norms/
 ├── scripts/
 │   ├── 01_search_epmc.py                         # Live NCBI PMC E-utilities search (5 queries)
 │   ├── 02_fetch_and_mine_tables.py               # Batch JATS XML fetch (with retries) & table mining
-│   ├── 02b_generate_manual_log.py                # Reproducible 162-row manual verification log builder
+│   ├── 02b_generate_manual_log.py                # Reproducible 162-row candidate decision log builder
 │   ├── 03_build_verified_dataset.py              # Audited study registry + Cochrane/SE/Luo-Wan transforms
 │   ├── 04_analyze_norms.py                       # DL & HKSJ meta-analysis, meta-regression, sensitivity & bands
 │   ├── 05_generate_figures.py                    # 300 DPI publication-grade figures (dynamic axes)
