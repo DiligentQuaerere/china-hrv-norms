@@ -10,8 +10,8 @@ identifiers:
     value: 10.5281/zenodo.24741127
     description: Concept DOI (always resolves to the latest released version)
   - type: doi
-    value: 10.5281/zenodo.24743351
-    description: Versioned DOI for release v1.3.0; replace with the v1.4.0 DOI once that release is archived
+    value: 10.5281/zenodo.25146666
+    description: Versioned DOI for release v1.4.0
 repository-code: "https://github.com/DiligentQuaerere/china-hrv-norms"
 url: "https://github.com/DiligentQuaerere/china-hrv-norms"
 authors:

@@ -262,4 +262,4 @@ All 24 studies carry verified `PMCID`, `PMID`, `DOI`, and exact source table ref
 - **Third-party full texts** (PubMed Central JATS XML): not redistributed. They are re-downloaded by `scripts/02_fetch_and_mine_tables.py`, and each source article keeps its own license.
 - **Figures**: generated from the released data by `scripts/05_generate_figures.py`; reuse them under the same CC BY 4.0 terms.
 
-If you use the dataset or the synthesis pipeline, cite the version you used: version DOI `10.5281/zenodo.24743351` for release v1.3.0, or the concept DOI `10.5281/zenodo.24741127` for the latest version. `CITATION.cff` contains the machine-readable form.
+If you use the dataset or the synthesis pipeline, cite the version you used: version DOI `10.5281/zenodo.25146666` for release v1.4.0, or the concept DOI `10.5281/zenodo.24741127` for the latest version. `CITATION.cff` contains the machine-readable form.

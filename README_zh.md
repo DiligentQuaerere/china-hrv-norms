@@ -213,4 +213,4 @@ python -m unittest discover -s tests -v
 - **第三方全文**（PubMed Central JATS XML）：不再分发。由 `scripts/02_fetch_and_mine_tables.py` 重新下载，每篇原文各自保留其原始许可。
 - **图件**：由 `scripts/05_generate_figures.py` 从公开数据生成，复用条款同上（CC BY 4.0）。
 
-引用时请标明所用版本：v1.3.0 用版本 DOI `10.5281/zenodo.24743351`，跟踪最新版用概念 DOI `10.5281/zenodo.24741127`。机器可读格式见 `CITATION.cff`。
+引用时请标明所用版本：v1.4.0 用版本 DOI `10.5281/zenodo.25146666`，跟踪最新版用概念 DOI `10.5281/zenodo.24741127`。机器可读格式见 `CITATION.cff`。
