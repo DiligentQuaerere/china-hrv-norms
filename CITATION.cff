@@ -3,7 +3,7 @@ type: dataset
 message: "If you use this dataset or synthesis pipeline, please cite it as below."
 title: "China-HRV-Norms: Five-Minute Resting Heart Rate Variability in Chinese Adult Cohorts (2010–2026) – An Open, Reproducible Meta-analysis and Cohort-Level Baseline Dataset"
 version: "1.4.0"
-date-released: "2026-12-12"
+date-released: "2026-12-13"
 license: MIT
 identifiers:
   - type: doi
