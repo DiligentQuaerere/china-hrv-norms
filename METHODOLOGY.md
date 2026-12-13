@@ -48,13 +48,13 @@ All transforms are deterministic and encoded in `scripts/03_build_verified_datas
    - **Source typo omissions (uniform rule)**:
      - He B (2020, `PMC7765716`) Table 1 prints 5-min `LF/HF` SE as `10.17` (vs. `0.17` at 10 min and `0.19` at 2 min) → mean retained (`1.32`), SD omitted.
      - Lan JY (2022, `PMC9740393`) Table 2 Group LMf prints `LF/HF = 1.03 ± 0.07` (vs. SD `1.46/1.50/1.57` in the other three n=18–20 arms) → weighted mean across all 78 subjects retained (`1.766`), pooled SD omitted.
-6. **Protocol, Reporting and Plausibility Exclusions (re-screened 2026-12-12)**: Three otherwise protocol-eligible candidates are excluded and kept in `data/extracted/excluded_outside_bounds.csv` for a sensitivity analysis (Section 5). Each breaks a rule that does not depend on the direction of its result, and each also has a five-minute cohort mean outside the bounds applied to every included cohort:
+7. **Protocol, Reporting and Plausibility Exclusions (re-screened 2026-12-12)**: Three otherwise protocol-eligible candidates are excluded and kept in `data/extracted/excluded_outside_bounds.csv` for a sensitivity analysis (Section 5). Each breaks a rule that does not depend on the direction of its result, and each also has a five-minute cohort mean outside the bounds applied to every included cohort:
    - **Kong S (2026, `PMC13141333`)**: the report names a Spirit biofeedback system but not the sensor type or signal principle (a modular device that accepts several), so an ECG or PPG origin cannot be established. Healthy controls (n = 50) reported `SDNN = 40.045 ms` and `RMSSD = 7.071 ms`, below the 18 ms bound.
    - **Wang X (2015, `PMC4433678`)**: fixed-rate paced breathing (0.25 Hz, electric metronome). The healthy arm (n = 10) reported `SDNN = 152.82 ± 90.37 ms` and `RMSSD = 149.37 ± 90.59 ms`, and the report is inconsistent on the sensor (ear sensor in the methods, chest-wall electrodes elsewhere).
    - **Zhang Y (2025, `PMC12074143`)**: baseline `SDNN` (80.17–114.26 ms) and `RMSSD` (95.79–138.07 ms) exceeded the bounds in all three arms with SD greater than the mean in each (Polar V800 heart-rate monitor, supine 10-min baseline analysed in 5-min segments).
 
    The bounds (`PLAUSIBILITY_BOUNDS` in `scripts/03_build_verified_dataset.py`) have guarded the included cohorts since v1.1.0. They were chosen after the first 24 cohorts were extracted, and the 2026-12-12 re-screening applied them to every remaining candidate. They are reported as an analysis rule, not as a preregistered criterion.
-7. **Cohort age values**: The age regression uses each cohort's mean age. For three cohorts this is a substitute rather than a reported mean: Li (2026, `PMC12868892`) reports a median (33.2 years); Ho (2026, `PMC13796441`) reports age-group counts, weighted to 31.5 years; He (2020, `PMC7765716`) reports an 18–35 year range, taken at its midpoint (26.5 years). The registry notes and the manuscript carry this disclosure. Removing the three changes the SDNN slope from −4.31 to −4.38 ms per decade and the RMSSD slope from −4.16 to −4.01 ms per decade (reproduced 2026-12-12; no such layer is part of the released outputs).
+8. **Cohort age values**: The age regression uses each cohort's mean age. For three cohorts this is a substitute rather than a reported mean: Li (2026, `PMC12868892`) reports a median (33.2 years); Ho (2026, `PMC13796441`) reports age-group counts, weighted to 31.5 years; He (2020, `PMC7765716`) reports an 18–35 year range, taken at its midpoint (26.5 years). The registry notes and the manuscript carry this disclosure. Removing the three changes the SDNN slope from −4.31 to −4.38 ms per decade and the RMSSD slope from −4.16 to −4.01 ms per decade (reproduced 2026-12-12; no such layer is part of the released outputs).
 
 ---
 
@@ -77,7 +77,7 @@ Funnel-plot asymmetry on the strict 5-min pool is assessed in `scripts/04_analyz
 
 ## 5. Sensitivity Checks Added on 2026-12-12
 
-`run_plausibility_reinclusion` in `scripts/04_analyze_norms.py` adds each of the three candidates from Section 3, item 6 to the strict 5-min pool on its own and then all together (`data/processed/sensitivity_plausibility_reinclusion.csv`). The primary pools are not touched.
+`run_plausibility_reinclusion` in `scripts/04_analyze_norms.py` adds each of the three candidates from Section 3, item 7 to the strict 5-min pool on its own and then all together (`data/processed/sensitivity_plausibility_reinclusion.csv`). The primary pools are not touched.
 
 | Added to the primary pool (SDNN 44.45 ms, k = 21; RMSSD 35.91 ms, k = 20) | SDNN (ms) | RMSSD (ms) | RMSSD τ² (ms²) |
 | --- | --- | --- | --- |
